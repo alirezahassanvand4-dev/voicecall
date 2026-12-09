@@ -45,12 +45,31 @@ nav svg{width:30px;height:30px;fill:currentColor}
 .chip{display:flex;align-items:center;gap:7px;background:#121212;border-radius:14px;padding:6px 9px;width:128px;flex:none;position:relative}
 .chip .av{width:34px;height:34px;font-size:13px}
 .chip b{font-size:12px;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.chip .nm{display:flex;flex-direction:column;gap:3px;min-width:0}
+.chip .ic{display:flex;align-items:center;gap:7px;min-height:17px}
+.spk{width:16px;height:16px;fill:none;stroke:#d6d6d6;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .chip i{font-style:normal;position:absolute;top:-5px;inset-inline-start:-3px;font-size:15px}
-.bdg{width:16px;height:16px;border-radius:50%;display:inline-grid;place-items:center;flex:none;background:#e8b400;vertical-align:middle;position:relative}.bdg svg{width:10px;fill:none;stroke:#000;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.bdg.o{background:#000}.bdg.o svg{stroke:#ffc400}.bdg.o::before{content:"";position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(#f33,#fa0,#ee3,#3d3,#3cf,#63f,#f3c,#f33);filter:blur(2.5px);opacity:.75;z-index:-1}.chip{isolation:isolate}
+.bdg{width:16px;height:16px;border-radius:50%;display:inline-grid;place-items:center;flex:none;background:#e8b400;vertical-align:middle;position:relative}.bdg svg{width:10px;fill:none;stroke:#000;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}.bdg.o{background:#000;isolation:isolate}.bdg.o svg{stroke:#ffc400}.bdg.o::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(#f33,#fa0,#ee3,#3d3,#3cf,#63f,#f3c,#f33);-webkit-mask:radial-gradient(circle closest-side,transparent 56%,#000 62%,transparent 100%);mask:radial-gradient(circle closest-side,transparent 56%,#000 62%,transparent 100%);opacity:1;z-index:-1;animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes wig{0%,100%{rotate:0deg;scale:1}25%{rotate:-8deg;scale:1.08}75%{rotate:8deg;scale:1.08}}
+.talk{animation:wig .4s ease-in-out infinite}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes rot{to{--ang:360deg}}
+#sb{position:relative;box-shadow:0 0 0 1px #2de2d622}
+#sb::before{content:"";position:absolute;inset:-3px;border-radius:17px;background:conic-gradient(from var(--ang),transparent 0%,transparent 55%,#2de2d6 80%,transparent 100%);filter:blur(5px);opacity:.55;z-index:-1;animation:rot 4s linear infinite}.chip{isolation:isolate}
 #sb{margin:0 10px;flex:none;background:#121212;border-radius:14px;padding:6px;display:flex;flex-direction:column;gap:6px}
 #sb .top{display:flex;gap:6px;align-items:center}
 #sb input{background:#000;border-radius:11px;padding:8px 11px;font-size:13px}
 .mg{width:34px;height:34px;flex:none;border-radius:10px;background:#000;display:grid;place-items:center}.mg svg{width:17px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
+.ppl{background:#161616;border-radius:14px;padding:10px;margin-bottom:6px}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.pc{background:#fff;color:#000;border-radius:10px;padding:1px 10px;font-size:12px;font-weight:700}
+.pg{display:flex;gap:10px;overflow-x:auto;padding:12px 6px 4px}
+.pp2{display:flex;flex-direction:column;align-items:center;gap:3px;width:58px;flex:none;font-size:10px;text-align:center;position:relative;isolation:isolate}
+.pp2 .av{width:40px;height:40px;font-size:15px}
+.pp2 span{max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp2 i{position:absolute;top:-3px;inset-inline-end:6px}
+#bk{left:56px;bottom:72px;width:38px;height:38px;--c:#a0a0a0}#bk svg{width:18px}#bk.on{--c:var(--g)}
 .mt{display:flex;gap:6px}.mt button{padding:6px 10px;border-radius:9px;background:#000;font-size:12px;color:var(--m)}.mt .on{color:var(--t);background:#2a2a2a}
 #mp{display:flex;align-items:center;gap:10px;padding:2px 4px}
 #mp .pp{width:36px;height:36px;border-radius:50%;border:1.5px solid #fff;display:grid;place-items:center;flex:none}
@@ -68,7 +87,8 @@ nav svg{width:30px;height:30px;fill:currentColor}
 .tile span{position:absolute;bottom:4px;inset-inline-start:6px;font-size:11px;background:#000a;padding:2px 7px;border-radius:8px}
 #cams .tile.big{position:absolute;left:8px;right:8px;top:var(--bt);bottom:130px;width:auto;height:auto;z-index:5}
 .tile.big video{object-fit:contain}
-#fw:fullscreen{aspect-ratio:auto;border-radius:0}
+#fw:fullscreen,#fw.fsx{aspect-ratio:auto!important;border-radius:0!important}
+#fw.fsx{position:fixed!important;inset:0;z-index:30;width:100%;height:100%}
 #msgs{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;padding:10px 14px 130px;overflow:hidden;pointer-events:none}
 .msg{background:#121212cc;border-radius:11px;padding:6px 10px;font-size:13px;align-self:flex-start;max-width:90%;word-break:break-word}
 .msg b{margin-inline-end:7px}
@@ -77,7 +97,7 @@ nav svg{width:30px;height:30px;fill:currentColor}
 #bx{left:40px;bottom:14px;width:46px;height:46px;--c:#a0a0a0}#bx svg{width:21px}
 #bm{left:50%;transform:translateX(-50%);bottom:12px;width:62px;height:62px;--c:#fff}#bm svg{width:28px}
 #bm.on{--c:var(--g)}#bh{right:40px;bottom:14px;width:46px;height:46px}#bh.on{--c:var(--y)}#bh svg{width:22px}
-#bc{right:10px;bottom:72px;width:38px;height:38px;--c:#a0a0a0}#bc svg{width:18px}
+#bc{right:10px;bottom:72px;width:38px;height:38px;--c:#b46bff}#bc svg{width:18px}
 #bs{left:10px;bottom:72px;width:38px;height:38px;--c:#a0a0a0}#bs svg{width:18px}
 .slash{display:none}.off .slash{display:block}
 .hide{opacity:0;pointer-events:none}
@@ -102,6 +122,7 @@ const CONFIG={
  SB_URL:"https://pkipuwkmmzvilhncbeqc.supabase.co",
  SB_KEY:"sb_publishable_ZtrpufGPAIMPF5Og9kjV_Q_XEeiPDjb",               // کلید anon/publishable سوپابیس
  YT_KEY:"AIzaSyBwH0RuluB0o_8g-PHP8P0B6mHNzcWlskM",               // کلید YouTube Data API برای جستجوی نامی
+ APP_NAME:"ویسکال",       // اسم برنامه را اینجا عوض کن
  SUPPORT:"https://t.me/Electronil6"               // لینک پشتیبانی، مثل https://t.me/xxxx
 };
 const $=s=>document.querySelector(s);
@@ -114,6 +135,7 @@ const I={
  hand:'<svg viewBox="0 0 24 24"><path d="M8 13V6a1.5 1.5 0 013 0v5M11 11V4.5a1.5 1.5 0 013 0V11M14 11V6a1.5 1.5 0 013 0v7M8 13l-1.6-2a1.5 1.5 0 00-2.4 1.8L7 18a5 5 0 004 3h2a5 5 0 005-5v-3"/></svg>',
  chat:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>',
  menu:'<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+ cam:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>',
  send:'<svg viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></svg>',
  down:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',
  pen:'<svg viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg>'
@@ -124,7 +146,8 @@ try{Object.assign(S,JSON.parse(localStorage.getItem("vc")||"{}"))}catch(e){}
 if(!S.id){S.id="u"+Math.random().toString(36).slice(2,8);}
 if(!S.name)S.name="کاربر "+S.id.slice(1,5);
 const save=()=>{try{localStorage.setItem("vc",JSON.stringify(S))}catch(e){}};
-const log=t=>{S.act.unshift({t,d:new Date().toLocaleString("fa-IR")});S.act=S.act.slice(0,50);save()};
+function prune(){const n=Date.now();S.act=S.act.filter(a=>n-(a.ts||0)<864e5).slice(0,50);S.rooms.history=S.rooms.history.filter(r=>n-(r.ts||0)<3e5)}
+const log=t=>{S.act.unshift({t,d:new Date().toLocaleString("fa-IR"),ts:Date.now()});prune();save()};
 const toast=m=>{const e=document.createElement("div");e.className="toast";e.textContent=m;document.body.append(e);setTimeout(()=>e.remove(),2800)};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const avh=(n,p)=>`<div class="av" style="${p?`background-image:url(${p})`:""}">${p?"":esc((n||"?")[0])}</div>`;
@@ -150,7 +173,7 @@ function nav(){
 }
 function go(t){S.tab=t;save();render()}
 function render(){nav();({pub:pubView,prv:prvView,set:setView})[S.tab]()}
-async function pubView(){
+async function pubView(){prune();
  const draw=()=>{
   const L=(a,e)=>a.length?a.map(r=>`<div class="card"><div class="grow"><b>${esc(r.name||r.id)}</b><div class="sub">${esc(r.date||"")}</div></div><button class="btn" onclick="enterRoom({id:'${esc(r.id)}',role:'member'})">ورود</button></div>`).join(""):`<div class="empty">${e}</div>`;
   $("#main").innerHTML=`<h2>اتاق‌هایی که دعوت شده‌اید</h2>${L(S.rooms.invited,"دعوتی ندارید.")}<h2 style="margin-top:20px">تاریخچه اتاق‌ها</h2>${L(S.rooms.history,"هنوز در اتاقی نبوده‌اید.")}`;
@@ -203,18 +226,19 @@ function setPhoto(f){
  if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d"),s=Math.min(im.width,im.height);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,256,256);S.photo=c.toDataURL("image/jpeg",.8);log("تغییر عکس");save();syncProfile();setView()};im.src=URL.createObjectURL(f);
 }
 function supp(){CONFIG.SUPPORT?window.open(CONFIG.SUPPORT,"_blank"):toast("لینک پشتیبانی هنوز تنظیم نشده")}
-function actv(){dlg(`<p><b>فعالیت</b></p>${S.act.length?S.act.map(a=>`<div class="li"><span>${esc(a.t)}</span><span class="sub">${a.d}</span></div>`).join(""):'<div class="empty">فعالیتی ثبت نشده.</div>'}`,[["بستن","g"]])}
+function actv(){prune();save();dlg(`<p><b>فعالیت</b></p>${S.act.length?S.act.map(a=>`<div class="li"><span>${esc(a.t)}</span><span class="sub">${a.d}</span></div>`).join(""):'<div class="empty">فعالیتی ثبت نشده.</div>'}`,[["بستن","g"]])}
 /* ---- ساخت اتاق ---- */
 function askCreate(){dlg("<p>آیا اتاق عمومی ایجاد شود؟</p>",[["لغو","g"],["تایید","",()=>{setTimeout(()=>enterRoom({id:Math.random().toString(36).slice(2,10),role:"owner"}),0)}]])}
 const COL=["#ff7a8a","#ffb347","#6ee7a8","#6cc4ff","#c39bff","#ff8fd8"];
+const SPK='<svg class="spk" viewBox="0 0 24 24"><path d="M3 9.5h3.2L11 5.5v13l-4.8-4H3z"/><path d="M14.5 9.2a4 4 0 010 5.6M17.2 6.6a8 8 0 010 10.8"/><path d="M4 4l16 16" stroke="#ff5468"/></svg>';
 const CK='<svg viewBox="0 0 12 12"><path d="M2.5 6.5l2.4 2.4 4.6-5"/></svg>';
 const colOf=s=>COL[[...s].reduce((a,c)=>a+c.charCodeAt(0),0)%COL.length];
 let R=null;
 async function enterRoom(o){
  R={...o,M:new Map(),mic:false,hand:false,chatOff:false,mem:false,ns:true,hp:false,cam:false,cur:null,yt:null,msgs:[],kind:"",lk:null,tr:null};
  R.M.set(S.id,{id:S.id,name:S.name,photo:S.photo,role:o.role,hand:false,muted:true,me:1});
- if(!o.priv){log((o.role=="owner"?"ایجاد":"ورود به")+" اتاق "+o.id);S.rooms.history=[{id:o.id,name:"اتاق "+o.id,date:new Date().toLocaleString("fa-IR")},...S.rooms.history.filter(x=>x.id!=o.id)].slice(0,20);save()}
- drawRoom();
+ if(!o.priv){log((o.role=="owner"?"ایجاد":"ورود به")+" اتاق "+o.id);S.rooms.history=[{id:o.id,name:"اتاق "+o.id,date:new Date().toLocaleString("fa-IR"),ts:Date.now()},...S.rooms.history.filter(x=>x.id!=o.id)].slice(0,20);save()}
+ drawRoom();keepAlive(1);
  if(CONFIG.LIVEKIT_URL&&CONFIG.TOKEN_ENDPOINT)connectLK();
 }
 function drawRoom(){
@@ -224,6 +248,7 @@ function drawRoom(){
  <div id="cams"></div>
  <div id="msgs"></div>
  <button class="ctl" id="bs" onclick="sheet()">${I.menu}</button>
+ <button class="ctl" id="bk" onclick="camAsk()">${I.cam}</button>
  <button class="ctl" id="bc" onclick="chat(1)">${I.chat}</button>
  <button class="ctl" id="bx" onclick="leave()">${I.out}</button>
  <button class="ctl off" id="bm" onclick="mic()">${I.mic}</button>
@@ -233,22 +258,24 @@ function drawRoom(){
 }
 function me(){return R.M.get(S.id)}
 const isAdm=()=>["owner","admin"].includes(me().role);
-function drawMem(){
- $("#mem").innerHTML=[...R.M.values()].map(p=>`<div class="chip">${p.hand?"<i>✋</i>":""}${avh(p.name,p.photo)}<b>${esc(p.name)}${p.role=="owner"?' <span class="bdg o">'+CK+'</span>':p.role=="admin"?' <span class="bdg">'+CK+'</span>':""}${p.muted?" 🔇":""}</b></div>`).join("");
+let dq=0;
+function drawMem(){if(dq)return;dq=requestAnimationFrame(()=>{dq=0;if(R)_drawMem()})}
+function _drawMem(){
+ $("#mem").innerHTML=[...R.M.values()].map(p=>`<div class="chip">${p.hand?"<i>✋</i>":""}${avh(p.name,p.photo)}<div class="nm"><b>${esc(p.name)}</b>${(p.role!="member"||p.muted)?`<span class="ic">${p.role=="owner"?'<span class="bdg o">'+CK+'</span>':p.role=="admin"?'<span class="bdg">'+CK+'</span>':""}${p.muted?SPK:""}</span>`:""}</div></div>`).join("");
  const c=isAdm()||R.mem;$("#sb .top").style.display=c?"flex":"none";$("#sb").style.display=(c||R.cur)?"flex":"none";
 }
 function leave(){
  if(isAdm())dlg("<p>خروج از اتاق</p>",[["بستن برای همه","r",()=>{bc({t:"end"});exit()}],["بستن برای خودم","g",()=>exit()],["لغو","g"]]);
  else dlg("<p>از اتاق خارج می‌شوید؟</p>",[["خروج","r",()=>exit()],["لغو","g"]]);
 }
-function exit(){clearInterval(R.tm);try{R.yt&&R.yt.destroy()}catch(e){}
+function exit(){keepAlive(0);clearInterval(R.tm);try{R.yt&&R.yt.destroy()}catch(e){}
  if(R.stream)R.stream.getTracks().forEach(t=>t.stop());
  if(R.lk)R.lk.disconnect();
  const r=$("#room");r.hidden=true;r.innerHTML="";r.className="";R=null;pubView();
 }
 /* ---- صدا ---- */
 async function mic(on){
- on=on===undefined?!R.mic:on;
+ on=on===undefined?!R.mic:on;if(on&&R.blocked)return toast("مدیر شما را ساکت کرده است");
  try{
   if(R.lk){await R.lk.localParticipant.setMicrophoneEnabled(on,{noiseSuppression:R.ns,echoCancellation:!R.hp,autoGainControl:false})}
   else if(on){R.stream=await navigator.mediaDevices.getUserMedia({audio:{noiseSuppression:R.ns,echoCancellation:!R.hp}})}
@@ -262,7 +289,7 @@ function hand(){R.hand=!R.hand;me().hand=R.hand;$("#bh").classList.toggle("on",R
 /* ---- چت ---- */
 function chat(open){
  if(R.chatOff&&!isAdm())return toast("چت غیرفعال است");
- ["bx","bm","bh","bc","bs"].forEach(i=>$("#"+i).classList.toggle("hide",!!open));
+ ["bx","bm","bh","bc","bs","bk"].forEach(i=>$("#"+i).classList.toggle("hide",!!open));
  $("#cb").hidden=!open;if(open)$("#ci").focus();
 }
 function cbi(){$("#cbtn").className=$("#ci").value.trim()?"":"dn";$("#cbtn").innerHTML=$("#ci").value.trim()?I.send:I.down}
@@ -296,25 +323,27 @@ async function play(id,k,t0){
  drawMem();
  R.yt=new YT.Player("ytp",{width:"100%",height:"100%",videoId:id,playerVars:{autoplay:1,playsinline:1,rel:0,controls:k=="f"?1:0,modestbranding:1,vq:"hd1080",origin:location.origin},events:{
   onReady:e=>{try{e.target.setPlaybackQuality("hd1080")}catch(x){}if(t0)e.target.seekTo(t0,true);e.target.playVideo()},
-  onStateChange:e=>{R.pl=e.data==1;const b=$("#ppb");if(b)b.textContent=R.pl?"❚❚":"▶"}}});
+  onStateChange:e=>{R.pl=e.data==1;const b=$("#ppb");if(b)b.textContent=R.pl?"❚❚":"▶";if((e.data==1||e.data==2)&&canCtl()&&!R.rem)bc({t:"ctl",a:e.data==1?"play":"pause"})}}});
  R.tm=setInterval(tick,500);
 }
-function tick(){const y=R&&R.yt;if(!y||!y.getCurrentTime)return;const s=$("#sk"),d=y.getDuration();if(s&&d&&!R.drag)s.value=y.getCurrentTime()/d*100}
+function tick(){const y=R&&R.yt;if(!y||!y.getCurrentTime)return;const s=$("#sk"),d=y.getDuration(),t=y.getCurrentTime();if(s&&d&&!R.drag)s.value=t/d*100;if(R.pl&&canCtl()&&!R.rem){if(R.lt!=null&&Math.abs(t-R.lt-0.5)>2)bc({t:"ctl",a:"seek",v:t});R.lt=t}else R.lt=null}
+function rem(){R.rem=1;clearTimeout(R.rt);R.rt=setTimeout(()=>R.rem=0,2500)}
 function seek(v){const d=R.yt&&R.yt.getDuration();R.drag=0;if(!d)return;const t=v/100*d;R.yt.seekTo(t,true);if(canCtl())bc({t:"ctl",a:"seek",v:t})}
 function pp(){if(!R.yt)return;const w=!R.pl;w?R.yt.playVideo():R.yt.pauseVideo();if(canCtl())bc({t:"ctl",a:w?"play":"pause"})}
-function ctl(d){const y=R.yt;if(!y)return;if(d.a=="play")y.playVideo();else if(d.a=="pause")y.pauseVideo();else if(d.a=="seek")y.seekTo(d.v,true)}
-function fs(){const w=$("#fw");if(!w)return;if(document.fullscreenElement)document.exitFullscreen();else(w.requestFullscreen||w.webkitRequestFullscreen).call(w)}
-document.addEventListener("fullscreenchange",()=>{const b=$("#fsb");if(b)b.textContent=document.fullscreenElement?"بازگشت":"تمام صفحه"});
+function ctl(d){const y=R.yt;if(!y)return;rem();if(d.a=="play")y.playVideo();else if(d.a=="pause")y.pauseVideo();else if(d.a=="seek")y.seekTo(d.v,true)}
+function fs(){const w=$("#fw");if(!w)return;const on=w.classList.toggle("fsx");$("#fsb").textContent=on?"بازگشت":"تمام صفحه";if(on){R.nat=0;try{const q=(w.requestFullscreen||w.webkitRequestFullscreen).call(w);if(q&&q.then)q.then(()=>R.nat=1).catch(()=>{})}catch(e){}}else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&R&&R.nat){R.nat=0;const w=$("#fw");if(w){w.classList.remove("fsx");$("#fsb").textContent="تمام صفحه"}}});
 /* ---- دوربین ---- */
 function tile(id,name,track){
  let t=document.getElementById("t-"+id);
- if(!t){t=document.createElement("div");t.id="t-"+id;t.className="tile";t.onclick=()=>bigT(t);$("#cams").append(t)}
+ if(!t){if($("#cams").children.length>=6)return;t=document.createElement("div");t.id="t-"+id;t.className="tile";t.onclick=()=>bigT(t);$("#cams").append(t)}
  t.innerHTML="";const v=track.attach();v.muted=true;v.autoplay=true;v.setAttribute("playsinline","");t.append(v);
  const n=document.createElement("span");n.textContent=name;t.append(n);cams();
 }
 function untile(id){const t=document.getElementById("t-"+id);t&&t.remove();cams()}
 function cams(){const c=$("#cams");if(c)c.className=c.children.length>1?"multi":""}
 function bigT(t){const on=t.classList.contains("big");document.querySelectorAll(".tile.big").forEach(x=>x.classList.remove("big"));if(!on){t.style.setProperty("--bt",($("#sb").getBoundingClientRect().bottom+8)+"px");t.classList.add("big")}}
+function camAsk(){dlg(`<p>${R.cam?"دوربین بسته شود؟":"دوربین باز شود؟"}</p>`,[["خیر","g"],["بله","",async()=>{await camera();const k=$("#bk");k&&k.classList.toggle("on",R.cam)}]])}
 async function camera(b){
  if(!R.lk)return toast("اتصال LiveKit برقرار نیست");
  if(!R.cam&&R.cur&&R.cur.k=="f")return toast("ابتدا فیلم را ببندید");
@@ -326,16 +355,17 @@ function sheet(){
  const adm=isAdm(),own=me().role=="owner";
  const tg=(l,on,fn)=>`<div class="li"><span>${l}</span><div class="tg ${on?"on":""}" onclick="${fn};this.classList.toggle('on')"></div></div>`;
  const h=document.createElement("div");h.className="sheet";
- h.innerHTML=`${tg("حذف نویز",R.ns,"toggleNS()")}${tg("حالت هدفون (کیفیت بهتر صدا)",R.hp,"toggleHP()")}${tg("حالت روز",$("#room").classList.contains("day"),"$('#room').classList.toggle('day')")}
- <div class="li"><span>دوربین</span><button onclick="camera(this)">${R.cam?"بستن":"باز کردن"}</button></div>
+ h.innerHTML=`${people()}${tg("حذف نویز",R.ns,"toggleNS()")}${tg("حالت هدفون (کیفیت بهتر صدا)",R.hp,"toggleHP()")}${tg("حالت روز",$("#room").classList.contains("day"),"$('#room').classList.toggle('day')")}
+ 
  <div class="li"><span>لینک اتاق</span><button onclick="copyLink()">کپی</button></div>
  ${adm?`<h3>مدیریت</h3><div class="li"><span>دعوت با آیدی</span></div><div style="display:flex;gap:6px"><input id="iv" placeholder="آیدی دوست"><button class="btn" onclick="invite()">دعوت</button></div>
- <div class="li"><span>بی‌صدا کردن همه</span><button onclick="muteAll()">اجرا</button></div>
+ <div class="li"><span>همه (به‌جز مدیران)</span><span><button onclick="muteAll(1)">سکوت همه</button><button onclick="muteAll(0)">آزادسازی همه</button></span></div>
  ${tg("چت فعال باشد",!R.chatOff,"setChat()")}${tg("جستجو برای اعضا",R.mem,"R.mem=!R.mem;bc({t:'mem',v:R.mem})")}
- <h3>اعضا</h3>${[...R.M.values()].filter(p=>!p.me).map(p=>`<div class="li"><span>${esc(p.name)}</span><span>${own&&p.role!="admin"?`<button onclick="mkAdm('${p.id}')">مدیر کن</button>`:""}<button onclick="muteOne('${p.id}')">بی‌صدا</button></span></div>`).join("")||'<div class="sub">عضو دیگری در اتاق نیست.</div>'}
- ${own?`<h3>سرور دوربین</h3><input id="cm" value="${esc(S.cam)}" placeholder="لینک سرور دوربین" onchange="S.cam=this.value;save()">`:""}`:""}`;
+ <h3>اعضا</h3>${[...R.M.values()].filter(p=>!p.me).map(p=>`<div class="li"><span>${esc(p.name)}${p.role=="admin"?" ⭐":""}</span><span>${own&&p.role=="admin"?`<button onclick="rmAdm('${p.id}')">حذف مدیری</button>`:own&&p.role!="owner"?`<button onclick="mkAdm('${p.id}')">مدیر کن</button>`:""}${p.role!="owner"?`<button onclick="${p.blk?"unmuteOne":"muteOne"}('${p.id}')">${p.blk?"آزادسازی":"سکوت"}</button>`:""}</span></div>`).join("")||'<div class="sub">عضو دیگری در اتاق نیست.</div>'}
+ `:""}`;
  $("#room").append(h);
 }
+function people(){const a=[...R.M.values()];return `<div class="ppl"><div class="ph"><b>در کال</b><span class="pc">${a.length} نفر</span></div><div class="pg">${a.map(p=>`<div class="pp2">${avh(p.name,p.photo)}<span>${esc(p.name)}</span>${p.role=="owner"?'<i class="bdg o">'+CK+'</i>':p.role=="admin"?'<i class="bdg">'+CK+'</i>':""}</div>`).join("")}</div></div>`}
 function toggleHP(){R.hp=!R.hp;if(R.mic){mic(false).then(()=>mic(true))}}
 function toggleNS(){R.ns=!R.ns;if(R.mic){mic(false).then(()=>mic(true))}}
 function copyLink(){const l=location.href.split("#")[0]+"#room-"+R.id;(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>toast("لینک کپی شد"),()=>dlg(`<p>لینک اتاق</p><input value="${l}" onfocus="this.select()">`,[["بستن","g"]]))}
@@ -345,21 +375,27 @@ async function invite(){
  await sb("vc_invites",jb({room:R.id,from_id:S.id,from_name:S.name,to_id:id}));toast("دعوت ارسال شد");$("#iv").value=""}catch(e){toast(e.message)}
 }
 function setChat(){R.chatOff=!R.chatOff;bc({t:"chatoff",v:R.chatOff})}
-function muteAll(){bc({t:"muteall"});toast("درخواست بی‌صدا شدن برای همه ارسال شد")}
-function muteOne(id){bc({t:"mute",id})}
+function muteAll(v){bc({t:v?"muteall":"unmuteall"});R.M.forEach(p=>{if(!p.me&&!["owner","admin"].includes(p.role))p.blk=!!v});toast(v?"همه ساکت شدند":"همه آزاد شدند");reSheet()}
+function muteOne(id){bc({t:"mute",id});R.M.get(id).blk=true;reSheet()}
+function unmuteOne(id){bc({t:"unmute",id});R.M.get(id).blk=false;reSheet()}
+function rmAdm(id){R.M.get(id).role="member";bc({t:"unadmin",id});drawMem();reSheet()}
+function reSheet(){const o=$(".sheet");if(o){o.remove();sheet()}}
 function mkAdm(id){R.M.get(id).role="admin";bc({t:"admin",id});drawMem();$(".sheet").remove();sheet()}
 /* ---- LiveKit ---- */
+function thumb(){return new Promise(ok=>{if(!S.photo)return ok("");const i=new Image();i.onload=()=>{const c=document.createElement("canvas");c.width=c.height=64;c.getContext("2d").drawImage(i,0,0,64,64);ok(c.toDataURL("image/jpeg",.6))};i.onerror=()=>ok("");i.src=S.photo})}
 function bc(m,to){if(R&&R.lk)R.lk.localParticipant.publishData(new TextEncoder().encode(JSON.stringify(m)),to?{reliable:true,destinationIdentities:[to]}:{reliable:true})}
 function loadLK(){return new Promise((ok,no)=>{if(window.LivekitClient)return ok();const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/livekit-client@2.5.0/dist/livekit-client.umd.min.js";s.onload=ok;s.onerror=no;document.head.append(s)})}
 const mdOf=p=>{try{return JSON.parse(p.metadata||"{}")}catch(e){return{}}};
 async function connectLK(){
  try{
+  if(R.lk){try{R.lk.disconnect()}catch(e){}R.lk=null}
   await loadLK();const L=window.LivekitClient;
   const t=await(await fetch(`${CONFIG.TOKEN_ENDPOINT}?room=${encodeURIComponent(R.id)}&name=${encodeURIComponent(S.name)}&identity=${S.id}&role=${R.role}`)).json();
-  const room=new L.Room({audioCaptureDefaults:{noiseSuppression:true,echoCancellation:true}});
+  const room=new L.Room({adaptiveStream:true,dynacast:true,audioCaptureDefaults:{noiseSuppression:true,echoCancellation:true}});
   const add=p=>{R.M.set(p.identity,{id:p.identity,name:p.name||p.identity,photo:"",role:mdOf(p).role||"member",hand:false,muted:!p.isMicrophoneEnabled});drawMem()};
-  room.on(L.RoomEvent.ParticipantConnected,p=>{add(p);if(isAdm()){const to=p.identity;if(R.cur&&R.yt)bc({t:"media",id:R.cur.id,k:R.cur.k,t0:R.yt.getCurrentTime?R.yt.getCurrentTime():0},to);bc({t:"mem",v:R.mem},to);bc({t:"chatoff",v:R.chatOff},to)}});
+  room.on(L.RoomEvent.ParticipantConnected,p=>{add(p);bc({t:"prof",p:R.thumb},p.identity);if(isAdm()){const to=p.identity;if(R.cur&&R.yt)bc({t:"media",id:R.cur.id,k:R.cur.k,t0:R.yt.getCurrentTime?R.yt.getCurrentTime():0},to);bc({t:"mem",v:R.mem},to);bc({t:"chatoff",v:R.chatOff},to)}});
   room.on(L.RoomEvent.ParticipantDisconnected,p=>{R.M.delete(p.identity);untile(p.identity);drawMem()});
+  room.on(L.RoomEvent.ActiveSpeakersChanged,sp=>{const b=$("#bm");if(b)b.classList.toggle("talk",sp.some(s=>s.identity==S.id))});
   room.on(L.RoomEvent.TrackSubscribed,(tr,pub,p)=>{if(tr.kind=="audio"){const a=tr.attach();a.style.display="none";document.body.append(a)}else tile(p.identity,p.name||p.identity,tr)});
   room.on(L.RoomEvent.TrackUnsubscribed,(tr,pub,p)=>{tr.detach();if(tr.kind=="video")untile(p.identity)});
   room.on(L.RoomEvent.LocalTrackPublished,pub=>{if(pub.kind=="video"&&pub.track)tile(S.id,S.name,pub.track)});
@@ -368,22 +404,42 @@ async function connectLK(){
   room.on(L.RoomEvent.TrackUnmuted,(pub,p)=>{const m=pub.kind=="audio"&&R.M.get(p.identity);if(m){m.muted=false;drawMem()}});
   room.on(L.RoomEvent.DataReceived,(b,p)=>{
    let d;try{d=JSON.parse(new TextDecoder().decode(b))}catch(e){return}
-   if(!p)return;const from=R.M.get(p.identity),A=["owner","admin"],adm=A.includes(mdOf(p).role)||(from&&A.includes(from.role)),ok=adm||R.mem;
+   if(!p)return;if(!R.M.has(p.identity))add(p);const from=R.M.get(p.identity),A=["owner","admin"],adm=A.includes(mdOf(p).role)||(from&&A.includes(from.role)),ok=adm||R.mem;
    if(d.t=="chat")addMsg(d.n,d.v,p.identity);
    else if(d.t=="hand"&&from){from.hand=d.v;drawMem()}
-   else if(ok&&d.t=="media"){if(!(d.k=="f"&&R.cam))play(d.id,d.k,d.t0)}
+   else if(d.t=="prof"&&from){from.photo=d.p||"";drawMem()}
+   else if(ok&&d.t=="media"){if(!(d.k=="f"&&R.cam)){rem();play(d.id,d.k,d.t0)}}
    else if(ok&&d.t=="stop")stopMedia();
    else if(ok&&d.t=="ctl")ctl(d);
    else if(adm&&d.t=="chatoff")R.chatOff=d.v;
    else if(adm&&d.t=="mem"){R.mem=d.v;drawMem()}
-   else if(adm&&(d.t=="muteall"||(d.t=="mute"&&d.id==S.id))){if(R.mic)mic(false)}
+   else if(adm&&((d.t=="muteall"&&!isAdm())||(d.t=="mute"&&d.id==S.id))){R.blocked=true;if(R.mic)mic(false);toast("مدیر شما را ساکت کرد")}
+   else if(adm&&(d.t=="unmuteall"||(d.t=="unmute"&&d.id==S.id))){if(R.blocked){R.blocked=false;toast("اجازه صحبت دارید")}}
+   else if(adm&&d.t=="unadmin"){const m=R.M.get(d.id);if(m){m.role="member";drawMem()}}
    else if(adm&&d.t=="admin"){const m=R.M.get(d.id);if(m){m.role="admin";drawMem()}}
    else if(adm&&d.t=="end")exit();
   });
-  await room.connect(CONFIG.LIVEKIT_URL,t.token);R.lk=room;room.startAudio().catch(()=>{});room.remoteParticipants.forEach(add);
+  R.thumb=await thumb();await room.connect(CONFIG.LIVEKIT_URL,t.token);R.lk=room;bc({t:"prof",p:R.thumb});room.startAudio().catch(()=>{});if(R.mic)room.localParticipant.setMicrophoneEnabled(true,{noiseSuppression:R.ns,echoCancellation:!R.hp,autoGainControl:false}).catch(()=>{});room.remoteParticipants.forEach(add);
  }catch(e){toast("اتصال LiveKit برقرار نشد")}
 }
+/* ---- ادامه تماس در پس‌زمینه ---- */
+let WL=null;
+async function keepAlive(on){
+ try{
+  if(on){
+   if("wakeLock" in navigator&&!WL){WL=await navigator.wakeLock.request("screen");WL.addEventListener("release",()=>WL=null)}
+   if(!window.SA){const a=new Audio("data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==");a.loop=true;a.volume=.02;window.SA=a}
+   window.SA.play().catch(()=>{});
+   if("mediaSession" in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:CONFIG.APP_NAME,artist:"در تماس"});
+  }else{WL&&WL.release();WL=null;window.SA&&window.SA.pause()}
+ }catch(e){}
+}
+document.addEventListener("visibilitychange",async()=>{
+ if(document.hidden||!R)return;keepAlive(1);
+ if(R.lk&&R.lk.state=="disconnected")await connectLK();
+ else if(R.lk){R.lk.startAudio().catch(()=>{});if(R.mic&&!R.lk.localParticipant.isMicrophoneEnabled)R.lk.localParticipant.setMicrophoneEnabled(true).catch(()=>{})}
+});
 /* ---- ورود با لینک ---- */
 if(/^#room-[\w-]+$/.test(location.hash)){const id=location.hash.slice(6);dlg("<p>به این اتاق وارد می‌شوید؟</p>",[["لغو","g"],["ورود","",()=>{setTimeout(()=>enterRoom({id,role:"member"}),0)}]])}
-syncProfile();render();
+document.title=CONFIG.APP_NAME;prune();syncProfile();render();setInterval(()=>{prune();if(S.tab=="pub"&&!R)pubView()},30000);
 </script></body></html>
