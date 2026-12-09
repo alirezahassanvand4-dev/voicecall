@@ -131,7 +131,7 @@ const avh=(n,p)=>`<div class="av" style="${p?`background-image:url(${p})`:""}">$
 async function sb(path,opt){
  if(!CONFIG.SB_URL||!CONFIG.SB_KEY)throw new Error("کلید Supabase هنوز در CONFIG وارد نشده");
  const r=await fetch(CONFIG.SB_URL+"/rest/v1/"+path,{...opt,headers:{apikey:CONFIG.SB_KEY,...(CONFIG.SB_KEY.startsWith("sb_")?{}:{Authorization:"Bearer "+CONFIG.SB_KEY}),"Content-Type":"application/json",Prefer:"return=minimal",...(opt&&opt.headers)}});
- if(!r.ok){const e=new Error("خطای سرور");e.code=r.status;throw e}
+ if(!r.ok){const e=new Error("خطای سرور ("+r.status+")");e.code=r.status;throw e}
  const t=await r.text();return t?JSON.parse(t):null;
 }
 const jb=o=>({method:"POST",body:JSON.stringify(o)});
