@@ -55,8 +55,8 @@ nav svg{width:30px;height:30px;fill:currentColor}
 .talk{animation:wig .4s ease-in-out infinite}
 @property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes rot{to{--ang:360deg}}
-#sb{position:relative;box-shadow:0 0 0 1px #2de2d622}
-#sb::before{content:"";position:absolute;inset:-3px;border-radius:17px;background:conic-gradient(from var(--ang),transparent 0%,transparent 55%,#2de2d6 80%,transparent 100%);filter:blur(5px);opacity:.55;z-index:-1;animation:rot 4s linear infinite}.chip{isolation:isolate}
+#sb{position:relative;box-shadow:0 0 0 1px #2de2d622,0 0 12px #2de2d618}
+#sb::before{content:"";position:absolute;inset:-2px;border-radius:16px;background:conic-gradient(from var(--ang),transparent 0%,transparent 60%,#2de2d6 85%,transparent 100%);opacity:.5;z-index:-1;animation:rot 6s linear infinite}.chip{isolation:isolate}
 #sb{margin:0 10px;flex:none;background:#121212;border-radius:14px;padding:6px;display:flex;flex-direction:column;gap:6px}
 #sb .top{display:flex;gap:6px;align-items:center}
 #sb input{background:#000;border-radius:11px;padding:8px 11px;font-size:13px}
@@ -88,14 +88,16 @@ nav svg{width:30px;height:30px;fill:currentColor}
 #cams .tile.big{position:absolute;left:8px;right:8px;top:var(--bt);bottom:130px;width:auto;height:auto;z-index:5}
 .tile.big video{object-fit:contain}
 #fw:fullscreen,#fw.fsx{aspect-ratio:auto!important;border-radius:0!important}
+#lnd{display:none}#fw.fsx #lnd{display:inline-block}
+#fw.fsx.land{inset:auto!important;top:0!important;left:0!important;width:100dvh!important;height:100dvw!important;transform-origin:0 0;transform:translateX(100dvw) rotate(90deg)}
 #fw.fsx{position:fixed!important;inset:0;z-index:30;width:100%;height:100%}
 #msgs{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;padding:10px 14px 130px;overflow:hidden;pointer-events:none}
 .msg{background:#121212cc;border-radius:11px;padding:6px 10px;font-size:13px;align-self:flex-start;max-width:90%;word-break:break-word}
 .msg b{margin-inline-end:7px}
-.ctl{position:absolute;z-index:7;display:grid;place-items:center;border-radius:50%;background:#0008;border:2px solid var(--c,#a0a0a0);box-shadow:0 0 10px var(--c,#a0a0a0),inset 0 0 8px var(--c,#a0a0a0);transition:opacity .2s}
+.ctl{position:absolute;z-index:7;display:grid;place-items:center;border-radius:50%;background:#0008;border:2px solid var(--c,#a0a0a0);box-shadow:0 0 5px var(--c,#a0a0a0);transition:opacity .2s}
 .ctl svg{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #bx{left:40px;bottom:14px;width:46px;height:46px;--c:#a0a0a0}#bx svg{width:21px}
-#bm{left:50%;transform:translateX(-50%);bottom:12px;width:62px;height:62px;--c:#fff}#bm svg{width:28px}
+#bm{left:50%;transform:translateX(-50%);bottom:8px;width:76px;height:76px;--c:#fff}#bm svg{width:36px}
 #bm.on{--c:var(--g)}#bh{right:40px;bottom:14px;width:46px;height:46px}#bh.on{--c:var(--y)}#bh svg{width:22px}
 #bc{right:10px;bottom:72px;width:38px;height:38px;--c:#b46bff}#bc svg{width:18px}
 #bs{left:10px;bottom:72px;width:38px;height:38px;--c:#a0a0a0}#bs svg{width:18px}
@@ -318,7 +320,7 @@ async function doSearch(){
 async function play(id,k,t0){
  if(!R)return;await loadYT();if(!R)return;stopMedia();R.kind=k;mk();R.cur={id,k};
  const c=canCtl()?`<button ${k=="f"?"":'class="pp" '}onclick="stopMedia(1)">${k=="f"?"بستن":"✕"}</button>`:"";
- $("#mx").innerHTML=k=="f"?`<div id="fw"><div id="ytp"></div><div class="ov"><button id="fsb" onclick="fs()">تمام صفحه</button>${c}</div></div>`
+ $("#mx").innerHTML=k=="f"?`<div id="fw"><div id="ytp"></div><div class="ov"><button id="fsb" onclick="fs()">تمام صفحه</button><button id="lnd" onclick="land()">افقی</button>${c}</div></div>`
  :`<div id="mp"><div id="ytm"><div id="ytp"></div></div><button class="pp" id="ppb" onclick="pp()">▶</button><input type="range" id="sk" min="0" max="100" step="0.1" value="0" oninput="R.drag=1" onchange="seek(this.value)">${c}</div>`;
  drawMem();
  R.yt=new YT.Player("ytp",{width:"100%",height:"100%",videoId:id,playerVars:{autoplay:1,playsinline:1,rel:0,controls:k=="f"?1:0,modestbranding:1,vq:"hd1080",origin:location.origin},events:{
@@ -331,8 +333,9 @@ function rem(){R.rem=1;clearTimeout(R.rt);R.rt=setTimeout(()=>R.rem=0,2500)}
 function seek(v){const d=R.yt&&R.yt.getDuration();R.drag=0;if(!d)return;const t=v/100*d;R.yt.seekTo(t,true);if(canCtl())bc({t:"ctl",a:"seek",v:t})}
 function pp(){if(!R.yt)return;const w=!R.pl;w?R.yt.playVideo():R.yt.pauseVideo();if(canCtl())bc({t:"ctl",a:w?"play":"pause"})}
 function ctl(d){const y=R.yt;if(!y)return;rem();if(d.a=="play")y.playVideo();else if(d.a=="pause")y.pauseVideo();else if(d.a=="seek")y.seekTo(d.v,true)}
-function fs(){const w=$("#fw");if(!w)return;const on=w.classList.toggle("fsx");$("#fsb").textContent=on?"بازگشت":"تمام صفحه";if(on){R.nat=0;try{const q=(w.requestFullscreen||w.webkitRequestFullscreen).call(w);if(q&&q.then)q.then(()=>R.nat=1).catch(()=>{})}catch(e){}}else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
-document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&R&&R.nat){R.nat=0;const w=$("#fw");if(w){w.classList.remove("fsx");$("#fsb").textContent="تمام صفحه"}}});
+function fs(){const w=$("#fw");if(!w)return;const on=w.classList.toggle("fsx");$("#fsb").textContent=on?"بازگشت":"تمام صفحه";if(on){R.nat=0;try{const q=(w.requestFullscreen||w.webkitRequestFullscreen).call(w);if(q&&q.then)q.then(()=>R.nat=1).catch(()=>{})}catch(e){}}else{w.classList.remove("land");$("#lnd").textContent="افقی";try{screen.orientation.unlock()}catch(e){}if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}}
+function land(){const w=$("#fw");if(!w||!w.classList.contains("fsx"))return;const b=$("#lnd");if(b.textContent=="افقی"){b.textContent="عمودی";const so=screen.orientation;if(so&&so.lock&&document.fullscreenElement)so.lock("landscape").catch(()=>w.classList.add("land"));else w.classList.add("land")}else{b.textContent="افقی";w.classList.remove("land");try{screen.orientation.unlock()}catch(e){}}}
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&R&&R.nat){R.nat=0;const w=$("#fw");if(w){w.classList.remove("fsx","land");$("#fsb").textContent="تمام صفحه";$("#lnd").textContent="افقی"}}});
 /* ---- دوربین ---- */
 function tile(id,name,track){
  let t=document.getElementById("t-"+id);
@@ -390,7 +393,7 @@ async function connectLK(){
  try{
   if(R.lk){try{R.lk.disconnect()}catch(e){}R.lk=null}
   await loadLK();const L=window.LivekitClient;
-  const t=await(await fetch(`${CONFIG.TOKEN_ENDPOINT}?room=${encodeURIComponent(R.id)}&name=${encodeURIComponent(S.name)}&identity=${S.id}&role=${R.role}`)).json();
+  const rs=await fetch(`${CONFIG.TOKEN_ENDPOINT}?room=${encodeURIComponent(R.id)}&name=${encodeURIComponent(S.name)}&identity=${S.id}&role=${R.role}`);if(!rs.ok)throw new Error("سرور توکن "+rs.status);const t=await rs.json();if(!t.token)throw new Error("توکن خالی");
   const room=new L.Room({adaptiveStream:true,dynacast:true,audioCaptureDefaults:{noiseSuppression:true,echoCancellation:true}});
   const add=p=>{R.M.set(p.identity,{id:p.identity,name:p.name||p.identity,photo:"",role:mdOf(p).role||"member",hand:false,muted:!p.isMicrophoneEnabled});drawMem()};
   room.on(L.RoomEvent.ParticipantConnected,p=>{add(p);bc({t:"prof",p:R.thumb},p.identity);if(isAdm()){const to=p.identity;if(R.cur&&R.yt)bc({t:"media",id:R.cur.id,k:R.cur.k,t0:R.yt.getCurrentTime?R.yt.getCurrentTime():0},to);bc({t:"mem",v:R.mem},to);bc({t:"chatoff",v:R.chatOff},to)}});
@@ -420,7 +423,7 @@ async function connectLK(){
    else if(adm&&d.t=="end")exit();
   });
   R.thumb=await thumb();await room.connect(CONFIG.LIVEKIT_URL,t.token);R.lk=room;bc({t:"prof",p:R.thumb});room.startAudio().catch(()=>{});if(R.mic)room.localParticipant.setMicrophoneEnabled(true,{noiseSuppression:R.ns,echoCancellation:!R.hp,autoGainControl:false}).catch(()=>{});room.remoteParticipants.forEach(add);
- }catch(e){toast("اتصال LiveKit برقرار نشد")}
+ }catch(e){toast("اتصال LiveKit برقرار نشد: "+(e.message||""))}
 }
 /* ---- ادامه تماس در پس‌زمینه ---- */
 let WL=null;
