@@ -280,8 +280,8 @@ async function mic(on){
  on=on===undefined?!R.mic:on;if(on&&R.blocked)return toast("مدیر شما را ساکت کرده است");
  try{
   if(R.lk){await R.lk.localParticipant.setMicrophoneEnabled(on,{noiseSuppression:R.ns,echoCancellation:!R.hp,autoGainControl:false})}
-  else if(on){R.stream=await navigator.mediaDevices.getUserMedia({audio:{noiseSuppression:R.ns,echoCancellation:!R.hp}})}
-  else if(R.stream){R.stream.getTracks().forEach(t=>t.stop());R.stream=null}
+  else if(on){if(R.stream)R.stream.getAudioTracks().forEach(t=>t.enabled=true);else R.stream=await navigator.mediaDevices.getUserMedia({audio:{noiseSuppression:R.ns,echoCancellation:!R.hp}})}
+  else if(R.stream){R.stream.getAudioTracks().forEach(t=>t.enabled=false)}
  }catch(e){return toast("دسترسی به میکروفون ممکن نشد")}
  if(on&&me().forceMute)return;
  R.mic=on;me().muted=!on;$("#bm").classList.toggle("on",on);$("#bm").classList.toggle("off",!on);drawMem();
@@ -369,8 +369,8 @@ function sheet(){
  $("#room").append(h);
 }
 function people(){const a=[...R.M.values()];return `<div class="ppl"><div class="ph"><b>در کال</b><span class="pc">${a.length} نفر</span></div><div class="pg">${a.map(p=>`<div class="pp2">${avh(p.name,p.photo)}<span>${esc(p.name)}</span>${p.role=="owner"?'<i class="bdg o">'+CK+'</i>':p.role=="admin"?'<i class="bdg">'+CK+'</i>':""}</div>`).join("")}</div></div>`}
-function toggleHP(){R.hp=!R.hp;if(R.mic){mic(false).then(()=>mic(true))}}
-function toggleNS(){R.ns=!R.ns;if(R.mic){mic(false).then(()=>mic(true))}}
+function toggleHP(){R.hp=!R.hp;if(R.stream){R.stream.getTracks().forEach(t=>t.stop());R.stream=null}if(R.mic){mic(false).then(()=>mic(true))}}
+function toggleNS(){R.ns=!R.ns;if(R.stream){R.stream.getTracks().forEach(t=>t.stop());R.stream=null}if(R.mic){mic(false).then(()=>mic(true))}}
 function copyLink(){const l=location.href.split("#")[0]+"#room-"+R.id;(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>toast("لینک کپی شد"),()=>dlg(`<p>لینک اتاق</p><input value="${l}" onfocus="this.select()">`,[["بستن","g"]]))}
 async function invite(){
  const id=$("#iv").value.trim();if(!id)return;
@@ -394,7 +394,7 @@ async function connectLK(){
   if(R.lk){try{R.lk.disconnect()}catch(e){}R.lk=null}
   await loadLK();const L=window.LivekitClient;
   const rs=await fetch(`${CONFIG.TOKEN_ENDPOINT}?room=${encodeURIComponent(R.id)}&name=${encodeURIComponent(S.name)}&identity=${S.id}&role=${R.role}`);if(!rs.ok)throw new Error("سرور توکن "+rs.status);const t=await rs.json();if(!t.token)throw new Error("توکن خالی");
-  const room=new L.Room({adaptiveStream:true,dynacast:true,publishDefaults:{stopMicTrackOnMute:true},audioCaptureDefaults:{noiseSuppression:true,echoCancellation:true}});
+  const room=new L.Room({adaptiveStream:true,dynacast:true,audioCaptureDefaults:{noiseSuppression:true,echoCancellation:true}});
   const add=p=>{R.M.set(p.identity,{id:p.identity,name:p.name||p.identity,photo:"",role:mdOf(p).role||"member",hand:false,muted:!p.isMicrophoneEnabled});drawMem()};
   room.on(L.RoomEvent.ParticipantConnected,p=>{add(p);bc({t:"prof",p:R.thumb},p.identity);if(isAdm()){const to=p.identity;if(R.cur&&R.yt)bc({t:"media",id:R.cur.id,k:R.cur.k,t0:R.yt.getCurrentTime?R.yt.getCurrentTime():0},to);bc({t:"mem",v:R.mem},to);bc({t:"chatoff",v:R.chatOff},to)}});
   room.on(L.RoomEvent.ParticipantDisconnected,p=>{R.M.delete(p.identity);untile(p.identity);drawMem()});
