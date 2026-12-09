@@ -57,13 +57,22 @@ nav svg{width:30px;height:30px;fill:currentColor}
 #mp input[type=range]{padding:0;border:0;background:none;direction:ltr}
 #fw{position:relative;aspect-ratio:16/9;background:#000;border-radius:11px;overflow:hidden}
 #fw iframe{width:100%;height:100%;border:0}
-#fw .ov{position:absolute;top:6px;inset-inline:6px;display:flex;gap:6px;justify-content:flex-end}
+#fw .ov{z-index:2;position:absolute;top:6px;inset-inline:6px;display:flex;gap:6px;justify-content:flex-end}
 #fw .ov button{background:#a0a0a080;padding:4px 10px;border-radius:9px;font-size:12px;backdrop-filter:blur(4px)}
-#ytm{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+#ytm{position:fixed;right:0;bottom:0;width:200px;height:200px;opacity:.01;pointer-events:none;z-index:-1}
+#cams{display:flex;flex-wrap:wrap;gap:6px;padding:6px 10px 0;flex:none;justify-content:center}
+#cams:empty{display:none}
+.tile{position:relative;width:100%;height:30vh;background:#111;border-radius:12px;overflow:hidden}
+#cams.multi .tile{width:calc(50% - 3px);height:22vh}
+.tile video{width:100%;height:100%;object-fit:cover}
+.tile span{position:absolute;bottom:4px;inset-inline-start:6px;font-size:11px;background:#000a;padding:2px 7px;border-radius:8px}
+#cams .tile.big{position:absolute;left:8px;right:8px;top:var(--bt);bottom:130px;width:auto;height:auto;z-index:5}
+.tile.big video{object-fit:contain}
+#fw:fullscreen{aspect-ratio:auto;border-radius:0}
 #msgs{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;padding:10px 14px 130px;overflow:hidden;pointer-events:none}
 .msg{background:#121212cc;border-radius:11px;padding:6px 10px;font-size:13px;align-self:flex-start;max-width:90%;word-break:break-word}
 .msg b{margin-inline-end:7px}
-.ctl{position:absolute;display:grid;place-items:center;border-radius:50%;background:#0008;border:2px solid var(--c,#a0a0a0);box-shadow:0 0 10px var(--c,#a0a0a0),inset 0 0 8px var(--c,#a0a0a0);transition:opacity .2s}
+.ctl{position:absolute;z-index:7;display:grid;place-items:center;border-radius:50%;background:#0008;border:2px solid var(--c,#a0a0a0);box-shadow:0 0 10px var(--c,#a0a0a0),inset 0 0 8px var(--c,#a0a0a0);transition:opacity .2s}
 .ctl svg{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #bx{left:40px;bottom:14px;width:46px;height:46px;--c:#a0a0a0}#bx svg{width:21px}
 #bm{left:50%;transform:translateX(-50%);bottom:12px;width:62px;height:62px;--c:#fff}#bm svg{width:28px}
@@ -72,11 +81,11 @@ nav svg{width:30px;height:30px;fill:currentColor}
 #bs{left:10px;bottom:72px;width:38px;height:38px;--c:#a0a0a0}#bs svg{width:18px}
 .slash{display:none}.off .slash{display:block}
 .hide{opacity:0;pointer-events:none}
-#cb{position:absolute;inset-inline:10px;bottom:10px;display:flex;gap:8px;align-items:center;background:#121212;border-radius:16px;padding:6px}
+#cb{position:absolute;z-index:7;inset-inline:10px;bottom:10px;display:flex;gap:8px;align-items:center;background:#121212;border-radius:16px;padding:6px}
 #cb input{background:none;border:0;padding:8px}
 #cb button{width:38px;height:38px;border-radius:50%;background:var(--a);display:grid;place-items:center;flex:none}
 #cb button{order:-1}#cb button.dn{background:#2a2a2a}#cb button.dn svg{stroke:#fff}#cb button svg{stroke:#000}#cb svg{width:20px;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.sheet{position:absolute;left:10px;right:10px;bottom:120px;max-height:62%;overflow:auto;background:#0d0d0d;border:2px solid #9a9a9a;border-radius:18px;box-shadow:0 0 14px #9a9a9a99;padding:14px;z-index:6}
+.sheet{position:absolute;left:10px;right:10px;bottom:120px;max-height:62%;overflow:auto;background:#0d0d0d;border:2px solid #9a9a9a;border-radius:18px;box-shadow:0 0 14px #9a9a9a99;padding:14px;z-index:8}
 .sheet h3{font-size:13px;color:var(--m);margin:14px 0 6px;font-weight:600}
 .sheet .li button{padding:5px 10px;border-radius:9px;background:#222;font-size:12px;margin-inline-start:5px}
 .tg{width:44px;height:26px;border-radius:13px;background:#2c2c2c;position:relative;flex:none}
@@ -90,7 +99,8 @@ nav svg{width:30px;height:30px;fill:currentColor}
 const CONFIG={
  LIVEKIT_URL:"wss://voicechat-hc37jwju.livekit.cloud",          // مثال: wss://your-project.livekit.cloud
  TOKEN_ENDPOINT:"https://pkipuwkmmzvilhncbeqc.supabase.co/functions/v1/token",       // GET ?room=&name=&identity=&role= → {token}
- API:"",                  // سرور درخواست‌ها/دعوت‌ها (توضیح در پیام)
+ SB_URL:"https://pkipuwkmmzvilhncbeqc.supabase.co",
+ SB_KEY:"sb_publishable_ZtrpufGPAIMPF5Og9kjV_Q_XEeiPDjb",               // کلید anon/publishable سوپابیس
  YT_KEY:"AIzaSyBwH0RuluB0o_8g-PHP8P0B6mHNzcWlskM",               // کلید YouTube Data API برای جستجوی نامی
  SUPPORT:"https://t.me/Electronil6"               // لینک پشتیبانی، مثل https://t.me/xxxx
 };
@@ -118,10 +128,14 @@ const log=t=>{S.act.unshift({t,d:new Date().toLocaleString("fa-IR")});S.act=S.ac
 const toast=m=>{const e=document.createElement("div");e.className="toast";e.textContent=m;document.body.append(e);setTimeout(()=>e.remove(),2800)};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const avh=(n,p)=>`<div class="av" style="${p?`background-image:url(${p})`:""}">${p?"":esc((n||"?")[0])}</div>`;
-async function api(path,opt){
- if(!CONFIG.API)throw new Error("سرور متصل نیست. آدرس API را در CONFIG وارد کنید.");
- const r=await fetch(CONFIG.API+path,opt);if(!r.ok)throw new Error("خطای سرور");return r.json();
+async function sb(path,opt){
+ if(!CONFIG.SB_URL||!CONFIG.SB_KEY)throw new Error("کلید Supabase هنوز در CONFIG وارد نشده");
+ const r=await fetch(CONFIG.SB_URL+"/rest/v1/"+path,{...opt,headers:{apikey:CONFIG.SB_KEY,...(CONFIG.SB_KEY.startsWith("sb_")?{}:{Authorization:"Bearer "+CONFIG.SB_KEY}),"Content-Type":"application/json",Prefer:"return=minimal",...(opt&&opt.headers)}});
+ if(!r.ok){const e=new Error("خطای سرور");e.code=r.status;throw e}
+ const t=await r.text();return t?JSON.parse(t):null;
 }
+const jb=o=>({method:"POST",body:JSON.stringify(o)});
+function syncProfile(){sb("vc_profiles?on_conflict=id",{...jb({id:S.id,name:S.name,photo:S.photo}),headers:{Prefer:"resolution=merge-duplicates,return=minimal"}}).catch(()=>{})}
 function dlg(html,btns){
  const m=document.createElement("div");m.className="mask";
  m.innerHTML=`<div class="dlg">${html}<div class="row"></div></div>`;
@@ -137,35 +151,56 @@ function nav(){
 function go(t){S.tab=t;save();render()}
 function render(){nav();({pub:pubView,prv:prvView,set:setView})[S.tab]()}
 async function pubView(){
- const m=$("#main");
- const L=(a,e)=>a.length?a.map(r=>`<div class="card"><div class="grow"><b>${esc(r.name||r.id)}</b><div class="sub">${esc(r.date||"")}</div></div><button class="btn" onclick="enterRoom({id:'${esc(r.id)}',role:'member'})">ورود</button></div>`).join(""):`<div class="empty">${e}</div>`;
- try{if(CONFIG.API)S.rooms=await api("/rooms?uid="+S.id)}catch(e){}
- m.innerHTML=`<h2>اتاق‌هایی که دعوت شده‌اید</h2>${L(S.rooms.invited,"دعوتی ندارید.")}<h2 style="margin-top:20px">تاریخچه اتاق‌ها</h2>${L(S.rooms.history,"هنوز در اتاقی نبوده‌اید.")}`;
+ const draw=()=>{
+  const L=(a,e)=>a.length?a.map(r=>`<div class="card"><div class="grow"><b>${esc(r.name||r.id)}</b><div class="sub">${esc(r.date||"")}</div></div><button class="btn" onclick="enterRoom({id:'${esc(r.id)}',role:'member'})">ورود</button></div>`).join(""):`<div class="empty">${e}</div>`;
+  $("#main").innerHTML=`<h2>اتاق‌هایی که دعوت شده‌اید</h2>${L(S.rooms.invited,"دعوتی ندارید.")}<h2 style="margin-top:20px">تاریخچه اتاق‌ها</h2>${L(S.rooms.history,"هنوز در اتاقی نبوده‌اید.")}`;
+ };
+ draw();
+ try{const r=await sb(`vc_invites?to_id=eq.${S.id}&order=created.desc&limit=20`);S.rooms.invited=r.map(x=>({id:x.room,name:"دعوت از "+x.from_name,date:new Date(x.created).toLocaleString("fa-IR")}));if(S.tab=="pub")draw()}catch(e){}
 }
-async function prvView(){
- const m=$("#main");
- try{if(CONFIG.API){const d=await api("/requests?uid="+S.id);S.inv=d.in||[];S.out=d.out||[];S.contacts=d.contacts||[]}}catch(e){}
- const list=S.sub=="in"?S.inv:S.out;
- m.innerHTML=`<div style="display:flex;gap:8px"><input id="tid" placeholder="آیدی کاربر"><button class="btn" onclick="sendReq()" style="flex:none">درخواست</button></div>
- <div class="seg"><button class="${S.sub=="in"?"on":""}" onclick="S.sub='in';render()">درخواست‌های دریافتی</button><button class="${S.sub=="out"?"on":""}" onclick="S.sub='out';render()">درخواست‌های داده‌شده</button></div>
- ${list.length?list.map(r=>`<div class="card">${avh(r.name,r.photo)}<div class="grow"><b>${esc(r.name||r.id)}</b><div class="sub">${esc(r.id)}</div></div>${S.sub=="in"?`<button class="btn" onclick="ansReq('${esc(r.id)}',1)">قبول</button><button class="btn g" onclick="ansReq('${esc(r.id)}',0)">رد</button>`:`<span class="sub">در انتظار</span>`}</div>`).join(""):`<div class="empty">${S.sub=="in"?"درخواست دریافتی ندارید.":"درخواستی نفرستاده‌اید."}</div>`}
- <h2 style="margin-top:18px">مخاطبین</h2>${S.contacts.length?S.contacts.map(c=>`<div class="card">${avh(c.name,c.photo)}<div class="grow"><b>${esc(c.name)}</b></div><button class="btn" onclick="enterRoom({id:'dm-${[S.id,c.id].sort().join("-")}',role:'member',priv:1})">تماس</button></div>`).join(""):`<div class="empty">هنوز مخاطبی ندارید.</div>`}`;
+async function loadPrv(){
+ try{
+  const r=await sb(`vc_requests?or=(from_id.eq.${S.id},to_id.eq.${S.id})&status=neq.rejected&order=created.desc`);
+  const ids=[...new Set(r.flatMap(x=>[x.from_id,x.to_id]).filter(i=>i!=S.id))];
+  const pf=ids.length?await sb(`vc_profiles?id=in.(${ids.join(",")})`):[];
+  const nm=Object.fromEntries(pf.map(p=>[p.id,p]));
+  const w=id=>({id,name:(nm[id]||{}).name||id,photo:(nm[id]||{}).photo||""});
+  S.inv=r.filter(x=>x.to_id==S.id&&x.status=="pending").map(x=>w(x.from_id));
+  S.out=r.filter(x=>x.from_id==S.id&&x.status=="pending").map(x=>w(x.to_id));
+  S.contacts=r.filter(x=>x.status=="accepted").map(x=>w(x.from_id==S.id?x.to_id:x.from_id));
+ }catch(e){toast(e.message)}
+}
+function prvView(){
+ const draw=()=>{
+  const list=S.sub=="in"?S.inv:S.out;
+  $("#main").innerHTML=`<div class="sub" style="margin-bottom:8px">آیدی شما: <b style="color:#fff">${S.id}</b> <button class="btn g" style="padding:3px 10px;font-size:12px" onclick="navigator.clipboard&&navigator.clipboard.writeText('${S.id}');toast('کپی شد')">کپی</button></div>
+  <div style="display:flex;gap:8px"><input id="tid" placeholder="آیدی کاربر"><button class="btn" onclick="sendReq()" style="flex:none">درخواست</button></div>
+  <div class="seg"><button class="${S.sub=="in"?"on":""}" onclick="S.sub='in';draw2()">درخواست‌های دریافتی</button><button class="${S.sub=="out"?"on":""}" onclick="S.sub='out';draw2()">درخواست‌های داده‌شده</button></div>
+  ${list.length?list.map(r=>`<div class="card">${avh(r.name,r.photo)}<div class="grow"><b>${esc(r.name||r.id)}</b><div class="sub">${esc(r.id)}</div></div>${S.sub=="in"?`<button class="btn" onclick="ansReq('${esc(r.id)}',1)">قبول</button><button class="btn g" onclick="ansReq('${esc(r.id)}',0)">رد</button>`:`<span class="sub">در انتظار</span>`}</div>`).join(""):`<div class="empty">${S.sub=="in"?"درخواست دریافتی ندارید.":"درخواستی نفرستاده‌اید."}</div>`}
+  <h2 style="margin-top:18px">مخاطبین</h2>${S.contacts.length?S.contacts.map(c=>`<div class="card">${avh(c.name,c.photo)}<div class="grow"><b>${esc(c.name)}</b></div><button class="btn" onclick="enterRoom({id:'dm-${[S.id,c.id].sort().join("-")}',role:'member',priv:1})">تماس</button></div>`).join(""):`<div class="empty">هنوز مخاطبی ندارید.</div>`}`;
+ };
+ window.draw2=draw;draw();loadPrv().then(()=>{if(S.tab=="prv")draw()});
 }
 async function sendReq(){
  const id=$("#tid").value.trim();if(!id)return toast("آیدی را وارد کنید");
  if(id==S.id)return toast("این آیدی خودتان است");
- try{await api("/requests",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({from:S.id,name:S.name,to:id})});log("درخواست مخاطب برای "+id);toast("درخواست ارسال شد");prvView()}catch(e){toast(e.message)}
+ try{
+  const u=await sb(`vc_profiles?id=eq.${encodeURIComponent(id)}`);if(!u.length)return toast("کاربری با این آیدی پیدا نشد");
+  await sb("vc_requests",jb({from_id:S.id,to_id:id}));log("درخواست مخاطب برای "+id);toast("درخواست ارسال شد");$("#tid").value="";prvView();
+ }catch(e){toast(e.code==409?"قبلاً درخواست داده‌اید":e.message)}
 }
-async function ansReq(id,ok){try{await api("/requests/answer",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({uid:S.id,from:id,accept:ok})});log((ok?"قبول":"رد")+" درخواست "+id);prvView()}catch(e){toast(e.message)}}
+async function ansReq(id,ok){
+ try{await sb(`vc_requests?from_id=eq.${id}&to_id=eq.${S.id}`,{method:"PATCH",body:JSON.stringify({status:ok?"accepted":"rejected"})});log((ok?"قبول":"رد")+" درخواست "+id);prvView()}catch(e){toast(e.message)}
+}
 function setView(){
  $("#main").innerHTML=`<div class="pf"><div class="pw">${avh(S.name,S.photo)}<button class="pen" onclick="editMenu()">${I.pen}</button></div><b style="font-size:18px">${esc(S.name)}</b></div>
  <div class="list"><div class="li" onclick="supp()">ارتباط با پشتیبانی<span class="sub">›</span></div><div class="li" onclick="actv()">فعالیت<span class="sub">›</span></div></div>
  <input type="file" id="pf" accept="image/*" hidden onchange="setPhoto(this.files[0])">`;
 }
 function editMenu(){dlg("",[["تغییر عکس","",()=>{$("#pf").click()}],["تغییر نام","",()=>{setTimeout(nameDlg,0)}],["بستن","g"]])}
-function nameDlg(){dlg(`<p>نام جدید</p><input id="nn" value="${esc(S.name)}" maxlength="30">`,[["تایید","",()=>{const v=$("#nn").value.trim();if(!v)return false;S.name=v;log("تغییر نام");save();setView()}],["لغو","g"]])}
+function nameDlg(){dlg(`<p>نام جدید</p><input id="nn" value="${esc(S.name)}" maxlength="30">`,[["تایید","",()=>{const v=$("#nn").value.trim();if(!v)return false;S.name=v;log("تغییر نام");save();syncProfile();setView()}],["لغو","g"]])}
 function setPhoto(f){
- if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d"),s=Math.min(im.width,im.height);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,256,256);S.photo=c.toDataURL("image/jpeg",.8);log("تغییر عکس");save();setView()};im.src=URL.createObjectURL(f);
+ if(!f)return;const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d"),s=Math.min(im.width,im.height);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,256,256);S.photo=c.toDataURL("image/jpeg",.8);log("تغییر عکس");save();syncProfile();setView()};im.src=URL.createObjectURL(f);
 }
 function supp(){CONFIG.SUPPORT?window.open(CONFIG.SUPPORT,"_blank"):toast("لینک پشتیبانی هنوز تنظیم نشده")}
 function actv(){dlg(`<p><b>فعالیت</b></p>${S.act.length?S.act.map(a=>`<div class="li"><span>${esc(a.t)}</span><span class="sub">${a.d}</span></div>`).join(""):'<div class="empty">فعالیتی ثبت نشده.</div>'}`,[["بستن","g"]])}
@@ -176,9 +211,9 @@ const CK='<svg viewBox="0 0 12 12"><path d="M2.5 6.5l2.4 2.4 4.6-5"/></svg>';
 const colOf=s=>COL[[...s].reduce((a,c)=>a+c.charCodeAt(0),0)%COL.length];
 let R=null;
 async function enterRoom(o){
- R={...o,M:new Map(),mic:false,hand:false,chatOff:false,mem:o.role!="member",ns:true,msgs:[],kind:"",lk:null,tr:null};
+ R={...o,M:new Map(),mic:false,hand:false,chatOff:false,mem:false,ns:true,hp:false,cam:false,cur:null,yt:null,msgs:[],kind:"",lk:null,tr:null};
  R.M.set(S.id,{id:S.id,name:S.name,photo:S.photo,role:o.role,hand:false,muted:true,me:1});
- if(!o.priv)log((o.role=="owner"?"ایجاد":"ورود به")+" اتاق "+o.id);
+ if(!o.priv){log((o.role=="owner"?"ایجاد":"ورود به")+" اتاق "+o.id);S.rooms.history=[{id:o.id,name:"اتاق "+o.id,date:new Date().toLocaleString("fa-IR")},...S.rooms.history.filter(x=>x.id!=o.id)].slice(0,20);save()}
  drawRoom();
  if(CONFIG.LIVEKIT_URL&&CONFIG.TOKEN_ENDPOINT)connectLK();
 }
@@ -186,6 +221,7 @@ function drawRoom(){
  const r=$("#room");r.hidden=false;
  r.innerHTML=`<div id="mem"></div>
  <div id="sb"><div class="top"><button class="mg" onclick="doSearch()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><input id="q" placeholder="جستجوی موسیقی و فیلم..." onkeydown="if(event.key=='Enter')doSearch()"><div class="mt"><button id="k1" onclick="kind('m')">موسیقی</button><button id="k2" onclick="kind('f')">فیلم</button></div></div><div id="mx"></div></div>
+ <div id="cams"></div>
  <div id="msgs"></div>
  <button class="ctl" id="bs" onclick="sheet()">${I.menu}</button>
  <button class="ctl" id="bc" onclick="chat(1)">${I.chat}</button>
@@ -199,13 +235,13 @@ function me(){return R.M.get(S.id)}
 const isAdm=()=>["owner","admin"].includes(me().role);
 function drawMem(){
  $("#mem").innerHTML=[...R.M.values()].map(p=>`<div class="chip">${p.hand?"<i>✋</i>":""}${avh(p.name,p.photo)}<b>${esc(p.name)}${p.role=="owner"?' <span class="bdg o">'+CK+'</span>':p.role=="admin"?' <span class="bdg">'+CK+'</span>':""}${p.muted?" 🔇":""}</b></div>`).join("");
- const s=$("#sb");s.style.display=(isAdm()||R.mem)?"flex":"none";
+ const c=isAdm()||R.mem;$("#sb .top").style.display=c?"flex":"none";$("#sb").style.display=(c||R.cur)?"flex":"none";
 }
 function leave(){
  if(isAdm())dlg("<p>خروج از اتاق</p>",[["بستن برای همه","r",()=>{bc({t:"end"});exit()}],["بستن برای خودم","g",()=>exit()],["لغو","g"]]);
  else dlg("<p>از اتاق خارج می‌شوید؟</p>",[["خروج","r",()=>exit()],["لغو","g"]]);
 }
-function exit(){
+function exit(){clearInterval(R.tm);try{R.yt&&R.yt.destroy()}catch(e){}
  if(R.stream)R.stream.getTracks().forEach(t=>t.stop());
  if(R.lk)R.lk.disconnect();
  const r=$("#room");r.hidden=true;r.innerHTML="";r.className="";R=null;pubView();
@@ -214,8 +250,8 @@ function exit(){
 async function mic(on){
  on=on===undefined?!R.mic:on;
  try{
-  if(R.lk){await R.lk.localParticipant.setMicrophoneEnabled(on,{noiseSuppression:R.ns,echoCancellation:true,autoGainControl:true})}
-  else if(on){R.stream=await navigator.mediaDevices.getUserMedia({audio:{noiseSuppression:R.ns,echoCancellation:true}})}
+  if(R.lk){await R.lk.localParticipant.setMicrophoneEnabled(on,{noiseSuppression:R.ns,echoCancellation:!R.hp,autoGainControl:false})}
+  else if(on){R.stream=await navigator.mediaDevices.getUserMedia({audio:{noiseSuppression:R.ns,echoCancellation:!R.hp}})}
   else if(R.stream){R.stream.getTracks().forEach(t=>t.stop());R.stream=null}
  }catch(e){return toast("دسترسی به میکروفون ممکن نشد")}
  if(on&&me().forceMute)return;
@@ -238,36 +274,60 @@ function addMsg(n,v,id){
 }
 function paintMsgs(){$("#msgs").innerHTML=R.msgs.map(m=>`<div class="msg"><b style="color:${colOf(m.id||m.n)}">${esc(m.n)}</b>${esc(m.v)}</div>`).join("")}
 /* ---- موسیقی و فیلم ---- */
-function kind(k){R.kind=R.kind==k?"":k;$("#k1").className=R.kind=="m"?"on":"";$("#k2").className=R.kind=="f"?"on":"";if(!R.kind)$("#mx").innerHTML=""}
+const canCtl=()=>isAdm()||R.mem;
+function loadYT(){return new Promise(ok=>{if(window.YT&&YT.Player)return ok();window.onYouTubeIframeAPIReady=ok;const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";document.head.append(s)})}
+function mk(){$("#k1").className=R.kind=="m"?"on":"";$("#k2").className=R.kind=="f"?"on":""}
+function kind(k){R.kind=k;mk()}
+function stopMedia(b){clearInterval(R.tm);try{R.yt&&R.yt.destroy()}catch(e){}R.yt=null;R.cur=null;R.pl=false;$("#mx").innerHTML="";drawMem();if(b&&canCtl())bc({t:"stop"})}
 async function doSearch(){
- const q=$("#q").value.trim();if(!q)return;if(!R.kind)kind("m");
- let id=(q.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/)||[])[1];
- if(!id&&CONFIG.YT_KEY){try{const d=await(await fetch("https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=1&q="+encodeURIComponent(q)+"&key="+CONFIG.YT_KEY)).json();id=d.items[0].id.videoId}catch(e){}}
- if(!id)return toast(CONFIG.YT_KEY?"نتیجه‌ای پیدا نشد":"لینک یوتیوب را وارد کنید (جستجوی نامی نیاز به کلید دارد)");
+ const q=$("#q").value.trim();if(!q)return;if(!canCtl())return toast("جستجو برای شما فعال نیست");
+ if(!R.kind){R.kind="m";mk()}
+ if(R.kind=="f"&&R.cam)return toast("ابتدا دوربین را ببندید");
+ let id=(q.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/)||[])[1];
+ if(!id&&CONFIG.YT_KEY){try{const d=await(await fetch("https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=1&videoEmbeddable=true&q="+encodeURIComponent(q)+"&key="+CONFIG.YT_KEY)).json();id=d.items[0].id.videoId}catch(e){}}
+ if(!id)return toast("نتیجه‌ای پیدا نشد؛ لینک یوتیوب را امتحان کنید");
  play(id,R.kind);bc({t:"media",id,k:R.kind});
 }
-function play(id,k){
- R.kind=k;$("#k1").className=k=="m"?"on":"";$("#k2").className=k=="f"?"on":"";
- const src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&enablejsapi=1&rel=0&origin=${encodeURIComponent(location.origin)}`;
- const f=`<iframe id="yt" src="${src}" allow="autoplay; fullscreen" allowfullscreen onload="this.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),'*')"></iframe>`;
- $("#mx").innerHTML=k=="f"?`<div id="fw">${f}<div class="ov"><button onclick="$('#fw').requestFullscreen()">تمام صفحه</button><button onclick="kind('f')">بستن</button></div></div>`
- :`<div id="mp"><div id="ytm">${f}</div><button class="pp" onclick="yc(R.pl?'pauseVideo':'playVideo')">${I.hand.replace(/<path[^>]*\/>/,'<path d="M8 5l11 7-11 7z"/>')}</button><input type="range" id="sk" min="0" max="100" value="0" oninput="seek(this.value)"><button class="pp" onclick="kind('m')" style="border-color:#555">✕</button></div>`;
+async function play(id,k,t0){
+ if(!R)return;await loadYT();if(!R)return;stopMedia();R.kind=k;mk();R.cur={id,k};
+ const c=canCtl()?`<button ${k=="f"?"":'class="pp" '}onclick="stopMedia(1)">${k=="f"?"بستن":"✕"}</button>`:"";
+ $("#mx").innerHTML=k=="f"?`<div id="fw"><div id="ytp"></div><div class="ov"><button id="fsb" onclick="fs()">تمام صفحه</button>${c}</div></div>`
+ :`<div id="mp"><div id="ytm"><div id="ytp"></div></div><button class="pp" id="ppb" onclick="pp()">▶</button><input type="range" id="sk" min="0" max="100" step="0.1" value="0" oninput="R.drag=1" onchange="seek(this.value)">${c}</div>`;
+ drawMem();
+ R.yt=new YT.Player("ytp",{width:"100%",height:"100%",videoId:id,playerVars:{autoplay:1,playsinline:1,rel:0,controls:k=="f"?1:0,modestbranding:1,vq:"hd1080",origin:location.origin},events:{
+  onReady:e=>{try{e.target.setPlaybackQuality("hd1080")}catch(x){}if(t0)e.target.seekTo(t0,true);e.target.playVideo()},
+  onStateChange:e=>{R.pl=e.data==1;const b=$("#ppb");if(b)b.textContent=R.pl?"❚❚":"▶"}}});
+ R.tm=setInterval(tick,500);
 }
-function yc(fn,a){const f=$("#yt");f&&f.contentWindow.postMessage(JSON.stringify({event:"command",func:fn,args:a||""}),"*")}
-function seek(v){if(R.dur)yc("seekTo",[v/100*R.dur,true])}
-addEventListener("message",e=>{
- if(!R||!/youtube/.test(e.origin))return;let d;try{d=JSON.parse(e.data)}catch(x){return}
- const i=d.info;if(!i)return;if(i.duration)R.dur=i.duration;if(i.playerState!==undefined)R.pl=i.playerState==1;
- const s=$("#sk");if(s&&i.currentTime&&R.dur&&document.activeElement!==s)s.value=i.currentTime/R.dur*100;
-});
+function tick(){const y=R&&R.yt;if(!y||!y.getCurrentTime)return;const s=$("#sk"),d=y.getDuration();if(s&&d&&!R.drag)s.value=y.getCurrentTime()/d*100}
+function seek(v){const d=R.yt&&R.yt.getDuration();R.drag=0;if(!d)return;const t=v/100*d;R.yt.seekTo(t,true);if(canCtl())bc({t:"ctl",a:"seek",v:t})}
+function pp(){if(!R.yt)return;const w=!R.pl;w?R.yt.playVideo():R.yt.pauseVideo();if(canCtl())bc({t:"ctl",a:w?"play":"pause"})}
+function ctl(d){const y=R.yt;if(!y)return;if(d.a=="play")y.playVideo();else if(d.a=="pause")y.pauseVideo();else if(d.a=="seek")y.seekTo(d.v,true)}
+function fs(){const w=$("#fw");if(!w)return;if(document.fullscreenElement)document.exitFullscreen();else(w.requestFullscreen||w.webkitRequestFullscreen).call(w)}
+document.addEventListener("fullscreenchange",()=>{const b=$("#fsb");if(b)b.textContent=document.fullscreenElement?"بازگشت":"تمام صفحه"});
+/* ---- دوربین ---- */
+function tile(id,name,track){
+ let t=document.getElementById("t-"+id);
+ if(!t){t=document.createElement("div");t.id="t-"+id;t.className="tile";t.onclick=()=>bigT(t);$("#cams").append(t)}
+ t.innerHTML="";const v=track.attach();v.muted=true;v.autoplay=true;v.setAttribute("playsinline","");t.append(v);
+ const n=document.createElement("span");n.textContent=name;t.append(n);cams();
+}
+function untile(id){const t=document.getElementById("t-"+id);t&&t.remove();cams()}
+function cams(){const c=$("#cams");if(c)c.className=c.children.length>1?"multi":""}
+function bigT(t){const on=t.classList.contains("big");document.querySelectorAll(".tile.big").forEach(x=>x.classList.remove("big"));if(!on){t.style.setProperty("--bt",($("#sb").getBoundingClientRect().bottom+8)+"px");t.classList.add("big")}}
+async function camera(b){
+ if(!R.lk)return toast("اتصال LiveKit برقرار نیست");
+ if(!R.cam&&R.cur&&R.cur.k=="f")return toast("ابتدا فیلم را ببندید");
+ try{await R.lk.localParticipant.setCameraEnabled(!R.cam);R.cam=!R.cam;if(b)b.textContent=R.cam?"بستن":"باز کردن"}catch(e){toast("دسترسی به دوربین ممکن نشد")}
+}
 /* ---- تنظیمات اتاق ---- */
 function sheet(){
  const old=$(".sheet");if(old)return old.remove();
  const adm=isAdm(),own=me().role=="owner";
  const tg=(l,on,fn)=>`<div class="li"><span>${l}</span><div class="tg ${on?"on":""}" onclick="${fn};this.classList.toggle('on')"></div></div>`;
  const h=document.createElement("div");h.className="sheet";
- h.innerHTML=`${tg("حذف نویز",R.ns,"toggleNS()")}${tg("حالت روز",$("#room").classList.contains("day"),"$('#room').classList.toggle('day')")}
- <div class="li"><span>دوربین</span><button onclick="camera()">باز کردن</button></div>
+ h.innerHTML=`${tg("حذف نویز",R.ns,"toggleNS()")}${tg("حالت هدفون (کیفیت بهتر صدا)",R.hp,"toggleHP()")}${tg("حالت روز",$("#room").classList.contains("day"),"$('#room').classList.toggle('day')")}
+ <div class="li"><span>دوربین</span><button onclick="camera(this)">${R.cam?"بستن":"باز کردن"}</button></div>
  <div class="li"><span>لینک اتاق</span><button onclick="copyLink()">کپی</button></div>
  ${adm?`<h3>مدیریت</h3><div class="li"><span>دعوت با آیدی</span></div><div style="display:flex;gap:6px"><input id="iv" placeholder="آیدی دوست"><button class="btn" onclick="invite()">دعوت</button></div>
  <div class="li"><span>بی‌صدا کردن همه</span><button onclick="muteAll()">اجرا</button></div>
@@ -276,45 +336,54 @@ function sheet(){
  ${own?`<h3>سرور دوربین</h3><input id="cm" value="${esc(S.cam)}" placeholder="لینک سرور دوربین" onchange="S.cam=this.value;save()">`:""}`:""}`;
  $("#room").append(h);
 }
+function toggleHP(){R.hp=!R.hp;if(R.mic){mic(false).then(()=>mic(true))}}
 function toggleNS(){R.ns=!R.ns;if(R.mic){mic(false).then(()=>mic(true))}}
 function copyLink(){const l=location.href.split("#")[0]+"#room-"+R.id;(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>toast("لینک کپی شد"),()=>dlg(`<p>لینک اتاق</p><input value="${l}" onfocus="this.select()">`,[["بستن","g"]]))}
-async function invite(){const id=$("#iv").value.trim();if(!id)return;try{await api("/invite",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({room:R.id,from:S.id,to:id})});toast("دعوت ارسال شد");$("#iv").value=""}catch(e){toast(e.message)}}
-async function camera(){
- if(!R.lk)return toast("برای دوربین ابتدا LiveKit را وصل کنید");
- try{await R.lk.localParticipant.setCameraEnabled(true);toast("دوربین روشن شد")}catch(e){toast("دسترسی به دوربین ممکن نشد")}
+async function invite(){
+ const id=$("#iv").value.trim();if(!id)return;
+ try{const u=await sb(`vc_profiles?id=eq.${encodeURIComponent(id)}`);if(!u.length)return toast("کاربری با این آیدی پیدا نشد");
+ await sb("vc_invites",jb({room:R.id,from_id:S.id,from_name:S.name,to_id:id}));toast("دعوت ارسال شد");$("#iv").value=""}catch(e){toast(e.message)}
 }
 function setChat(){R.chatOff=!R.chatOff;bc({t:"chatoff",v:R.chatOff})}
 function muteAll(){bc({t:"muteall"});toast("درخواست بی‌صدا شدن برای همه ارسال شد")}
 function muteOne(id){bc({t:"mute",id})}
 function mkAdm(id){R.M.get(id).role="admin";bc({t:"admin",id});drawMem();$(".sheet").remove();sheet()}
 /* ---- LiveKit ---- */
-function bc(m){if(R&&R.lk)R.lk.localParticipant.publishData(new TextEncoder().encode(JSON.stringify(m)),{reliable:true})}
+function bc(m,to){if(R&&R.lk)R.lk.localParticipant.publishData(new TextEncoder().encode(JSON.stringify(m)),to?{reliable:true,destinationIdentities:[to]}:{reliable:true})}
 function loadLK(){return new Promise((ok,no)=>{if(window.LivekitClient)return ok();const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/livekit-client@2.5.0/dist/livekit-client.umd.min.js";s.onload=ok;s.onerror=no;document.head.append(s)})}
+const mdOf=p=>{try{return JSON.parse(p.metadata||"{}")}catch(e){return{}}};
 async function connectLK(){
  try{
   await loadLK();const L=window.LivekitClient;
   const t=await(await fetch(`${CONFIG.TOKEN_ENDPOINT}?room=${encodeURIComponent(R.id)}&name=${encodeURIComponent(S.name)}&identity=${S.id}&role=${R.role}`)).json();
   const room=new L.Room({audioCaptureDefaults:{noiseSuppression:true,echoCancellation:true}});
-  const add=p=>{let md={};try{md=JSON.parse(p.metadata||"{}")}catch(e){}R.M.set(p.identity,{id:p.identity,name:p.name||p.identity,photo:md.photo||"",role:md.role||"member",hand:false,muted:!p.isMicrophoneEnabled});drawMem()};
-  room.on(L.RoomEvent.ParticipantConnected,add).on(L.RoomEvent.ParticipantDisconnected,p=>{R.M.delete(p.identity);drawMem()});
-  room.on(L.RoomEvent.TrackSubscribed,(tr,pub,p)=>{if(tr.kind=="audio"){const a=tr.attach();a.style.display="none";document.body.append(a)}else{tr.attach().style.cssText="position:absolute;width:0"}});
-  room.on(L.RoomEvent.TrackMuted,(pub,p)=>{const m=R.M.get(p.identity);if(m){m.muted=true;drawMem()}}).on(L.RoomEvent.TrackUnmuted,(pub,p)=>{const m=R.M.get(p.identity);if(m){m.muted=false;drawMem()}});
+  const add=p=>{R.M.set(p.identity,{id:p.identity,name:p.name||p.identity,photo:"",role:mdOf(p).role||"member",hand:false,muted:!p.isMicrophoneEnabled});drawMem()};
+  room.on(L.RoomEvent.ParticipantConnected,p=>{add(p);if(isAdm()){const to=p.identity;if(R.cur&&R.yt)bc({t:"media",id:R.cur.id,k:R.cur.k,t0:R.yt.getCurrentTime?R.yt.getCurrentTime():0},to);bc({t:"mem",v:R.mem},to);bc({t:"chatoff",v:R.chatOff},to)}});
+  room.on(L.RoomEvent.ParticipantDisconnected,p=>{R.M.delete(p.identity);untile(p.identity);drawMem()});
+  room.on(L.RoomEvent.TrackSubscribed,(tr,pub,p)=>{if(tr.kind=="audio"){const a=tr.attach();a.style.display="none";document.body.append(a)}else tile(p.identity,p.name||p.identity,tr)});
+  room.on(L.RoomEvent.TrackUnsubscribed,(tr,pub,p)=>{tr.detach();if(tr.kind=="video")untile(p.identity)});
+  room.on(L.RoomEvent.LocalTrackPublished,pub=>{if(pub.kind=="video"&&pub.track)tile(S.id,S.name,pub.track)});
+  room.on(L.RoomEvent.LocalTrackUnpublished,pub=>{if(pub.kind=="video")untile(S.id)});
+  room.on(L.RoomEvent.TrackMuted,(pub,p)=>{const m=pub.kind=="audio"&&R.M.get(p.identity);if(m){m.muted=true;drawMem()}});
+  room.on(L.RoomEvent.TrackUnmuted,(pub,p)=>{const m=pub.kind=="audio"&&R.M.get(p.identity);if(m){m.muted=false;drawMem()}});
   room.on(L.RoomEvent.DataReceived,(b,p)=>{
    let d;try{d=JSON.parse(new TextDecoder().decode(b))}catch(e){return}
-   const from=p&&R.M.get(p.identity),adm=from&&["owner","admin"].includes(from.role);
-   if(d.t=="chat")addMsg(d.n,d.v,p&&p.identity);
+   if(!p)return;const from=R.M.get(p.identity),A=["owner","admin"],adm=A.includes(mdOf(p).role)||(from&&A.includes(from.role)),ok=adm||R.mem;
+   if(d.t=="chat")addMsg(d.n,d.v,p.identity);
    else if(d.t=="hand"&&from){from.hand=d.v;drawMem()}
-   else if(adm&&d.t=="media")play(d.id,d.k);
-   else if(adm&&d.t=="chatoff"){R.chatOff=d.v}
+   else if(ok&&d.t=="media"){if(!(d.k=="f"&&R.cam))play(d.id,d.k,d.t0)}
+   else if(ok&&d.t=="stop")stopMedia();
+   else if(ok&&d.t=="ctl")ctl(d);
+   else if(adm&&d.t=="chatoff")R.chatOff=d.v;
    else if(adm&&d.t=="mem"){R.mem=d.v;drawMem()}
    else if(adm&&(d.t=="muteall"||(d.t=="mute"&&d.id==S.id))){if(R.mic)mic(false)}
    else if(adm&&d.t=="admin"){const m=R.M.get(d.id);if(m){m.role="admin";drawMem()}}
    else if(adm&&d.t=="end")exit();
   });
-  await room.connect(CONFIG.LIVEKIT_URL,t.token);R.lk=room;room.remoteParticipants.forEach(add);
+  await room.connect(CONFIG.LIVEKIT_URL,t.token);R.lk=room;room.startAudio().catch(()=>{});room.remoteParticipants.forEach(add);
  }catch(e){toast("اتصال LiveKit برقرار نشد")}
 }
 /* ---- ورود با لینک ---- */
 if(/^#room-[\w-]+$/.test(location.hash)){const id=location.hash.slice(6);dlg("<p>به این اتاق وارد می‌شوید؟</p>",[["لغو","g"],["ورود","",()=>{setTimeout(()=>enterRoom({id,role:"member"}),0)}]])}
-render();
+syncProfile();render();
 </script></body></html>
