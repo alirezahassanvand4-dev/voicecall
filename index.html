@@ -185,6 +185,9 @@ html[data-th=rainbow] .chip,html[data-th=rainbow] .card,html[data-th=rainbow] .s
 @keyframes crit{from{transform:translateX(var(--x0))}to{transform:translateX(var(--x1))}}
 .lgA{animation:la .28s step-end infinite}.lgB{opacity:0;animation:lb .28s step-end infinite}
 @keyframes la{50%{opacity:0}}@keyframes lb{0%{opacity:0}50%{opacity:1}}
+.hide{opacity:0!important;pointer-events:none!important}
+.dcube{width:42px;height:42px;padding:5px}
+.dnm{max-width:120px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;line-height:1.3}
 </style></head><body><div id="app"><header id="hd"></header><main id="main"></main>
 <button class="fab" id="fab" onclick="askCreate()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>ایجاد اتاق</button>
 <nav id="nav"></nav></div><div id="room" hidden></div>
@@ -196,6 +199,8 @@ const CONFIG={
  SB_URL:"https://pkipuwkmmzvilhncbeqc.supabase.co",
  SB_KEY:"sb_publishable_ZtrpufGPAIMPF5Og9kjV_Q_XEeiPDjb",               // کلید anon/publishable سوپابیس
  YT_KEY:"AIzaSyBwH0RuluB0o_8g-PHP8P0B6mHNzcWlskM",               // کلید YouTube Data API برای جستجوی نامی
+ TG_LINK:"https://t.me/Electronil6bot",   // لینک مینی‌اپ تلگرام
+ OPEN_IN_TG:false,          // اگر TG_LINK پر باشد، کسی که از مرورگر بیاید به تلگرام فرستاده می‌شود
  OWNER_TG:"Electronil6",    // یوزرنیم تلگرام مالک (بدون @)
  OWNER_ID:"",              // آیدی تو (از بالای تب اتاق خصوصی) برای تأیید تم‌ها
  APP_NAME:"ویسکال",       // اسم برنامه را اینجا عوض کن
@@ -448,7 +453,10 @@ function sheet(){
 function people(){const a=[...R.M.values()];return `<div class="ppl"><div class="ph"><b>در کال</b><span class="pc">${a.length} نفر</span></div><div class="pg">${a.map(p=>`<div class="pp2">${avh(p.name,p.photo)}<span>${esc(p.name)}</span>${p.role=="owner"?'<i class="bdg o">'+CK+'</i>':p.role=="admin"?'<i class="bdg">'+CK+'</i>':""}</div>`).join("")}</div></div>`}
 function toggleHP(){R.hp=!R.hp;if(R.stream){R.stream.getTracks().forEach(t=>t.stop());R.stream=null}if(R.mic){mic(false).then(()=>mic(true))}}
 function toggleNS(){R.ns=!R.ns;if(R.stream){R.stream.getTracks().forEach(t=>t.stop());R.stream=null}if(R.mic){mic(false).then(()=>mic(true))}}
-function copyLink(){const l=location.href.split("#")[0]+"#room-"+R.id;(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>toast("لینک کپی شد"),()=>dlg(`<p>لینک اتاق</p><input value="${l}" onfocus="this.select()">`,[["بستن","g"]]))}
+const roomLink=()=>CONFIG.TG_LINK?CONFIG.TG_LINK+(CONFIG.TG_LINK.includes("?")?"&":"?")+"startapp=room-"+R.id:location.href.split("#")[0]+"#room-"+R.id;
+let JP=0;
+function joinPrompt(id){if(JP||R)return;JP=1;dlg("<p>به این اتاق وارد می‌شوید؟</p>",[["لغو","g",()=>{JP=0}],["ورود","",()=>{JP=0;setTimeout(()=>enterRoom({id,role:"member"}),0)}]])}
+function copyLink(){const l=roomLink();(navigator.clipboard?navigator.clipboard.writeText(l):Promise.reject()).then(()=>toast("لینک کپی شد"),()=>dlg(`<p>لینک اتاق</p><input value="${l}" onfocus="this.select()">`,[["بستن","g"]]))}
 async function invite(){
  const id=$("#iv").value.trim();if(!id)return;
  try{const u=await sb(`vc_profiles?id=eq.${encodeURIComponent(id)}`);if(!u.length)return toast("کاربری با این آیدی پیدا نشد");
@@ -509,8 +517,8 @@ async function connectLK(){
 /* ---- نام برنامه، تم‌ها، صف ---- */
 let TGU="";
 const isOwner=()=>(CONFIG.OWNER_ID&&S.id==CONFIG.OWNER_ID)||(!!TGU&&TGU.toLowerCase()==CONFIG.OWNER_TG.toLowerCase());
-(function(){const s=document.createElement("script");s.src="https://telegram.org/js/telegram-web-app.js";s.onload=()=>{try{const u=Telegram.WebApp.initDataUnsafe.user;TGU=(u&&u.username)||"";if(Telegram.WebApp.ready)Telegram.WebApp.ready();if(TGU){loadThemes();if(S.tab=="set")setView()}}catch(e){}};document.head.append(s)})();
-const canTheme=k=>isOwner()||(S.grants||[]).includes(k);
+(function(){const s=document.createElement("script");s.src="https://telegram.org/js/telegram-web-app.js";s.onload=()=>{try{const u=Telegram.WebApp.initDataUnsafe.user;TGU=(u&&u.username)||"";const W=Telegram.WebApp;if(W.ready)W.ready();if(W.expand)W.expand();const sp=W.initDataUnsafe&&W.initDataUnsafe.start_param;if(sp&&/^room-[\w-]+$/.test(sp))joinPrompt(sp.slice(5));if(!W.initData&&CONFIG.TG_LINK&&CONFIG.OPEN_IN_TG){const h=location.hash.match(/^#(room-[\w-]+)$/);location.replace(CONFIG.TG_LINK+(CONFIG.TG_LINK.includes("?")?"&":"?")+(h?"startapp="+h[1]:""))}if(TGU){loadThemes();if(S.tab=="set")setView()}}catch(e){}};document.head.append(s)})();
+const canTheme=k=>k=="gold"||isOwner()||(S.grants||[]).includes(k);
 function applyTh(){document.documentElement.dataset.th=S.theme||""}
 function thHtml(){return `<h2 style="margin-top:20px">تم‌ها</h2><div class="ths">${[["","پیش‌فرض"],["gold","طلایی"],["pink","صورتی"],["rainbow","هفت‌رنگ"]].map(([k,l])=>`<button class="thb ${(S.theme||"")==k?"on":""}" onclick="setTh('${k}')"><i class="th ${k}"></i><span>${l}${k&&!canTheme(k)?" (قفل)":""}</span></button>`).join("")}</div>`}
 function setTh(k){
@@ -570,7 +578,7 @@ function showDice(name,v){
  z.innerHTML=`<div class="dcube roll" id="dc"></div><div><div class="dnm">${esc(name)}</div><div class="dnum" id="dnum">…</div></div>`;
  z.classList.add("show");let k=0;
  R.dt=setInterval(()=>{const c=$("#dc");if(!c)return clearInterval(R.dt);if(++k>10){clearInterval(R.dt);c.classList.remove("roll");c.innerHTML=face(v);$("#dnum").textContent=v.toLocaleString("fa-IR")}else c.innerHTML=face(1+Math.floor(Math.random()*6))},90);
- R.dh=setTimeout(()=>{const z=$("#dz");if(z)z.classList.remove("show")},20000);
+ R.dh=setTimeout(()=>{const z=$("#dz");if(z)z.classList.remove("show")},10000);
 }
 function rollDice(){
  if(!R.q||R.q.mode!="dice")return;
@@ -608,6 +616,6 @@ document.addEventListener("visibilitychange",async()=>{
  else if(R.lk){R.lk.startAudio().catch(()=>{});if(R.mic&&!R.lk.localParticipant.isMicrophoneEnabled)R.lk.localParticipant.setMicrophoneEnabled(true).catch(()=>{})}
 });
 /* ---- ورود با لینک ---- */
-if(/^#room-[\w-]+$/.test(location.hash)){const id=location.hash.slice(6);dlg("<p>به این اتاق وارد می‌شوید؟</p>",[["لغو","g"],["ورود","",()=>{setTimeout(()=>enterRoom({id,role:"member"}),0)}]])}
+if(/^#room-[\w-]+$/.test(location.hash))joinPrompt(location.hash.slice(6));
 document.title=appName();applyTh();loadThemes();prune();syncProfile();render();setInterval(()=>{prune();if(S.tab=="pub"&&!R)pubView()},30000);
 </script></body></html>
