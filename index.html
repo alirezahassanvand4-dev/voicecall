@@ -161,6 +161,30 @@ html[data-th=rainbow] #room::before,html[data-th=rainbow] #app::before{content:"
 html[data-th=rainbow] #sb{background:#000a}
 html[data-th=rainbow] #sb:not(.game)::before{background:conic-gradient(from var(--ang),#ff3b6b,#ffb23b,#4bff7a,#3bd5ff,#8a5bff,#ff5bd6,#ff3b6b);opacity:.45}
 html[data-th=rainbow] .chip,html[data-th=rainbow] .card,html[data-th=rainbow] .sheet{background:#000c}
+#hd{display:none}
+.chip{width:auto;min-width:60px;max-width:132px;padding:6px 10px 6px 8px;gap:7px}
+.chip .av{width:36px;height:36px}
+.chip .nm{flex-direction:row;align-items:center;gap:5px}
+.chip .ic{min-height:0}
+.chip .nm b{flex:0 1 auto}
+.bdg.sm{left:-1px;bottom:2px}
+.chip.sp .av{box-shadow:0 0 0 2px #000,0 0 0 3.5px #2ee66b,0 0 10px #2ee66b99}
+
+#bd{right:56px;bottom:72px;width:38px;height:38px;--c:#ff3b4f;opacity:.45}#bd svg{width:20px}
+#bd.act{opacity:1;animation:beat 1s ease-in-out infinite}
+@keyframes beat{0%,100%{scale:1}15%{scale:1.18}30%{scale:1}45%{scale:1.12}}
+#dz{position:absolute;left:0;top:42%;z-index:9;transform:translateX(-120%);transition:transform .45s ease;background:#000d;border:1px solid #ff3b4f55;border-left:0;border-radius:0 16px 16px 0;padding:8px 14px 8px 10px;display:flex;align-items:center;gap:10px;box-shadow:0 0 10px #ff3b4f33;pointer-events:none}
+#dz.show{transform:none}
+.dcube{width:46px;height:46px;border-radius:10px;background:#fff;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:6px;gap:2px}
+.dcube i{border-radius:50%}.dcube i.p{background:#111}
+.dcube.roll{animation:tumble .5s linear infinite}
+@keyframes tumble{to{rotate:360deg}}
+.dnm{font-size:12px;color:#bbb;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dnum{font-size:22px;font-weight:800}
+.bb{display:inline-grid;vertical-align:middle;margin-inline-start:6px;background:none!important;padding:0!important}.bb svg{width:22px;height:22px}.bb.ok{filter:drop-shadow(0 0 4px #2ee66b)}
+.crit{position:fixed;left:0;z-index:60;pointer-events:none;animation:crit 7s linear forwards}
+@keyframes crit{from{transform:translateX(var(--x0))}to{transform:translateX(var(--x1))}}
+.lgA{animation:la .28s step-end infinite}.lgB{opacity:0;animation:lb .28s step-end infinite}
+@keyframes la{50%{opacity:0}}@keyframes lb{0%{opacity:0}50%{opacity:1}}
 </style></head><body><div id="app"><header id="hd"></header><main id="main"></main>
 <button class="fab" id="fab" onclick="askCreate()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>ایجاد اتاق</button>
 <nav id="nav"></nav></div><div id="room" hidden></div>
@@ -186,6 +210,7 @@ const I={
  out:'<svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M16 8l4 4-4 4M20 12H9"/></svg>',
  hand:'<svg viewBox="0 0 24 24"><path d="M8 13V6a1.5 1.5 0 013 0v5M11 11V4.5a1.5 1.5 0 013 0V11M14 11V6a1.5 1.5 0 013 0v7M8 13l-1.6-2a1.5 1.5 0 00-2.4 1.8L7 18a5 5 0 004 3h2a5 5 0 005-5v-3"/></svg>',
  chat:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+ dice:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3.5"/><circle cx="9" cy="9" r="1.2" fill="#fff"/><circle cx="12" cy="12" r="1.2" fill="#fff"/><circle cx="15" cy="15" r="1.2" fill="#fff"/></svg>',
  menu:'<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
  cam:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>',
  send:'<svg viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></svg>',
@@ -302,6 +327,7 @@ function drawRoom(){
  <div id="msgs"></div>
  <button class="ctl" id="bs" onclick="sheet()">${I.menu}</button>
  <button class="ctl" id="bk" onclick="camAsk()">${I.cam}</button>
+ <button class="ctl" id="bd" hidden onclick="rollDice()">${I.dice}</button><div id="dz"></div>
  <button class="ctl" id="bc" onclick="chat(1)">${I.chat}</button>
  <button class="ctl" id="bx" onclick="leave()">${I.out}</button>
  <button class="ctl off" id="bm" onclick="mic()">${I.mic}</button>
@@ -314,7 +340,7 @@ const isAdm=()=>["owner","admin"].includes(me().role);
 let dq=0;
 function drawMem(){if(dq)return;dq=requestAnimationFrame(()=>{dq=0;if(R)_drawMem()})}
 function _drawMem(){
- $("#mem").innerHTML=[...R.M.values()].map(p=>`<div class="chip">${p.hand?"<i>✋</i>":""}<div class="avw">${avh(p.name,p.photo)}${p.role=="owner"?'<span class="bdg o sm">'+CK+'</span>':p.role=="admin"?'<span class="bdg sm">'+CK+'</span>':""}</div><div class="nm"><b>${esc(p.name)}</b>${p.muted?`<span class="ic">${SPK}</span>`:""}</div></div>`).join("");
+ $("#mem").innerHTML=[...R.M.values()].map(p=>`<div class="chip${R.spk&&R.spk.has(p.id)?" sp":""}" data-id="${p.id}">${p.hand?"<i>✋</i>":""}<div class="avw">${avh(p.name,p.photo)}${p.role=="owner"?'<span class="bdg o sm">'+CK+'</span>':p.role=="admin"?'<span class="bdg sm">'+CK+'</span>':""}</div><div class="nm"><b>${esc(p.name)}</b>${p.muted?`<span class="ic">${SPK}</span>`:""}</div></div>`).join("");
  const c=isAdm()||R.mem;$("#sb .top").style.display=(c&&!R.q)?"flex":"none";$("#sb").style.display=(c||R.cur||R.q)?"flex":"none";
 }
 function leave(){
@@ -342,7 +368,7 @@ function hand(){R.hand=!R.hand;me().hand=R.hand;$("#bh").classList.toggle("on",R
 /* ---- چت ---- */
 function chat(open){
  if(R.chatOff&&!isAdm())return toast("چت غیرفعال است");
- ["bx","bm","bh","bc","bs","bk"].forEach(i=>$("#"+i).classList.toggle("hide",!!open));
+ ["bx","bm","bh","bc","bs","bk","bd"].forEach(i=>$("#"+i).classList.toggle("hide",!!open));
  $("#cb").hidden=!open;paintMsgs();if(open)$("#ci").focus();
 }
 function cbi(){$("#cbtn").className=$("#ci").value.trim()?"":"dn";$("#cbtn").innerHTML=$("#ci").value.trim()?I.send:I.down}
@@ -449,7 +475,7 @@ async function connectLK(){
   const add=p=>{R.M.set(p.identity,{id:p.identity,name:p.name||p.identity,photo:"",role:mdOf(p).role||"member",hand:false,muted:!p.isMicrophoneEnabled});drawMem()};
   room.on(L.RoomEvent.ParticipantConnected,p=>{add(p);bc({t:"prof",p:R.thumb},p.identity);if(isAdm()){const to=p.identity;if(R.cur&&R.yt)bc({t:"media",id:R.cur.id,k:R.cur.k,t0:R.yt.getCurrentTime?R.yt.getCurrentTime():0},to);bc({t:"mem",v:R.mem},to);bc({t:"chatoff",v:R.chatOff},to);if(R.q)bc({t:"q",q:R.q},to)}});
   room.on(L.RoomEvent.ParticipantDisconnected,p=>{R.M.delete(p.identity);untile(p.identity);drawMem()});
-  room.on(L.RoomEvent.ActiveSpeakersChanged,sp=>{const b=$("#bm");if(b)b.classList.toggle("talk",sp.some(s=>s.identity==S.id))});
+  room.on(L.RoomEvent.ActiveSpeakersChanged,sp=>{const b=$("#bm");if(b)b.classList.toggle("talk",sp.some(s=>s.identity==S.id));R.spk=new Set(sp.map(s=>s.identity));document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("sp",R.spk.has(c.dataset.id)))});
   room.on(L.RoomEvent.TrackSubscribed,(tr,pub,p)=>{if(tr.kind=="audio"){const a=tr.attach();a.style.display="none";document.body.append(a)}else tile(p.identity,p.name||p.identity,tr)});
   room.on(L.RoomEvent.TrackUnsubscribed,(tr,pub,p)=>{tr.detach();if(tr.kind=="video")untile(p.identity)});
   room.on(L.RoomEvent.LocalTrackPublished,pub=>{if(pub.kind=="video"&&pub.track)tile(S.id,S.name,pub.track)});
@@ -466,8 +492,10 @@ async function connectLK(){
    else if(ok&&d.t=="stop")stopMedia();
    else if(ok&&d.t=="ctl")ctl(d);
    else if(adm&&d.t=="chatoff")R.chatOff=d.v;
-   else if(adm&&d.t=="q"){R.q=d.q;qRender()}
-   else if(adm&&d.t=="qend"){R.q=null;qRender()}
+   else if(adm&&d.t=="q"&&qOk(p)){R.q=d.q;qRender()}
+   else if(adm&&d.t=="qend"&&qOk(p)){R.q=null;qRender()}
+   else if(d.t=="qa"&&R.q&&R.q.allow==p.identity){R.q.allow=null;qRender()}
+   else if(d.t=="dice"&&R.q&&R.q.mode=="dice"&&Number.isInteger(d.v)&&d.v>=1&&d.v<=6&&(R.q.allow==p.identity||p.identity==R.q.by||(from&&from.role=="owner")))showDice(d.n||p.name,d.v)
    else if(adm&&d.t=="mem"){R.mem=d.v;drawMem()}
    else if(adm&&((d.t=="muteall"&&!isAdm())||(d.t=="mute"&&d.id==S.id))){R.blocked=true;if(R.mic)mic(false);toast("مدیر شما را ساکت کرد")}
    else if(adm&&(d.t=="unmuteall"||(d.t=="unmute"&&d.id==S.id))){if(R.blocked){R.blocked=false;toast("اجازه صحبت دارید")}}
@@ -501,30 +529,67 @@ async function loadOwner(){
 }
 async function thAns(id,ok){try{await sb(`vc_themes?id=eq.${id}`,{method:"PATCH",body:JSON.stringify({status:ok?"approved":"denied"})});loadOwner()}catch(e){toast(e.message)}}
 function renameApp(){dlg(`<p>نام برنامه</p><input id="an" value="${esc(appName())}" maxlength="24">`,[["تایید","",()=>{const v=$("#an").value.trim();if(!v)return false;S.app=v;save();document.title=v;render()}],["لغو","g"]])}
+const qCtl=()=>!!R.q&&(S.id==R.q.by||me().role=="owner");
+const qOk=p=>!R.q||p.identity==R.q.by||((R.M.get(p.identity)||{}).role=="owner")||mdOf(p).role=="owner";
+const BB='<svg viewBox="0 0 24 24"><g transform="translate(24 0) scale(-1 1)"><path d="M3 5h18v11H10l-4 4v-4H3z" fill="none" stroke="#cfcfcf" stroke-width="1.8" stroke-linejoin="round"/></g><path d="M8 10.5l2.8 2.8 5-5.6" fill="none" stroke="#2ee66b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function qPanel(){
+ if(R.qpick)return `<div class="qh"><b>نوع بازی</b><button class="back" onclick="R.qpick=0;reSheet()">&gt;</button></div><p class="sub" style="margin:10px 0">تاس: گرداننده می‌تواند به نفر فعلی اجازه تاس‌انداختن بدهد.</p><div class="row2"><button class="btn g" onclick="qGo('normal')">عادی</button><button class="btn" onclick="qGo('dice')">تاس</button></div>`;
  const a=[...R.M.values()];
  return `<div class="qh"><b>صف بازی</b><button class="back" onclick="R.sp='';reSheet()">&gt;</button></div>
  <div class="qbar">${a.map(p=>{const i=R.qsel.indexOf(p.id);return `<div class="qi">${i>=0?`<span class="qn">${(i+1).toLocaleString("fa-IR")}</span>`:""}${avh(p.name,p.photo)}<span class="qname">${esc(p.name)}</span><button onclick="qTog('${p.id}')">${i>=0?"حذف":"افزودن"}</button></div>`}).join("")}</div>
  <div class="row2"><button class="btn g" onclick="qCancel()">لغو</button><button class="btn" onclick="qStart()">شروع</button></div>`;
 }
-function qOpen(){R.sp="q";R.qsel=R.q?R.q.order.filter(id=>R.M.has(id)):[];const o=$(".sheet");if(o)o.remove();sheet()}
+function qOpen(){if(R.q&&!qCtl())return toast("فقط سازنده بازی می‌تواند ویرایش کند");R.sp="q";R.qpick=0;R.qsel=R.q?R.q.order.filter(id=>R.M.has(id)):[];const o=$(".sheet");if(o)o.remove();sheet()}
 function qTog(id){const i=R.qsel.indexOf(id);if(i>=0)R.qsel.splice(i,1);else R.qsel.push(id);reSheet()}
-function qCancel(){R.qsel=[];R.sp="";reSheet()}
-function qStart(){
- if(!R.qsel.length)return toast("حداقل یک نفر را اضافه کن");
+function qCancel(){R.qsel=[];R.sp="";R.qpick=0;reSheet()}
+function qStart(){if(!R.qsel.length)return toast("حداقل یک نفر را اضافه کن");if(R.q)return qGo(R.q.mode);R.qpick=1;reSheet()}
+function qGo(mode){
  const prev=R.q&&R.q.order[R.q.cur],names={};R.qsel.forEach(id=>{const m=R.M.get(id);names[id]=m?m.name:id});
- R.q={order:R.qsel.slice(),cur:Math.max(0,R.qsel.indexOf(prev)),names};R.sp="";const o=$(".sheet");if(o)o.remove();qRender();bc({t:"q",q:R.q});
+ R.q={order:R.qsel.slice(),cur:Math.max(0,R.qsel.indexOf(prev)),names,mode,by:(R.q&&R.q.by)||S.id,allow:null};
+ R.sp="";R.qpick=0;const o=$(".sheet");if(o)o.remove();qRender();bc({t:"q",q:R.q});
 }
-function qStep(d){const n=R.q.order.length;R.q.cur=(R.q.cur+d+n)%n;qRender();bc({t:"q",q:R.q})}
-function qEnd(){R.q=null;qRender();bc({t:"qend"})}
+function qStep(d){if(!qCtl())return;const n=R.q.order.length;R.q.cur=(R.q.cur+d+n)%n;R.q.allow=null;qRender();bc({t:"q",q:R.q})}
+function qAllow(){if(!qCtl())return;R.q.allow=R.q.order[R.q.cur];qRender();bc({t:"q",q:R.q})}
+function qEnd(){if(!qCtl())return;R.q=null;qRender();bc({t:"qend"})}
 function qRender(){
- const g=$("#gb"),sb=$("#sb");if(!g)return;
- if(!R.q){g.hidden=true;sb.classList.remove("game");drawMem();return}
- const c=isAdm(),id=R.q.order[R.q.cur],m=R.M.get(id);
+ const g=$("#gb"),sb=$("#sb"),bd=$("#bd");if(!g)return;
+ const on=!!R.q&&R.q.mode=="dice";bd.hidden=!on;
+ if(!R.q){g.hidden=true;sb.classList.remove("game");const z=$("#dz");if(z)z.classList.remove("show");drawMem();return}
+ const c=qCtl(),id=R.q.order[R.q.cur],m=R.M.get(id),al=R.q.allow==id;
+ const bub=on?(c&&!al?`<button class="bb" onclick="qAllow()">${BB}</button>`:al?`<span class="bb ok">${BB}</span>`:""):"";
  g.hidden=false;sb.classList.add("game");
- g.innerHTML=`${c?'<button onclick="qStep(-1)">قبلی</button><button onclick="qStep(1)">بعدی</button>':""}<div class="gn">${(R.q.cur+1).toLocaleString("fa-IR")}. ${esc(m?m.name:(R.q.names[id]||"—"))}</div>${c?'<button onclick="qOpen()">+</button><button onclick="qEnd()">پایان</button>':""}`;
+ g.innerHTML=`${c?'<button onclick="qStep(-1)">قبلی</button><button onclick="qStep(1)">بعدی</button>':""}<div class="gn">${(R.q.cur+1).toLocaleString("fa-IR")}. ${esc(m?m.name:(R.q.names[id]||"—"))}${bub}</div>${c?'<button onclick="qOpen()">+</button><button onclick="qEnd()">پایان</button>':""}`;
+ bd.classList.toggle("act",on&&(c||R.q.allow==S.id));
  drawMem();
 }
+/* ---- تاس ---- */
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const face=n=>[...Array(9)].map((_,i)=>`<i class="${PIPS[n].includes(i)?"p":""}"></i>`).join("");
+function showDice(name,v){
+ const z=$("#dz");if(!z)return;clearInterval(R.dt);clearTimeout(R.dh);
+ z.innerHTML=`<div class="dcube roll" id="dc"></div><div><div class="dnm">${esc(name)}</div><div class="dnum" id="dnum">…</div></div>`;
+ z.classList.add("show");let k=0;
+ R.dt=setInterval(()=>{const c=$("#dc");if(!c)return clearInterval(R.dt);if(++k>10){clearInterval(R.dt);c.classList.remove("roll");c.innerHTML=face(v);$("#dnum").textContent=v.toLocaleString("fa-IR")}else c.innerHTML=face(1+Math.floor(Math.random()*6))},90);
+ R.dh=setTimeout(()=>{const z=$("#dz");if(z)z.classList.remove("show")},20000);
+}
+function rollDice(){
+ if(!R.q||R.q.mode!="dice")return;
+ if(!(qCtl()||R.q.allow==S.id))return toast("نوبت تو نیست؛ منتظر تایید گرداننده");
+ const v=1+(crypto.getRandomValues(new Uint32Array(1))[0]%6);
+ showDice(S.name,v);bc({t:"dice",v,n:S.name});
+ if(!qCtl()&&R.q.allow==S.id){R.q.allow=null;bc({t:"qa"});qRender()}
+}
+/* ---- شخصیت‌های سرگرم‌کننده ---- */
+const px=(rows,oy)=>rows.map((r,y)=>[...r].map((ch,x)=>ch=="X"?`<rect x="${x}" y="${y+oy}" width="1" height="1"/>`:"").join("")).join("");
+const DINO='<svg viewBox="0 0 14 16" width="36" height="41" fill="#e6e6e6">'+px(["......XXXXXX","......X.XXXXX","......XXXXXXX","......XXXXXXX","......XXXX...","X.....XXXXXX.","XX...XXXXX...","XXX.XXXXXXXX.","XXXXXXXXXXX..",".XXXXXXXXX...","..XXXXXXX...."],0)+'<g class="lgA">'+px(["...XX..XX","...XX"],11)+'</g><g class="lgB">'+px(["...XX..XX","......XX"],11)+'</g></svg>';
+const MAN='<svg viewBox="0 0 20 32" width="26" height="42" fill="none" stroke="#ddd" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="5" r="4"/><path d="M10 9v11M10 12l-5 5M10 12l5 4"/><g class="lgA"><path d="M10 20l-5 10M10 20l4 10"/></g><g class="lgB"><path d="M10 20l-1 10M10 20l1 10"/></g></svg>';
+function critter(){
+ const d=document.createElement("div"),dir=Math.random()<.5?1:-1;d.className="crit";
+ d.style.top=(30+Math.random()*35)+"%";d.style.setProperty("--x0",dir>0?"-60px":"calc(100vw + 20px)");d.style.setProperty("--x1",dir>0?"calc(100vw + 20px)":"-60px");
+ d.innerHTML=`<div style="transform:scaleX(${dir>0?1:-1})">${Math.random()<.5?DINO:MAN}</div>`;
+ d.addEventListener("animationend",()=>d.remove());document.body.append(d);
+}
+(function sched(){setTimeout(()=>{if(!document.hidden)critter();sched()},120000+Math.random()*180000)})();
 /* ---- ادامه تماس در پس‌زمینه ---- */
 let WL=null;
 async function keepAlive(on){
