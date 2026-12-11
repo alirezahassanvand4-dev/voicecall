@@ -188,12 +188,32 @@ html[data-th=rainbow] .chip,html[data-th=rainbow] .card,html[data-th=rainbow] .s
 .hide{opacity:0!important;pointer-events:none!important}
 .dcube{width:42px;height:42px;padding:5px}
 .dnm{max-width:120px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;line-height:1.3}
+
+/* ---- GAME NET: افزوده‌شده بدون تغییر استایل‌های قبلی ---- */
+.gn-card{position:relative;display:flex;align-items:stretch;min-height:250px;margin:10px 0 16px;border:1px solid #5b1b2b;border-radius:26px;overflow:hidden;background:radial-gradient(ellipse at 82% 0%,#4a0c1b 0%,#1b080d 48%,#090909 100%);box-shadow:0 0 18px #8e122522}
+.gn-copy{position:relative;z-index:2;flex:1;min-width:0;padding:24px 20px 20px;text-align:right;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.gn-cover{width:42%;min-width:120px;max-width:230px;align-self:stretch;background-image:linear-gradient(90deg,transparent 65%,#14070b 100%),url('./mafia-cover.webp');background-size:cover;background-position:center;order:2}
+.gn-copy h2{font-size:25px;margin:0 0 12px;color:#fff}
+.gn-copy p{font-size:14px;line-height:1.9;color:#c9c1c4;margin:0 0 16px}
+.gn-tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
+.gn-tags span{background:#292326;color:#eee;border-radius:18px;padding:5px 10px;font-size:11px}
+.gn-start{width:100%;border-radius:16px;background:#fff;color:#080808;padding:13px 12px;font-size:17px;font-weight:800}
+.gn-start:active{opacity:.88}
+.gn-frame{position:fixed;inset:0;z-index:80;background:#000;display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.gn-frame.open{display:flex}
+.gn-framebar{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#111;border-bottom:1px solid #292929;flex:none}
+.gn-framebar button{font-size:22px;padding:4px 10px}
+.gn-frame iframe{border:0;width:100%;height:100%;background:#000;flex:1}
+@media(max-width:390px){.gn-card{min-height:230px}.gn-cover{width:38%;min-width:108px}.gn-copy{padding:18px 14px}.gn-copy h2{font-size:21px}.gn-copy p{font-size:12px}}
 </style></head><body><div id="app"><header id="hd"></header><main id="main"></main>
 <button class="fab" id="fab" onclick="askCreate()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>ایجاد اتاق</button>
-<nav id="nav"></nav></div><div id="room" hidden></div>
+<nav id="nav"></nav></div><div id="room" hidden></div><section id="gnFrame" class="gn-frame"><div class="gn-framebar"><b>مافیا رویال</b><button onclick="closeMafia()" aria-label="بستن">×</button></div><iframe id="gnGameFrame" title="مافیا رویال" allow="microphone; camera; autoplay; fullscreen" allowfullscreen></iframe></section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* ---- تنظیمات اتصال: اینجا را پر کنید ---- */
 const CONFIG={
+ AUTH_SUPABASE_URL:"https://xnfzmgoudvivewhjlaoq.supabase.co",
+ AUTH_SUPABASE_KEY:"sb_publishable_nMbbxp6tX5S_0k3Fc-PbOA_L5DGQWTb",
  LIVEKIT_URL:"wss://voicechat-hc37jwju.livekit.cloud",          // مثال: wss://your-project.livekit.cloud
  TOKEN_ENDPOINT:"https://pkipuwkmmzvilhncbeqc.supabase.co/functions/v1/token",       // GET ?room=&name=&identity=&role= → {token}
  SB_URL:"https://pkipuwkmmzvilhncbeqc.supabase.co",
@@ -210,6 +230,7 @@ const $=s=>document.querySelector(s);
 const I={
  pub:'<svg viewBox="0 0 32 32"><circle cx="9" cy="11" r="3.2" opacity=".55"/><path d="M2.5 23c0-4 3-6 6.5-6s4 .6 4 .6-2.6 2-2.6 5.4z" opacity=".55"/><circle cx="23" cy="11" r="3.2" opacity=".55"/><path d="M29.5 23c0-4-3-6-6.5-6s-4 .6-4 .6 2.6 2 2.6 5.4z" opacity=".55"/><circle cx="16" cy="10" r="4.6"/><path d="M7 27c0-5.6 3.8-8.4 9-8.4s9 2.8 9 8.4z"/></svg>',
  prv:'<svg viewBox="0 0 32 32"><circle cx="16" cy="10" r="5.2"/><path d="M6 28c0-6.4 4.2-9.6 10-9.6s10 3.2 10 9.6z"/></svg>',
+ game:'<svg viewBox="0 0 32 32"><path d="M7 11h18a4 4 0 0 1 3.8 5l-2 7a3 3 0 0 1-5.2 1.1L18 20h-4l-3.6 4.1A3 3 0 0 1 5.2 23l-2-7A4 4 0 0 1 7 11Z"/><path d="M9 15v6m-3-3h6m9-2h.1m3 4h.1" fill="none" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round"/></svg>',
  set:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10.5" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="4.12 4.12" transform="rotate(-11 16 16)"/><circle cx="16" cy="16" r="8.4"/><circle cx="16" cy="16" r="3.6" fill="#0a0a0a"/></svg>',
  mic:'<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/><path class="slash" d="M3 3l18 18" stroke="#fff"/></svg>',
  out:'<svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M16 8l4 4-4 4M20 12H9"/></svg>',
@@ -223,11 +244,38 @@ const I={
  pen:'<svg viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg>'
 };
 /* ---- ذخیره‌سازی محلی ---- */
-let S={name:"",photo:"",id:"",tab:"pub",sub:"in",act:[],cam:"",inv:[],out:[],rooms:{invited:[],history:[]},contacts:[]};
+let S={name:"",photo:"",id:"",legacyId:"",tab:"pub",sub:"in",act:[],cam:"",inv:[],out:[],rooms:{invited:[],history:[]},contacts:[]};
 try{Object.assign(S,JSON.parse(localStorage.getItem("vc")||"{}"))}catch(e){}
 if(!S.id){S.id="u"+Math.random().toString(36).slice(2,8);}
 if(!S.name)S.name="کاربر "+S.id.slice(1,5);
 const save=()=>{try{localStorage.setItem("vc",JSON.stringify(S))}catch(e){}};
+/* هویت مشترک: همان پروژه Auth که مافیا استفاده می‌کند. نشست Supabase روی همین دامنه
+   در iframe مافیا نیز قابل استفاده است. شناسه محلی قدیمی فقط برای عیب‌یابی نگه داشته می‌شود. */
+let sharedAuthClient=null, sharedIdentityReady=false, sharedIdentityError="";
+async function initSharedIdentity(){
+ try{
+  if(!window.supabase?.createClient)throw new Error("کتابخانه احراز هویت بارگذاری نشد");
+  sharedAuthClient=window.supabase.createClient(CONFIG.AUTH_SUPABASE_URL,CONFIG.AUTH_SUPABASE_KEY,{
+   auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
+  });
+  let {data,error}=await sharedAuthClient.auth.getSession();
+  if(error)throw error;
+  let user=data.session?.user||null;
+  if(!user){
+   const result=await sharedAuthClient.auth.signInAnonymously({options:{data:{display_name:S.name||"بازیکن ویسکال",source:"voicecall"}}});
+   if(result.error)throw result.error;
+   user=result.data.user;
+  }
+  if(!user?.id)throw new Error("شناسه کاربر از سرور دریافت نشد");
+  if(S.id!==user.id){S.legacyId=S.legacyId||S.id;S.id=user.id;save()}
+  sharedIdentityReady=true;
+  return user;
+ }catch(e){
+  sharedIdentityError=e?.message||"ورود مشترک ناموفق بود";
+  console.error("Shared identity unavailable:",e);
+  return null;
+ }
+}
 function prune(){const n=Date.now();S.act=S.act.filter(a=>n-(a.ts||0)<864e5).slice(0,50);S.rooms.history=S.rooms.history.filter(r=>n-(r.ts||0)<3e5);S.rooms.invited=(S.rooms.invited||[]).filter(r=>n-(r.ts||n)<864e5)}
 const log=t=>{S.act.unshift({t,d:new Date().toLocaleString("fa-IR"),ts:Date.now()});prune();save()};
 const toast=m=>{const e=document.createElement("div");e.className="toast";e.textContent=m;document.body.append(e);setTimeout(()=>e.remove(),2800)};
@@ -251,11 +299,23 @@ function dlg(html,btns){
 }
 /* ---- صفحات ---- */
 function nav(){
- $("#nav").innerHTML=[["pub","اتاق عمومی",I.pub],["prv","اتاق خصوصی",I.prv],["set","تنظیمات",I.set]].map(([k,l,s])=>`<button class="${S.tab==k?"on":""}" onclick="go('${k}')">${s}${l}</button>`).join("");
+ $("#nav").innerHTML=[["pub","اتاق عمومی",I.pub],["prv","اتاق خصوصی",I.prv],["game","گیم‌نت",I.game],["set","تنظیمات",I.set]].map(([k,l,s])=>`<button class="${S.tab==k?"on":""}" onclick="go('${k}')">${s}${l}</button>`).join("");
  $("#fab").style.display=S.tab=="pub"?"flex":"none";
 }
 function go(t){S.tab=t;save();render()}
-function render(){$("#hd").textContent=appName();nav();({pub:pubView,prv:prvView,set:setView})[S.tab]()}
+function render(){$("#hd").textContent=appName();nav();({pub:pubView,prv:prvView,set:setView,game:gameView})[S.tab]()}
+function gameView(){
+ $("#main").innerHTML=`<section class="gn-card"><div class="gn-copy"><h2>مافیا رویال</h2><p>بازی گروهی پر از نقش‌های مخفی، شب و روز، رأی‌گیری، صدا و چت.</p><div class="gn-tags"><span>۲۱ نقش</span><span>صدا و چت</span><span>بدون ثبت‌نام مجدد</span></div><button class="gn-start" onclick="launchMafia()">شروع بازی</button></div><div class="gn-cover" role="img" aria-label="تصویر مافیا رویال"></div></section>`;
+}
+function launchMafia(){
+ if(!sharedIdentityReady){toast("ورود مشترک هنوز آماده نیست؛ تنظیمات احراز هویت سرور باید فعال شود.");return}
+ const frame=document.getElementById('gnFrame');
+ if(!frame)return toast('بخش بازی آماده اتصال نهایی سرور است');
+ frame.classList.add('open');
+ const f=document.getElementById('gnGameFrame');
+ if(!f.dataset.loaded){f.src='https://royale-4yeh.onrender.com/';f.dataset.loaded='1'}
+}
+function closeMafia(){document.getElementById('gnFrame')?.classList.remove('open')}
 async function pubView(){prune();
  const draw=()=>{
   const L=(a,e)=>a.length?a.map(r=>`<div class="card"><div class="grow"><b>${esc(r.name||r.id)}</b><div class="sub">${esc(r.date||"")}</div></div><button class="btn" onclick="enterRoom({id:'${esc(r.id)}',role:'member'})">ورود</button></div>`).join(""):`<div class="empty">${e}</div>`;
@@ -615,7 +675,13 @@ document.addEventListener("visibilitychange",async()=>{
  if(R.lk&&R.lk.state=="disconnected")await connectLK();
  else if(R.lk){R.lk.startAudio().catch(()=>{});if(R.mic&&!R.lk.localParticipant.isMicrophoneEnabled)R.lk.localParticipant.setMicrophoneEnabled(true).catch(()=>{})}
 });
-/* ---- ورود با لینک ---- */
-if(/^#room-[\w-]+$/.test(location.hash))joinPrompt(location.hash.slice(6));
-document.title=appName();applyTh();loadThemes();prune();syncProfile();render();setInterval(()=>{prune();if(S.tab=="pub"&&!R)pubView()},30000);
+/* ---- شروع برنامه پس از آماده‌شدن هویت مشترک ---- */
+async function bootstrapVoicecall(){
+ await initSharedIdentity();
+ if(/^#room-[\w-]+$/.test(location.hash))joinPrompt(location.hash.slice(6));
+ document.title=appName();applyTh();loadThemes();prune();syncProfile();render();
+ if(!sharedIdentityReady)console.warn("برای فعال‌شدن ورود مشترک، Anonymous Sign-ins را در Supabase پروژه مافیا فعال کنید.");
+ setInterval(()=>{prune();if(S.tab==="pub"&&!R)pubView()},30000);
+}
+bootstrapVoicecall();
 </script></body></html>
