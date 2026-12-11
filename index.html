@@ -192,7 +192,7 @@ html[data-th=rainbow] .chip,html[data-th=rainbow] .card,html[data-th=rainbow] .s
 /* ---- GAME NET: افزوده‌شده بدون تغییر استایل‌های قبلی ---- */
 .gn-card{position:relative;display:flex;align-items:stretch;min-height:250px;margin:10px 0 16px;border:1px solid #5b1b2b;border-radius:26px;overflow:hidden;background:radial-gradient(ellipse at 82% 0%,#4a0c1b 0%,#1b080d 48%,#090909 100%);box-shadow:0 0 18px #8e122522}
 .gn-copy{position:relative;z-index:2;flex:1;min-width:0;padding:24px 20px 20px;text-align:right;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
-.gn-cover{width:42%;min-width:120px;max-width:230px;align-self:stretch;background-image:linear-gradient(90deg,transparent 65%,#14070b 100%),url('./mafia-cover.webp');background-size:cover;background-position:center;order:2}
+.gn-cover{width:46%;min-width:130px;max-width:260px;align-self:stretch;background-image:linear-gradient(90deg,transparent 65%,#14070b 100%),url('./mafia-cover.webp');background-size:cover;background-position:80% center;order:2}
 .gn-copy h2{font-size:25px;margin:0 0 12px;color:#fff}
 .gn-copy p{font-size:14px;line-height:1.9;color:#c9c1c4;margin:0 0 16px}
 .gn-tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
@@ -207,7 +207,7 @@ html[data-th=rainbow] .chip,html[data-th=rainbow] .card,html[data-th=rainbow] .s
 @media(max-width:390px){.gn-card{min-height:230px}.gn-cover{width:38%;min-width:108px}.gn-copy{padding:18px 14px}.gn-copy h2{font-size:21px}.gn-copy p{font-size:12px}}
 </style></head><body><div id="app"><header id="hd"></header><main id="main"></main>
 <button class="fab" id="fab" onclick="askCreate()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>ایجاد اتاق</button>
-<nav id="nav"></nav></div><div id="room" hidden></div><section id="gnFrame" class="gn-frame"><div class="gn-framebar"><b>مافیا رویال</b><button onclick="closeMafia()" aria-label="بستن">×</button></div><iframe id="gnGameFrame" title="مافیا رویال" allow="microphone; camera; autoplay; fullscreen" allowfullscreen></iframe></section>
+<nav id="nav"></nav></div><div id="room" hidden></div><section id="gnFrame" class="gn-frame"><div class="gn-framebar"><b>مافیا رویال</b><button onclick="closeMafia()" aria-label="بستن">×</button></div><iframe id="gnGameFrame" title="مافیا رویال" allow="microphone; camera; autoplay; fullscreen; clipboard-write; clipboard-read" allowfullscreen></iframe></section>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* ---- تنظیمات اتصال: اینجا را پر کنید ---- */
@@ -315,6 +315,12 @@ function launchMafia(){
  const f=document.getElementById('gnGameFrame');
  if(!f.dataset.loaded){f.src='https://royale-4yeh.onrender.com/';f.dataset.loaded='1'}
 }
+const MAFIA_ORIGIN='https://royale-4yeh.onrender.com';
+window.addEventListener('message',async e=>{
+ if(e.origin!==MAFIA_ORIGIN||!e.data||e.data.type!=='mafia-ready'||!sharedAuthClient)return;
+ try{const {data}=await sharedAuthClient.auth.getSession();const ss=data.session;
+  if(ss)e.source.postMessage({type:'vc-session',access_token:ss.access_token,refresh_token:ss.refresh_token},MAFIA_ORIGIN)}catch(err){}
+});
 function closeMafia(){document.getElementById('gnFrame')?.classList.remove('open')}
 async function pubView(){prune();
  const draw=()=>{
@@ -343,7 +349,7 @@ function prvView(){
   <div style="display:flex;gap:8px"><input id="tid" placeholder="آیدی کاربر"><button class="btn" onclick="sendReq()" style="flex:none">درخواست</button></div>
   <div class="seg"><button class="${S.sub=="in"?"on":""}" onclick="S.sub='in';draw2()">درخواست‌های دریافتی</button><button class="${S.sub=="out"?"on":""}" onclick="S.sub='out';draw2()">درخواست‌های داده‌شده</button></div>
   ${list.length?list.map(r=>`<div class="card">${avh(r.name,r.photo)}<div class="grow"><b>${esc(r.name||r.id)}</b><div class="sub">${esc(r.id)}</div></div>${S.sub=="in"?`<button class="btn" onclick="ansReq('${esc(r.id)}',1)">قبول</button><button class="btn g" onclick="ansReq('${esc(r.id)}',0)">رد</button>`:`<span class="sub">در انتظار</span>`}</div>`).join(""):`<div class="empty">${S.sub=="in"?"درخواست دریافتی ندارید.":"درخواستی نفرستاده‌اید."}</div>`}
-  <h2 style="margin-top:18px">مخاطبین</h2>${S.contacts.length?S.contacts.map(c=>`<div class="card">${avh(c.name,c.photo)}<div class="grow"><b>${esc(c.name)}</b></div><button class="btn" onclick="enterRoom({id:'dm-${[S.id,c.id].sort().join("-")}',role:'member',priv:1})">تماس</button></div>`).join(""):`<div class="empty">هنوز مخاطبی ندارید.</div>`}`;
+  <h2 style="margin-top:18px">مخاطبین</h2>${S.contacts.length?S.contacts.map(c=>`<div class="card"><span class="${ONL.has(c.id)?'onl':''}">${avh(c.name,c.photo)}</span><div class="grow"><b>${esc(c.name)}</b></div><button class="btn" onclick="callContact('${esc(c.id)}')">تماس</button></div>`).join(""):`<div class="empty">هنوز مخاطبی ندارید.</div>`}`;
  };
  window.draw2=draw;draw();loadPrv().then(()=>{if(S.tab=="prv")draw()});
 }
@@ -679,9 +685,57 @@ document.addEventListener("visibilitychange",async()=>{
 async function bootstrapVoicecall(){
  await initSharedIdentity();
  if(/^#room-[\w-]+$/.test(location.hash))joinPrompt(location.hash.slice(6));
- document.title=appName();applyTh();loadThemes();prune();syncProfile();render();
+ document.title=appName();applyTh();loadThemes();prune();syncProfile();render();initRT();
  if(!sharedIdentityReady)console.warn("برای فعال‌شدن ورود مشترک، Anonymous Sign-ins را در Supabase پروژه مافیا فعال کنید.");
  setInterval(()=>{prune();if(S.tab==="pub"&&!R)pubView()},30000);
+}
+/* ---- حضور آنلاین و زنگ تماس ---- */
+let RT=null,PRES=null,ONL=new Map(),RING=null,RINGT=null,ACX=null,ringStop=0,lastWhere="";
+const myWhere=()=>document.getElementById("gnFrame")?.classList.contains("open")?"mafia":(R?"room":"vc");
+const whereText=w=>w=="mafia"?"در حال بازی مافیا رویال است":w=="room"||w=="vc"?"در ویسکال است":"";
+function audioCtx(){try{ACX=ACX||new(window.AudioContext||window.webkitAudioContext)();if(ACX.state=="suspended")ACX.resume();return ACX}catch(e){return null}}
+document.addEventListener("pointerdown",()=>audioCtx(),{once:true});
+/* ملودی کلاسیک «گراند والس» (ترگا، دامنه عمومی) با صدای ساخته‌شده در خود برنامه */
+const MEL=[[659.25,.17],[587.33,.17],[369.99,.34],[415.3,.34],[554.37,.17],[493.88,.17],[293.66,.34],[329.63,.34],[493.88,.17],[440,.17],[277.18,.34],[329.63,.34],[440,.8]];
+function playMelody(){const c=audioCtx();if(!c)return;let t=c.currentTime+.05;
+ for(const [f,d] of MEL){const o=c.createOscillator(),g=c.createGain();o.type="triangle";o.frequency.value=f;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.32,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d*.95);
+  o.connect(g).connect(c.destination);o.start(t);o.stop(t+d);t+=d}}
+function ringStart(){ringEnd();playMelody();RINGT=setInterval(()=>{playMelody();try{navigator.vibrate&&navigator.vibrate([300,200,300])}catch(e){}},3600);
+ ringStop=setTimeout(()=>ringMissed(),35000)}
+function ringEnd(){clearInterval(RINGT);clearTimeout(ringStop);RINGT=null}
+function ringBar(){let b=document.getElementById("ringBar");if(b)return b;
+ const st=document.createElement("style");st.textContent=`#ringBar{position:fixed;top:14px;right:0;z-index:99999;display:flex;align-items:center;gap:10px;max-width:92vw;padding:10px 12px 10px 14px;background:#17171c;border:1px solid #2c2c36;border-right:0;border-radius:18px 0 0 18px;box-shadow:0 8px 28px #000a;transform:translateX(110%);transition:transform .35s cubic-bezier(.2,.9,.3,1)}#ringBar.show{transform:none}#ringBar .rb-t{flex:1;min-width:0;color:#fff}#ringBar .rb-t b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ringBar .rb-t span{font-size:12px;opacity:.7}#ringBar button{width:46px;height:46px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;flex:none}#ringBar .ok{background:#22c55e}#ringBar .no{background:#ef4444}#ringBar svg{width:22px;height:22px;fill:#fff}#ringBar .rb-av{width:42px;height:42px;border-radius:50%;background:#2c2c36 center/cover;display:grid;place-items:center;color:#fff;font-weight:700;flex:none}.onl{position:relative;display:inline-block}.onl::after{content:"";position:absolute;top:1px;right:1px;width:12px;height:12px;border-radius:50%;background:#2ee66b;border:2px solid #111}`;
+ document.head.append(st);
+ b=document.createElement("div");b.id="ringBar";b.innerHTML=`<div class="rb-av"></div><div class="rb-t"><b></b><span></span></div><button class="no" aria-label="قطع"><svg viewBox="0 0 24 24"><path d="M12 9c-3.2 0-6.2 1-8.4 2.9-.5.5-.6 1.3-.1 1.9l1.4 1.8c.4.5 1 .6 1.6.4l2.6-1c.4-.2.7-.6.7-1v-1.7c1.3-.4 2.7-.4 4.4 0v1.7c0 .4.3.8.7 1l2.6 1c.6.2 1.2.1 1.6-.4l1.4-1.8c.5-.6.4-1.4-.1-1.9C18.200 10 15.200 9 12 9z"/></svg></button><button class="ok" aria-label="جواب"><svg viewBox="0 0 24 24"><path d="M6.600 10.800c1.400 2.800 3.800 5.100 6.600 6.600l2.200-2.200c.3-.3.7-.4 1-.2 1.100.4 2.300.6 3.600.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.600 21 3 13.400 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.300.2 2.500.6 3.600.1.3 0 .7-.2 1l-2.300 2.200z"/></svg></button>`;
+ document.body.append(b);b.querySelector(".no").onclick=ringDecline;b.querySelector(".ok").onclick=ringAccept;return b}
+function ringShow(c){RING=c;const b=ringBar(),av=b.querySelector(".rb-av");av.textContent="";av.style.backgroundImage="";
+ if(/^(https:|data:image\/)/.test(c.photo||""))av.style.backgroundImage=`url("${String(c.photo).replace(/"/g,"%22")}")`;else av.textContent=(c.name||"?")[0];
+ b.querySelector("b").textContent=c.name||"تماس ورودی";b.querySelector("span").textContent="تماس صوتی ویسکال…";
+ requestAnimationFrame(()=>b.classList.add("show"));ringStart()}
+function ringHide(){ringEnd();RING=null;document.getElementById("ringBar")?.classList.remove("show")}
+function ringMissed(){const c=RING;ringHide();if(c)toast("تماس بی‌پاسخ از "+(c.name||""))}
+function ringAccept(){const c=RING;if(!c)return;ringHide();sendTo(c.from,"answer",{});
+ closeMafia();if(R)exit();setTimeout(()=>enterRoom({id:c.room,role:"member",priv:1}),0)}
+function ringDecline(){const c=RING;if(!c)return;const w=myWhere();ringHide();sendTo(c.from,"decline",{reason:whereText(w)||"تماس را قطع کرد"})}
+function sendTo(peer,event,payload){if(!RT)return;const ch=RT.channel("u-"+peer);
+ ch.subscribe(s=>{if(s=="SUBSCRIBED"){ch.send({type:"broadcast",event,payload}).finally(()=>setTimeout(()=>RT.removeChannel(ch),800))}})}
+function callContact(id){const c=S.contacts.find(x=>x.id==id);if(!c)return;const room="dm-"+[S.id,c.id].sort().join("-");
+ if(ONL.has(c.id)){sendTo(c.id,"ring",{from:S.id,name:S.name,photo:S.photo,room});toast("در حال زنگ زدن به "+c.name+"…")}else toast(c.name+" آنلاین نیست");
+ enterRoom({id:room,role:"member",priv:1})}
+function initRT(){
+ try{if(!window.supabase?.createClient||!S.id)return;
+  RT=window.supabase.createClient(CONFIG.SB_URL,CONFIG.SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
+  const mine=RT.channel("u-"+S.id);
+  mine.on("broadcast",{event:"ring"},({payload:p})=>{if(!p||!p.from||p.from==S.id||!/^dm-[\w-]+$/.test(p.room||""))return;if(RING)return;ringShow(p)})
+      .on("broadcast",{event:"decline"},({payload:p})=>toast((p&&p.reason)||"تماس را قطع کرد"))
+      .on("broadcast",{event:"answer"},()=>{}).subscribe();
+  PRES=RT.channel("vc-online",{config:{presence:{key:S.id}}});
+  PRES.on("presence",{event:"sync"},()=>{const st=PRES.presenceState();ONL=new Map(Object.entries(st).map(([k,v])=>[k,(v[0]||{}).where||"vc"]));
+    if(S.tab==="prv"&&window.draw2)window.draw2()})
+   .subscribe(s=>{if(s=="SUBSCRIBED"){lastWhere=myWhere();PRES.track({where:lastWhere})}});
+  setInterval(()=>{if(!PRES)return;const w=myWhere();if(w!=lastWhere){lastWhere=w;PRES.track({where:w})}},3000);
+ }catch(e){console.warn("حضور آنلاین فعال نشد",e)}
 }
 bootstrapVoicecall();
 </script></body></html>
