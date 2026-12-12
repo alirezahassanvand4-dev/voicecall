@@ -275,7 +275,7 @@ html[data-th=rainbow] .chip,html[data-th=rainbow] .card,html[data-th=rainbow] .s
 .av.dv::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 18%,#ffffff55,transparent 55%);pointer-events:none}
 .av.dv svg{width:100%;height:100%;display:block}
 /* نئون کوچک چرخان دور دکمه‌های اتاق؛ هر دکمه رنگ خودش */
-.ctl::before,.fab::before{content:"";position:absolute;inset:-7px;border-radius:50%;pointer-events:none;background:conic-gradient(transparent 0 58%,var(--c) 82%,transparent 100%);-webkit-mask:radial-gradient(circle closest-side,transparent 68%,#000 78%,transparent 100%);mask:radial-gradient(circle closest-side,transparent 68%,#000 78%,transparent 100%);animation:rotz 4.5s linear infinite;will-change:transform;opacity:.85}
+.ctl::before,.fab::before{content:"";position:absolute;inset:-6px;border-radius:50%;pointer-events:none;background:conic-gradient(from 200deg,transparent 0 55%,var(--c) 80%,transparent 100%);-webkit-mask:radial-gradient(circle closest-side,transparent 68%,#000 78%,transparent 100%);mask:radial-gradient(circle closest-side,transparent 68%,#000 78%,transparent 100%);opacity:.8}
 .fab{--c:#35e0ff}
 #bx{--c:#ff5f8a}#bx::before{animation-duration:5.2s}
 #bs{--c:#35e0ff}#bs::before{animation-duration:6s}
@@ -343,7 +343,7 @@ html[lang=ja] body{font-family:Vazirmatn,"Hiragino Sans","Noto Sans JP","Yu Goth
 
 /* ---- v5: نت‌های موسیقی پشت آیکون صدا، ناوبری سینمایی ---- */
 .nt{position:absolute;left:50%;bottom:44px;z-index:6;font-style:normal;font-size:var(--s,20px);line-height:1;color:#2ee66b;text-shadow:0 0 6px #2ee66b99;pointer-events:none;opacity:0;margin-left:-6px;animation:ntup 1.7s ease-out forwards}
-@keyframes ntup{0%{opacity:0;transform:translate(0,0) scale(.6)}16%{opacity:.95}100%{opacity:0;transform:translate(var(--dx,0),-110px) rotate(calc(var(--dx,0px)*.6)) scale(1.05)}}
+@keyframes ntup{0%{opacity:0;transform:translate(0,0) scale(.6) rotate(0deg)}16%{opacity:.95}100%{opacity:0;transform:translate(var(--dx,0px),-110px) scale(1.05) rotate(var(--r,0deg))}}
 #room.day .nt{color:#fff;text-shadow:none}
 html[data-th=white] .i3{transform:perspective(260px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .12s linear}
 html[data-th=white] .nl{transform:translateX(calc(var(--ry,0deg)*-.25))}
@@ -356,6 +356,17 @@ html[data-th=white] nav button.on .ni::after{content:"";position:absolute;inset:
 @keyframes flare{50%{opacity:.25;transform:scaleX(.7)}}
 @keyframes glow{50%{opacity:.5}}
 @media (prefers-reduced-motion:reduce){.nt{display:none}html[data-th=white] nav *{animation:none!important}}
+
+/* ---- v6: فقط نئون میکروفون موقع صحبت حرکت می‌کند؛ بقیه ثابت ---- */
+#room{overflow:hidden;overflow:clip;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ic.h0{visibility:hidden}
+#bm.talk{animation:none}
+#bm::before{inset:-6px;background:conic-gradient(from var(--ang),transparent 0 52%,var(--c) 80%,transparent 100%);animation:none}
+#bm.talk::before{animation:rot 2.2s linear infinite;opacity:1}
+#bm.talk::after{content:"";position:absolute;inset:-2px;border-radius:50%;pointer-events:none;animation:tpulse 1.3s ease-out infinite}
+@keyframes tpulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 55%,transparent)}100%{box-shadow:0 0 0 16px transparent}}
+html[data-th=white] .i3{transform:perspective(260px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translate(var(--jx,0px),var(--jy,0px));transition:transform .08s linear}
 </style></head><body><div id="app"><header id="hd"></header><main id="main"></main>
 <button class="fab" id="fab" onclick="askCreate()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>ایجاد اتاق</button>
 <nav id="nav"></nav></div><div id="room" hidden></div><section id="gnFrame" class="gn-frame"><div class="gn-framebar"><b>مافیا رویال</b><button onclick="closeMafia()" aria-label="بستن">×</button></div><iframe id="gnGameFrame" title="مافیا رویال" allow="microphone; camera; autoplay; fullscreen; clipboard-write; clipboard-read" allowfullscreen></iframe></section>
@@ -586,7 +597,7 @@ const isAdm=()=>["owner","admin"].includes(me().role);
 let dq=0;
 function drawMem(){if(dq)return;dq=requestAnimationFrame(()=>{dq=0;if(R)_drawMem()})}
 function _drawMem(){
- $("#mem").innerHTML=[...R.M.values()].map(p=>`<div class="chip${R.spk&&R.spk.has(p.id)?" sp":""}" data-id="${p.id}">${p.hand?"<i>✋</i>":""}<div class="avw">${avh(p.name,p.photo)}${p.role=="owner"?'<span class="bdg o sm">'+CK+'</span>':p.role=="admin"?'<span class="bdg sm">'+CK+'</span>':""}</div><div class="nm"><b>${esc(p.name)}</b><span class="nd xs ${qc(p)}"></span>${p.muted?`<span class="ic">${SPK}</span>`:""}</div></div>`).join("");
+ $("#mem").innerHTML=[...R.M.values()].map(p=>`<div class="chip${R.spk&&R.spk.has(p.id)?" sp":""}" data-id="${p.id}">${p.hand?"<i>✋</i>":""}<div class="avw">${avh(p.name,p.photo)}${p.role=="owner"?'<span class="bdg o sm">'+CK+'</span>':p.role=="admin"?'<span class="bdg sm">'+CK+'</span>':""}</div><div class="nm"><b>${esc(p.name)}</b><span class="nd xs ${qc(p)}"></span><span class="ic${p.muted?"":" h0"}">${SPK}</span></div></div>`).join("");
  const nq=$("#nq");if(nq){const mq=R.M.get(S.id);nq.className="nd "+(mq?qc(mq):"n")}const c=isAdm()||R.mem;$("#sb .top").style.display=(c&&!R.q)?"flex":"none";$("#sb").style.display=(c||R.cur||R.q)?"flex":"none";
 }
 function leave(){
@@ -1299,22 +1310,37 @@ function noteLoop(on){
 }
 function spawnNote(){
  const r=$("#room"),b=$("#bm");if(!r||!b||b.classList.contains("hide")||document.hidden)return;
- const n=document.createElement("i"),dur=1500+(Math.random()*600|0);
+ const n=document.createElement("i"),dur=1500+(Math.random()*600|0),dx=(Math.random()*64-32)|0;
  n.className="nt";n.textContent=["♪","♫","♬"][Math.random()*3|0];
- n.style.cssText=`--dx:${(Math.random()*64-32)|0}px;--s:${16+(Math.random()*10|0)}px;animation-duration:${dur}ms`;
+ n.style.cssText=`--dx:${dx}px;--r:${(dx*.6)|0}deg;--s:${16+(Math.random()*10|0)}px;animation-duration:${dur}ms`;
  r.append(n);setTimeout(()=>n.remove(),dur+80);
 }
 function initTilt(){
  const nav=document.getElementById("nav");if(!nav||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
- let raf=0,tx=0,ty=0,cx=0,cy=0;
- const apply=()=>{raf=0;cx+=(tx-cx)*.35;cy+=(ty-cy)*.35;nav.style.setProperty("--rx",cx.toFixed(1)+"deg");nav.style.setProperty("--ry",cy.toFixed(1)+"deg");if(Math.abs(tx-cx)>.2||Math.abs(ty-cy)>.2)raf=requestAnimationFrame(apply)};
- const go=(x,y)=>{tx=x;ty=y;if(!raf)raf=requestAnimationFrame(apply)};
+ let raf=0,tx=0,ty=0,cx=0,cy=0,sx=0,sy=0,jx=0,jy=0,got=0,gx=0,gy=0,init=0,asked=0;
  const cl=(v,a)=>Math.max(-a,Math.min(a,v));
- const on=()=>document.documentElement.dataset.th=="white"&&!R;
- window.addEventListener("deviceorientation",e=>{if(!on()||e.gamma==null||e.beta==null)return;const x=cl((50-e.beta)*.3,14),y=cl(e.gamma*.4,18);if(Math.abs(x-tx)<1.2&&Math.abs(y-ty)<1.2)return;go(x,y)},{passive:true});
- const touch=e=>{if(!on())return;const t=e.touches[0],r=nav.getBoundingClientRect();go(cl(-((t.clientY-r.top)/r.height-.5)*30,16),cl(((t.clientX-r.left)/r.width-.5)*40,20))};
+ const on=()=>document.documentElement.dataset.th=="white"&&!R&&!document.hidden;
+ const paint=()=>{raf=0;
+  cx+=(tx+sx-cx)*.3;cy+=(ty+sy-cy)*.3;sx*=.86;sy*=.86;jx*=.86;jy*=.86;
+  nav.style.setProperty("--rx",cx.toFixed(1)+"deg");nav.style.setProperty("--ry",cy.toFixed(1)+"deg");
+  nav.style.setProperty("--jx",jx.toFixed(1)+"px");nav.style.setProperty("--jy",jy.toFixed(1)+"px");
+  if(Math.abs(tx+sx-cx)>.15||Math.abs(ty+sy-cy)>.15||Math.abs(sx)>.1||Math.abs(sy)>.1||Math.abs(jx)>.1||Math.abs(jy)>.1)raf=requestAnimationFrame(paint)};
+ const kick=()=>{if(!raf)raf=requestAnimationFrame(paint)};
+ const orient=(beta,gamma)=>{got=1;tx=cl((50-beta)*.45,16);ty=cl(gamma*.6,22);kick()};
+ const motion=(x,y,z)=>{got=got||1;if(!init){gx=x;gy=y;init=1;return}
+  gx+=(x-gx)*.06;gy+=(y-gy)*.06;const dx=x-gx,dy=y-gy;if(Math.abs(dx)+Math.abs(dy)<.04)return;
+  sy=cl(sy+dx*2.2,14);sx=cl(sx-dy*2.2,12);jx=cl(jx-dx*3,8);jy=cl(jy+dy*3,8);kick()};
+ window.addEventListener("deviceorientation",e=>{if(!on()||e.beta==null)return;orient(e.beta,e.gamma)},{passive:true});
+ window.addEventListener("devicemotion",e=>{if(!on())return;const a=e.accelerationIncludingGravity;if(a&&a.x!=null)motion(a.x,a.y,a.z)},{passive:true});
+ const ask=()=>{if(asked)return;asked=1;[window.DeviceOrientationEvent,window.DeviceMotionEvent].forEach(C=>{try{if(C&&typeof C.requestPermission=="function")C.requestPermission().catch(()=>{})}catch(e){}})};
+ document.addEventListener("click",ask,{passive:true});
+ setTimeout(()=>{if(got)return;const tg=window.Telegram&&Telegram.WebApp;if(!tg||!tg.isVersionAtLeast||!tg.isVersionAtLeast("8.0"))return;
+  try{if(tg.DeviceOrientation){tg.onEvent("deviceOrientationChanged",()=>{if(!on())return;const d=tg.DeviceOrientation;if(d.beta!=null)orient(d.beta*57.3,d.gamma*57.3)});tg.DeviceOrientation.start({refresh_rate:60})}}catch(e){}
+  try{if(tg.Accelerometer){tg.onEvent("accelerometerChanged",()=>{if(!on())return;const a=tg.Accelerometer;if(a.x!=null)motion(a.x,a.y,a.z)});tg.Accelerometer.start({refresh_rate:60})}}catch(e){}
+ },2500);
+ const touch=e=>{if(!on())return;const t=e.touches[0],r=nav.getBoundingClientRect();tx=cl(-((t.clientY-r.top)/r.height-.5)*30,16);ty=cl(((t.clientX-r.left)/r.width-.5)*40,20);kick()};
  nav.addEventListener("touchstart",touch,{passive:true});nav.addEventListener("touchmove",touch,{passive:true});
- nav.addEventListener("touchend",()=>go(0,0),{passive:true});
+ nav.addEventListener("touchend",()=>{if(!got){tx=0;ty=0;kick()}},{passive:true});
 }
 /* ---- ادامه تماس در پس‌زمینه ---- */
 let WL=null;
