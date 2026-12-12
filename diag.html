@@ -1,0 +1,17 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ROYAL diag</title>
+<style>body{font:14px system-ui;background:#0a0a0a;color:#eee;padding:14px}button{padding:10px 16px;font-size:15px}pre{white-space:pre-wrap;direction:ltr;text-align:left;background:#161616;padding:10px;border-radius:8px}</style></head><body>
+<h3>ROYAL — تست واقعی اتصال‌ها</h3><button id="go">اجرای تست</button><pre id="o">منتظر اجرا…</pre>
+<script>
+const SB="https://pkipuwkmmzvilhncbeqc.supabase.co",KEY="sb_publishable_ZtrpufGPAIMPF5Og9kjV_Q_XEeiPDjb";
+const out=[];const log=s=>{out.push(s);document.getElementById("o").textContent=out.join("\n")};
+async function t(name,url,opt){const t0=Date.now();try{const r=await fetch(url,{cache:"no-store",...opt});let b="";try{b=(await r.text()).slice(0,300)}catch(e){}log(`[${name}] HTTP ${r.status} (${Date.now()-t0}ms)\n   ${b.replace(/\s+/g," ")}`)}catch(e){log(`[${name}] FAILED: ${e.name}: ${e.message} (${Date.now()-t0}ms)  ← معمولاً CORS یا قطع شبکه/فیلتر`)}}
+document.getElementById("go").onclick=async()=>{out.length=0;log("صفحه: "+location.href);
+ await t("snapshot (کنار این فایل)",new URL("playkovo-games.json",location.href).href);
+ await t("PlayKovo live","https://playkovo.com/api/embed-games?format=json");
+ await t("royal OPTIONS (CORS preflight)",SB+"/functions/v1/royal",{method:"OPTIONS",headers:{"Access-Control-Request-Method":"POST","Access-Control-Request-Headers":"content-type"}});
+ await t("royal POST action=me",SB+"/functions/v1/royal",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"me",initData:""})});
+ await t("royal POST با apikey",SB+"/functions/v1/royal",{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY},body:JSON.stringify({action:"me",initData:""})});
+ await t("token function",SB+"/functions/v1/token?room=diag&name=t&identity=diag1");
+ await t("Supabase health",SB+"/auth/v1/health",{mode:"no-cors"});
+ log("\nتمام شد — کل این متن را کپی کنید و بفرستید.")};
+</script></body></html>
