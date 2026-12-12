@@ -228,9 +228,13 @@ html[data-th=rainbow] .chip,html[data-th=rainbow] .card,html[data-th=rainbow] .s
 #msgs::-webkit-scrollbar{display:none}
 #msgs>.msg:first-child{margin-top:auto}
 #msgs .msg{flex:none;pointer-events:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-#msgs.h{overflow:hidden;-webkit-mask-image:none;mask-image:none}
+#msgs.h{overflow-x:auto;overflow-y:hidden;-webkit-mask-image:none;mask-image:none;padding-bottom:130px;touch-action:pan-x;-webkit-overflow-scrolling:touch}
 #msgs.h>.msg:first-child{margin-top:0}
-#msgs.h.rr{padding-bottom:104px}
+#msgs.ty{padding-bottom:62px}#msgs.h.ty{padding-bottom:58px}#msgs.rr{padding-bottom:106px}#msgs.h.rr{padding-bottom:106px}
+@keyframes rotz{to{transform:rotate(360deg)}}
+.ctl.hide::before{display:none}
+#room.typing .ctl::before,#room.typing .fab::before{display:none}
+#room.typing #sb::before{animation:none}
 .quo{border-inline-start:2px solid #6cc4ff;padding-inline-start:6px;margin-bottom:3px;font-size:11px;color:#aaa;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .quo b{color:#6cc4ff;margin-inline-end:5px}
 #rp{position:absolute;z-index:7;inset-inline:10px;bottom:56px;display:flex;align-items:center;gap:8px;background:#121212;border:1px solid #2c2c2c;border-radius:12px;padding:6px 10px;font-size:12px}
@@ -271,7 +275,7 @@ html[data-th=rainbow] .chip,html[data-th=rainbow] .card,html[data-th=rainbow] .s
 .av.dv::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 18%,#ffffff55,transparent 55%);pointer-events:none}
 .av.dv svg{width:100%;height:100%;display:block}
 /* نئون کوچک چرخان دور دکمه‌های اتاق؛ هر دکمه رنگ خودش */
-.ctl::before,.fab::before{content:"";position:absolute;inset:-7px;border-radius:50%;pointer-events:none;background:conic-gradient(from var(--ang),transparent 0 58%,var(--c) 82%,transparent 100%);-webkit-mask:radial-gradient(circle closest-side,transparent 68%,#000 78%,transparent 100%);mask:radial-gradient(circle closest-side,transparent 68%,#000 78%,transparent 100%);animation:rot 4.5s linear infinite;opacity:.85}
+.ctl::before,.fab::before{content:"";position:absolute;inset:-7px;border-radius:50%;pointer-events:none;background:conic-gradient(transparent 0 58%,var(--c) 82%,transparent 100%);-webkit-mask:radial-gradient(circle closest-side,transparent 68%,#000 78%,transparent 100%);mask:radial-gradient(circle closest-side,transparent 68%,#000 78%,transparent 100%);animation:rotz 4.5s linear infinite;will-change:transform;opacity:.85}
 .fab{--c:#35e0ff}
 #bx{--c:#ff5f8a}#bx::before{animation-duration:5.2s}
 #bs{--c:#35e0ff}#bs::before{animation-duration:6s}
@@ -336,6 +340,22 @@ html[data-th=white] #app .fab{bottom:112px}
 html[dir=ltr] .lgs{padding:8px 32px 8px 12px;background-position:right 10px center}
 html[dir=ltr] #lki:placeholder-shown{direction:ltr;text-align:left}
 html[lang=ja] body{font-family:Vazirmatn,"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif}
+
+/* ---- v5: نت‌های موسیقی پشت آیکون صدا، ناوبری سینمایی ---- */
+.nt{position:absolute;left:50%;bottom:44px;z-index:6;font-style:normal;font-size:var(--s,20px);line-height:1;color:#2ee66b;text-shadow:0 0 6px #2ee66b99;pointer-events:none;opacity:0;margin-left:-6px;animation:ntup 1.7s ease-out forwards}
+@keyframes ntup{0%{opacity:0;transform:translate(0,0) scale(.6)}16%{opacity:.95}100%{opacity:0;transform:translate(var(--dx,0),-110px) rotate(calc(var(--dx,0px)*.6)) scale(1.05)}}
+#room.day .nt{color:#fff;text-shadow:none}
+html[data-th=white] .i3{transform:perspective(260px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .12s linear}
+html[data-th=white] .nl{transform:translateX(calc(var(--ry,0deg)*-.25))}
+html[data-th=white] nav button:not(.on) .i3 svg{transform:scale(.92);opacity:.9}
+html[data-th=white] nav button.on .i3 svg{animation:navpop .6s cubic-bezier(.2,1.4,.3,1),navbob 2.6s .6s ease-in-out infinite,glint 4.2s 1s ease-in-out infinite}
+@keyframes navpop{0%{transform:translateY(8px) scale(.7);opacity:.3}100%{transform:translateY(-3px) scale(1.12);opacity:1}}
+@keyframes glint{0%,72%,100%{filter:drop-shadow(0 9px 5px color-mix(in srgb,var(--tc2) 42%,transparent)) brightness(1)}86%{filter:drop-shadow(0 9px 5px color-mix(in srgb,var(--tc2) 42%,transparent)) brightness(1.32) saturate(1.15)}}
+html[data-th=white] nav button.on .ni::before{content:"";position:absolute;left:50%;top:54%;width:86px;height:3px;margin-left:-43px;background:linear-gradient(90deg,transparent,var(--tc),#fff,var(--tc),transparent);filter:blur(1.5px);opacity:.7;animation:flare 3.2s ease-in-out infinite;pointer-events:none}
+html[data-th=white] nav button.on .ni::after{content:"";position:absolute;inset:-8px -12px -2px;border-radius:50%;background:radial-gradient(ellipse at 50% 62%,color-mix(in srgb,var(--tc) 36%,transparent),transparent 68%);z-index:-1;animation:glow 3.2s ease-in-out infinite;pointer-events:none}
+@keyframes flare{50%{opacity:.25;transform:scaleX(.7)}}
+@keyframes glow{50%{opacity:.5}}
+@media (prefers-reduced-motion:reduce){.nt{display:none}html[data-th=white] nav *{animation:none!important}}
 </style></head><body><div id="app"><header id="hd"></header><main id="main"></main>
 <button class="fab" id="fab" onclick="askCreate()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>ایجاد اتاق</button>
 <nav id="nav"></nav></div><div id="room" hidden></div><section id="gnFrame" class="gn-frame"><div class="gn-framebar"><b>مافیا رویال</b><button onclick="closeMafia()" aria-label="بستن">×</button></div><iframe id="gnGameFrame" title="مافیا رویال" allow="microphone; camera; autoplay; fullscreen; clipboard-write; clipboard-read" allowfullscreen></iframe></section>
@@ -573,7 +593,7 @@ function leave(){
  if(isAdm())dlg("<p>خروج از اتاق</p>",[["بستن برای همه","r",()=>{bc({t:"end"});exit()}],["بستن برای خودم","g",()=>exit()],["لغو","g"]]);
  else dlg("<p>از اتاق خارج می‌شوید؟</p>",[["خروج","r",()=>exit()],["لغو","g"]]);
 }
-function exit(){keepAlive(0);clearInterval(R.tm);clearInterval(R.mt);try{R.yt&&R.yt.destroy()}catch(e){}
+function exit(){keepAlive(0);clearInterval(R.tm);clearInterval(R.mt);clearInterval(R.nt);try{R.yt&&R.yt.destroy()}catch(e){}
  if(R.stream)R.stream.getTracks().forEach(t=>t.stop());
  if(R.lk)R.lk.disconnect();
  const r=$("#room");r.hidden=true;r.innerHTML="";r.className="";R=null;pubView();
@@ -595,9 +615,9 @@ function hand(){R.hand=!R.hand;me().hand=R.hand;$("#bh").classList.toggle("on",R
 function chat(open){
  if(R.chatOff&&!isAdm())return toast("چت غیرفعال است");
  ["bx","bm","bh","bc","bs","bk","bd"].forEach(i=>$("#"+i).classList.toggle("hide",!!open));
- if(!open)R.reply=null;$("#cb").hidden=!open;paintMsgs();paintRP();if(open)$("#ci").focus();
+ if(!open)R.reply=null;$("#room").classList.toggle("typing",!!open);$("#cb").hidden=!open;paintMsgs();paintRP();if(open)$("#ci").focus();
 }
-function cbi(){$("#cbtn").className=$("#ci").value.trim()?"":"dn";$("#cbtn").innerHTML=$("#ci").value.trim()?I.send:I.down}
+function cbi(){const has=!!$("#ci").value.trim(),b=$("#cbtn"),w=has?"":"dn";if(b.className===w)return;b.className=w;b.innerHTML=has?I.send:I.down}
 function cbtn(){$("#ci").value.trim()?sendMsg():chat(0)}
 function sendMsg(){const v=$("#ci").value.trim();if(!v)return;if(R.chatOff&&!isAdm())return toast("چت غیرفعال است");$("#ci").value="";cbi();$("#ci").focus();const rp=R.reply?{n:R.reply.n,v:R.reply.v}:null,mid=rid();R.reply=null;addMsg(S.name,v,S.id,mid,rp);bc({t:"chat",n:S.name,v,i:mid,r:rp});paintRP()}
 function addMsg(n,v,id,mid,rp){
@@ -605,18 +625,21 @@ function addMsg(n,v,id,mid,rp){
  R.msgs.push(e);while(R.msgs.length>300)R.msgs.shift();paintMsgs();
 }
 function paintMsgs(){
- const m=$("#msgs");if(!m)return;const h=!$("#cb").hidden;m.classList.toggle("h",h);m.classList.toggle("rr",h&&!!R.reply);
- const keep=m.scrollHeight-m.scrollTop-m.clientHeight<48;
- const l=h?R.msgs.slice(-6).reverse():R.msgs;
+ const m=$("#msgs");if(!m)return;
+ const h=!!(R.cur&&R.cur.k=="f"),ty=!$("#cb").hidden,mode=h?"h":"v";
+ m.classList.toggle("h",h);m.classList.toggle("ty",ty);m.classList.toggle("rr",ty&&!!R.reply);
+ const keep=m.dataset.mode!=mode||(h?Math.abs(m.scrollLeft)<24:m.scrollHeight-m.scrollTop-m.clientHeight<48);
+ m.dataset.mode=mode;
+ const l=h?R.msgs.slice(-60).reverse():R.msgs;
  m.innerHTML=l.map(x=>`<div class="msg" data-m="${esc(x.mid)}">${x.rp?`<div class="quo"><b>${esc(x.rp.n)}</b>${esc(x.rp.v)}</div>`:""}<b style="color:${colOf(x.id||x.n)}">${esc(x.n)}</b>${esc(x.v)}</div>`).join("");
- if(keep||h)m.scrollTop=m.scrollHeight;
+ if(keep){if(h)m.scrollLeft=0;else m.scrollTop=m.scrollHeight}
 }
 /* ---- موسیقی و فیلم ---- */
 const canCtl=()=>isAdm()||R.mem;
 function loadYT(){return new Promise(ok=>{if(window.YT&&YT.Player)return ok();window.onYouTubeIframeAPIReady=ok;const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";document.head.append(s)})}
 function mk(){$("#k1").className=R.kind=="m"?"on":"";$("#k2").className=R.kind=="f"?"on":""}
 function kind(k){R.kind=k;mk()}
-function stopMedia(b){clearInterval(R.tm);try{R.yt&&R.yt.destroy()}catch(e){}R.yt=null;R.cur=null;R.pl=false;$("#mx").innerHTML="";drawMem();if(b&&canCtl())bc({t:"stop"})}
+function stopMedia(b){clearInterval(R.tm);try{R.yt&&R.yt.destroy()}catch(e){}R.yt=null;R.cur=null;R.pl=false;$("#mx").innerHTML="";drawMem();paintMsgs();if(b&&canCtl())bc({t:"stop"})}
 async function doSearch(){
  const q=$("#q").value.trim();if(!q)return;if(!canCtl())return toast("جستجو برای شما فعال نیست");
  if(!R.kind){R.kind="m";mk()}
@@ -636,7 +659,7 @@ async function play(id,k,t0,u,by){
  const c=canCtl()?`<button ${k=="f"?"":'class="pp" '}onclick="closeMedia()">${k=="f"?"بستن":"✕"}</button>`:"";
  $("#mx").innerHTML=k=="f"?`<div id="fw"><div id="ytp"></div><div class="ov"><button id="fsb" onclick="fs()">تمام صفحه</button><button id="lnd" onclick="land()">افقی</button>${c}</div></div>`
  :`<div id="mp"><div id="ytm"><div id="ytp"></div></div><button class="pp" id="ppb" onclick="pp()">▶</button><input type="range" id="sk" min="0" max="100" step="0.1" value="0" oninput="R.drag=1" onchange="seek(this.value)">${c}</div>`;
- drawMem();
+ drawMem();paintMsgs();
  if(u){
   const el=document.createElement(k=="f"?"video":"audio");el.id="ytp";el.preload="auto";el.setAttribute("playsinline","");if(k=="f")el.controls=true;
   el.onplay=()=>mstate(1);el.onpause=()=>{if(!el.ended)mstate(2)};el.onended=()=>mstate(0);el.onerror=()=>mediaErr();
@@ -727,7 +750,7 @@ async function connectLK(){
   const add=p=>{const o=R.M.get(p.identity)||{};R.M.set(p.identity,{...o,id:p.identity,name:p.name||o.name||p.identity,photo:o.photo||"",role:mdOf(p).role||o.role||"member",hand:o.hand||false,muted:!p.isMicrophoneEnabled,q:p.connectionQuality||o.q||"unknown"});wantProf(p.identity);drawMem()};
   room.on(L.RoomEvent.ParticipantConnected,p=>{add(p);bc({t:"prof",p:R.thumb},p.identity);if(isAdm()){const to=p.identity;if(R.cur&&R.yt)bc({t:"media",id:R.cur.id,k:R.cur.k,u:R.cur.u||"",by:R.cur.by,t0:R.yt.getCurrentTime?R.yt.getCurrentTime():0},to);bc({t:"pq",q:R.pq},to);bc({t:"life",v:R.life},to);bc({t:"mem",v:R.mem},to);bc({t:"chatoff",v:R.chatOff},to);if(R.q)bc({t:"q",q:R.q},to)}});
   room.on(L.RoomEvent.ParticipantDisconnected,p=>{R.M.delete(p.identity);untile(p.identity);drawMem()});
-  room.on(L.RoomEvent.ActiveSpeakersChanged,sp=>{const b=$("#bm");if(b)b.classList.toggle("talk",sp.some(s=>s.identity==S.id));R.spk=new Set(sp.map(s=>s.identity));document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("sp",R.spk.has(c.dataset.id)))});
+  room.on(L.RoomEvent.ActiveSpeakersChanged,sp=>{const b=$("#bm");if(b)b.classList.toggle("talk",sp.some(s=>s.identity==S.id));noteLoop(sp.some(s=>s.identity==S.id));R.spk=new Set(sp.map(s=>s.identity));document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("sp",R.spk.has(c.dataset.id)))});
   room.on(L.RoomEvent.TrackSubscribed,(tr,pub,p)=>{if(tr.kind=="audio"){const a=tr.attach();a.style.display="none";document.body.append(a)}else tile(p.identity,p.name||p.identity,tr)});
   room.on(L.RoomEvent.TrackUnsubscribed,(tr,pub,p)=>{tr.detach();if(tr.kind=="video")untile(p.identity)});
   room.on(L.RoomEvent.LocalTrackPublished,pub=>{if(pub.kind=="video"&&pub.track)tile(S.id,S.name,pub.track)});
@@ -890,7 +913,7 @@ const canRep=x=>x.life===0||x.life>15000;
 function purge(){if(!R)return;const n=Date.now(),l=R.msgs.length;R.msgs=R.msgs.filter(x=>!x.exp||x.exp>n);if(R.msgs.length!=l)paintMsgs()}
 function paintRP(){const e=$("#rp");if(!e)return;const on=!!(R.reply&&!$("#cb").hidden);e.hidden=!on;
  e.innerHTML=on?`<div class="rt"><b>پاسخ به ${esc(R.reply.n)}</b><span>${esc(R.reply.v)}</span></div><button onclick="R.reply=null;paintRP();$('#ci').focus()" aria-label="لغو پاسخ">✕</button>`:"";
- const m=$("#msgs");if(m)m.classList.toggle("rr",on&&m.classList.contains("h"))}
+ const m=$("#msgs");if(m)m.classList.toggle("rr",on)}
 function startReply(id){
  if(!R)return;const x=R.msgs.find(q=>q.mid==id);if(!x||!canRep(x))return;
  if(R.chatOff&&!isAdm())return toast("چت غیرفعال است");
@@ -1268,6 +1291,31 @@ function setLang(c){
  mafiaTheme();
 }
 function initI18n(){applyLangAttrs();if(S.lang&&S.lang!="fa"&&LANGS[S.lang]){i18nOn();trTree(document.body)}}
+/* ---- v5: نت‌های موسیقی و کج‌شدن ناوبری ---- */
+function noteLoop(on){
+ if(!R)return;
+ if(on&&!R.nt){R.nt=setInterval(spawnNote,380);spawnNote()}
+ else if(!on&&R.nt){clearInterval(R.nt);R.nt=0}
+}
+function spawnNote(){
+ const r=$("#room"),b=$("#bm");if(!r||!b||b.classList.contains("hide")||document.hidden)return;
+ const n=document.createElement("i"),dur=1500+(Math.random()*600|0);
+ n.className="nt";n.textContent=["♪","♫","♬"][Math.random()*3|0];
+ n.style.cssText=`--dx:${(Math.random()*64-32)|0}px;--s:${16+(Math.random()*10|0)}px;animation-duration:${dur}ms`;
+ r.append(n);setTimeout(()=>n.remove(),dur+80);
+}
+function initTilt(){
+ const nav=document.getElementById("nav");if(!nav||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ let raf=0,tx=0,ty=0,cx=0,cy=0;
+ const apply=()=>{raf=0;cx+=(tx-cx)*.35;cy+=(ty-cy)*.35;nav.style.setProperty("--rx",cx.toFixed(1)+"deg");nav.style.setProperty("--ry",cy.toFixed(1)+"deg");if(Math.abs(tx-cx)>.2||Math.abs(ty-cy)>.2)raf=requestAnimationFrame(apply)};
+ const go=(x,y)=>{tx=x;ty=y;if(!raf)raf=requestAnimationFrame(apply)};
+ const cl=(v,a)=>Math.max(-a,Math.min(a,v));
+ const on=()=>document.documentElement.dataset.th=="white"&&!R;
+ window.addEventListener("deviceorientation",e=>{if(!on()||e.gamma==null||e.beta==null)return;const x=cl((50-e.beta)*.3,14),y=cl(e.gamma*.4,18);if(Math.abs(x-tx)<1.2&&Math.abs(y-ty)<1.2)return;go(x,y)},{passive:true});
+ const touch=e=>{if(!on())return;const t=e.touches[0],r=nav.getBoundingClientRect();go(cl(-((t.clientY-r.top)/r.height-.5)*30,16),cl(((t.clientX-r.left)/r.width-.5)*40,20))};
+ nav.addEventListener("touchstart",touch,{passive:true});nav.addEventListener("touchmove",touch,{passive:true});
+ nav.addEventListener("touchend",()=>go(0,0),{passive:true});
+}
 /* ---- ادامه تماس در پس‌زمینه ---- */
 let WL=null;
 async function keepAlive(on){
@@ -1342,5 +1390,6 @@ function initRT(){
  }catch(e){console.warn("حضور آنلاین فعال نشد",e)}
 }
 initI18n();
+initTilt();
 bootstrapVoicecall();
 </script></body></html>
