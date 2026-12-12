@@ -436,7 +436,7 @@ html[data-ic=premium] nav button.on{color:var(--t)}
 const CONFIG={
  AUTH_SUPABASE_URL:"https://xnfzmgoudvivewhjlaoq.supabase.co",
  AUTH_SUPABASE_KEY:"sb_publishable_nMbbxp6tX5S_0k3Fc-PbOA_L5DGQWTb",
- LIVEKIT_URL:"wss://voicechat-hc37jwju.livekit.cloud",          // مثال: wss://your-project.livekit.cloud
+ LIVEKIT_URL:"wss://royall-3813lbm2.livekit.cloud",          // مثال: wss://your-project.livekit.cloud
  TOKEN_ENDPOINT:"https://pkipuwkmmzvilhncbeqc.supabase.co/functions/v1/token",       // GET ?room=&name=&identity=&role= → {token}
  SB_URL:"https://pkipuwkmmzvilhncbeqc.supabase.co",
  SB_KEY:"sb_publishable_ZtrpufGPAIMPF5Og9kjV_Q_XEeiPDjb",               // کلید anon/publishable سوپابیس
@@ -1487,9 +1487,10 @@ function pkSet(list,src,updated){
  if(!out.length)throw new Error("empty catalog");
  PK.games=out;PK.by=new Map(out.map(g=>[g.slug,g]));PK.src=src;PK.updated=String(updated||"").slice(0,32);PK.t=Date.now();
 }
-function pkCache(){try{const c=JSON.parse(localStorage.getItem(PK_CK)||"null");if(c&&Array.isArray(c.games)&&Date.now()-c.at<7*864e5)return c}catch(e){}return null}
+function pkCache(){try{const c=JSON.parse(localStorage.getItem(PK_CK)||"null");if(c&&Array.isArray(c.games)&&c.games.length)return c}catch(e){}return null}
 function pkSave(){try{localStorage.setItem(PK_CK,JSON.stringify({at:Date.now(),updated:PK.updated,games:PK.games.map(g=>({slug:g.slug,embedUrl:g.embed,gameUrl:g.gameUrl,title:g.title,shortDescription:g.desc,instructions:g.ins,controls:g.ctl,thumbnailUrl:g.thumb,categories:g.cats,tags:g.tags,deviceSupport:g.device,screenOrientation:g.orient,playkovoOriginal:g.orig,createdAt:g.created}))}))}catch(e){}}
-async function pkJson(url,ms){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms);try{const r=await fetch(url,{signal:ac.signal,cache:"no-store",credentials:"omit"});if(!r.ok)throw new Error("HTTP "+r.status);return await r.json()}finally{clearTimeout(t)}}
+async function pkJson(url,ms){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms);try{let r;try{r=await fetch(url,{signal:ac.signal,cache:"no-store",credentials:"omit"})}catch(x){throw new Error(x&&x.name=="AbortError"?"timeout":"network/CORS: "+String(x&&x.message||x))}if(!r.ok)throw new Error("HTTP "+r.status);try{return await r.json()}catch(x){throw new Error("invalid JSON")}}finally{clearTimeout(t)}}
+function pkSnapUrls(){const b=location.href.split("#")[0].split("?")[0],u=[];try{u.push(new URL(PK_SNAP,b).href)}catch(e){}try{const o=location.origin+"/playkovo-games.json";if(!u.includes(o))u.push(o)}catch(e){}return u}
 async function pkLoad(force){
  if(PK.loading)return;PK.loading=1;PK.err="";PK.errLive="";PK.errSnap="";
  if(!PK.games.length){const c=pkCache();if(c){try{pkSet(c.games,"cache",c.updated)}catch(e){}}}
@@ -1497,7 +1498,7 @@ async function pkLoad(force){
  let ok=false;
  try{const d=await pkJson(PK_FEED,10000);pkSet(d.games,"live",d.updatedAt);ok=true}
  catch(e){PK.errLive=String(e&&e.message||e).slice(0,120)}
- if(!ok){try{const d=await pkJson(PK_SNAP+"?h="+Math.floor(Date.now()/36e5),10000);pkSet(d.games,"snapshot",d.updatedAt);ok=true}catch(e){PK.errSnap=String(e&&e.message||e).slice(0,120)}}
+ if(!ok){const errs=[];for(const u of pkSnapUrls()){try{const d=await pkJson(u+"?h="+Math.floor(Date.now()/36e5),10000);pkSet(d.games,"snapshot",d.updatedAt);ok=true;break}catch(e){errs.push(String(e&&e.message||e).slice(0,60)+" @"+u.replace(/^https?:\/\//,"").slice(0,70))}}if(!ok)PK.errSnap=errs.join(" ; ").slice(0,260)}
  PK.loading=0;
  if(ok)pkSave();else if(!PK.games.length)PK.err="x";
  pkDraw();
@@ -1662,12 +1663,17 @@ function initRT(){
 const RY={
  API:CONFIG.SB_URL+"/functions/v1/royal",me:null,meT:0,bt:0,w60:0,G:null,syncN:0,sv:0,
  tgData(){try{return Telegram.WebApp.initData||""}catch(e){return ""}},
- async api(a,b){const r=await fetch(this.API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...b,action:a,initData:this.tgData()})});let j={};try{j=await r.json()}catch(e){}if(!r.ok||j.error){const e=new Error(j.error||("HTTP "+r.status));e.code=j.error||("http_"+r.status);throw e}return j},
+ lastErr:null,
+ why(){const x=this.lastErr;if(!x)return"";return" ("+(x.http?"HTTP "+x.http+" — ":"")+String(x.msg||x.code).slice(0,120)+")"},
+ async api(a,b){let r;try{r=await fetch(this.API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...b,action:a,initData:this.tgData()})})}catch(x){const e=new Error("network/CORS: "+String(x&&x.message||x).slice(0,100));e.code="network";this.lastErr={action:a,code:"network",msg:e.message,at:Date.now()};console.error("[ROYAL api]",this.lastErr);throw e}
+  let j={},raw="";try{raw=await r.text();j=JSON.parse(raw)}catch(e){}
+  if(!r.ok||j.error){const m=j.error||j.message||j.msg||("HTTP "+r.status);const e=new Error(typeof m=="string"?m:JSON.stringify(m));e.code=(typeof j.error=="string"&&j.error)||("http_"+r.status);e.http=r.status;e.body=raw.slice(0,200);this.lastErr={action:a,code:e.code,http:r.status,msg:e.message,body:e.body,at:Date.now()};console.error("[ROYAL api]",this.lastErr);throw e}
+  this.lastErr=null;return j},
  async status(f){if(!f&&this.me&&Date.now()-this.meT<15000)return this.me;try{this.me=await this.api("me");this.meT=Date.now()}catch(e){this.me=null}return this.me},
  fmt(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")},
  async gate(){
   if(!this.tgData()){toast("میزبانی فقط داخل تلگرام ممکن است؛ پیوستن به اتاق‌ها آزاد است");return false}
-  const m=await this.status(1);if(!m){toast("اتصال به سرور ROYAL برقرار نشد");return false}
+  const m=await this.status(1);if(!m){toast("اتصال به سرور ROYAL برقرار نشد"+this.why());return false}
   if(m.can_host)return true;this.expired(0);return false},
  expired(inRoom){
   if(this.dl&&document.body.contains(this.dl))return;
@@ -1690,7 +1696,7 @@ const RY={
   ${m.owner?"":`<div class="li"><span>فرصت رایگان میزبانی</span><span class="sub">${this.fmt(t.left)} از ${this.fmt(t.limit)}</span></div>`}
   <div class="li" onclick="RY.buy()"><span>خرید / تمدید اشتراک</span><span class="sub">›</span></div>
   ${m.owner?`<div class="li" onclick="RY.panel()"><span>مدیریت اشتراک‌ها</span><span class="sub">›</span></div>`:""}</div>`},
- async buy(){const m=await this.status(1);if(!m)return toast("اتصال به سرور برقرار نشد");if(!m.tg)return toast("خرید اشتراک فقط داخل تلگرام ممکن است");
+ async buy(){const m=await this.status(1);if(!m)return toast("اتصال به سرور برقرار نشد"+this.why());if(!m.tg)return toast("خرید اشتراک فقط داخل تلگرام ممکن است");
   const st=m.settings;
   dlg(`<p><b>اشتراک میزبانی ROYAL</b></p><p class="sub">قیمت: ${esc(st.price)} ${esc(st.currency)} — مدت: ${esc(st.duration_days)} روز<br>اشتراک فقط برای میزبانی اتاق و تماس است؛ پیوستن به اتاق دیگران و بازی‌ها رایگان می‌ماند.</p>`,
    [["ایجاد سفارش پرداخت","",async()=>{try{const o=await RY.api("order_create");
