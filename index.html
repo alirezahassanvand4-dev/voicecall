@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="fa" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ویسکال</title>
+<title>ROYAL</title>
 <meta name="claude:search" content="Persian mini app for voice calls with private contact requests, public group voice rooms, a settings page, in-room chat, hand raise, shared YouTube music and film. Dark Telegram-like look with neon controls. Needs LiveKit and a small server to connect people.">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<script>try{var __s=JSON.parse(localStorage.getItem("vc")||"{}");document.documentElement.dataset.th=(__s.theme===undefined||__s.theme===null)?"white":__s.theme}catch(e){document.documentElement.dataset.th="white"}</script>
 <style>
 :root{--bg:#000;--s:#141414;--s2:#1f1f1f;--t:#eef1f6;--m:#8a8a8a;--a:#fff;--g:#2ee66b;--y:#ffd23a;--r:#ff5468;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -421,6 +422,21 @@ html[data-th=white] .i3{transform:perspective(260px) rotateX(var(--rx,0deg)) rot
 .pkp-info p{margin:0;white-space:pre-line;color:#d6d6e4}
 .pkp-info a,.pkp-lnk{display:inline-block;margin-top:10px;padding:8px 14px;border-radius:12px;background:#1d1d2b;color:#fff;font-size:12.5px}
 .pkp.rot{inset:auto;top:0;left:100%;width:100vh;height:100vw;transform-origin:top left;transform:rotate(90deg);padding-top:0}
+
+/* ---- ROYAL: هویت و تم سفید در Game Net ---- */
+.th.dk{background:linear-gradient(135deg,#2a2a2a,#000);box-shadow:inset 0 0 0 1px #555}
+.rybrand{text-align:center;font-weight:800;font-size:20px;letter-spacing:6px;padding:12px 0 0;color:var(--t)}
+html[data-th=white] .gn-frame{background:#f4f8ff;color:#0f1b33}
+html[data-th=white] .gn-framebar{background:#fff;border-color:#d5deee;color:#0f1b33}
+html[data-th=white] .gn-framebar button{color:#0f1b33}
+html[data-th=white] .gn-frame iframe{background:#fff}
+html[data-th=white] .pkp{background:#f4f8ff;color:#0f1b33;color-scheme:light}
+html[data-th=white] .pkp-bar,html[data-th=white] .pkp-info{background:#fff;border-color:#d5deee}
+html[data-th=white] .pkp-bar button,html[data-th=white] .pkp-info a,html[data-th=white] .pkp-lnk{background:#e7edf8;color:#0f1b33}
+html[data-th=white] .pkp-box{background:#f4f8ff}html[data-th=white] .pkp-box iframe{background:#fff}
+html[data-th=white] .pkp-ld{color:#52627f}html[data-th=white] .pkp-slow,html[data-th=white] .pkp-info p{color:#33425e}
+html[data-th=white] .pkp-info h4{color:#2f6bff}
+html[data-th=white] #app .pk-chip.on{color:#fff}
 </style></head><body><div id="app"><header id="hd"></header><main id="main"></main>
 <button class="fab" id="fab" onclick="askCreate()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>ایجاد اتاق</button>
 <nav id="nav"></nav></div><div id="room" hidden></div><section id="gnFrame" class="gn-frame"><div class="gn-framebar"><b>مافیا رویال</b><button onclick="closeMafia()" aria-label="بستن">×</button></div><iframe id="gnGameFrame" title="مافیا رویال" allow="microphone; camera; autoplay; fullscreen; clipboard-write; clipboard-read" allowfullscreen></iframe></section>
@@ -431,7 +447,6 @@ const CONFIG={
  AUTH_SUPABASE_URL:"https://xnfzmgoudvivewhjlaoq.supabase.co",
  AUTH_SUPABASE_KEY:"sb_publishable_nMbbxp6tX5S_0k3Fc-PbOA_L5DGQWTb",
  LIVEKIT_URL:"wss://voicechat-hc37jwju.livekit.cloud",          // مثال: wss://your-project.livekit.cloud
- TOKEN_ENDPOINT:"https://pkipuwkmmzvilhncbeqc.supabase.co/functions/v1/token",       // GET ?room=&name=&identity=&role= → {token}
  SB_URL:"https://pkipuwkmmzvilhncbeqc.supabase.co",
  SB_KEY:"sb_publishable_ZtrpufGPAIMPF5Og9kjV_Q_XEeiPDjb",               // کلید anon/publishable سوپابیس
  YT_KEY:"AIzaSyBwH0RuluB0o_8g-PHP8P0B6mHNzcWlskM",               // کلید YouTube Data API برای جستجوی نامی
@@ -439,7 +454,7 @@ const CONFIG={
  OPEN_IN_TG:false,          // اگر TG_LINK پر باشد، کسی که از مرورگر بیاید به تلگرام فرستاده می‌شود
  OWNER_TG:"Electronil6",    // یوزرنیم تلگرام مالک (بدون @)
  OWNER_ID:"",              // آیدی تو (از بالای تب اتاق خصوصی) برای تأیید تم‌ها
- APP_NAME:"ویسکال",       // اسم برنامه را اینجا عوض کن
+ APP_NAME:"ROYAL",       // اسم برنامه را اینجا عوض کن
  SUPPORT:"https://t.me/Electronil6"               // لینک پشتیبانی، مثل https://t.me/xxxx
 };
 const $=s=>document.querySelector(s);
@@ -465,6 +480,7 @@ try{Object.assign(S,JSON.parse(localStorage.getItem("vc")||"{}"))}catch(e){}
 if(!S.id){S.id="u"+Math.random().toString(36).slice(2,8);}
 if(!S.name)S.name="کاربر "+S.id.slice(1,5);
 const save=()=>{try{localStorage.setItem("vc",JSON.stringify(S))}catch(e){}};
+if(S.app==="ویسکال")delete S.app;/* نام قدیمی؛ نام اصلی ROYAL است */
 /* هویت مشترک: همان پروژه Auth که مافیا استفاده می‌کند. نشست Supabase روی همین دامنه
    در iframe مافیا نیز قابل استفاده است. شناسه محلی قدیمی فقط برای عیب‌یابی نگه داشته می‌شود. */
 let sharedAuthClient=null, sharedIdentityReady=false, sharedIdentityError="";
@@ -523,7 +539,7 @@ game:'<svg viewBox="0 0 64 64"><defs><linearGradient id="p3b" x1="0" y1="0" x2="
 set:'<svg viewBox="0 0 64 64"><defs><radialGradient id="p4g" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#fff2b8"/><stop offset=".35" stop-color="#ffc247"/><stop offset="1" stop-color="#ff7a1a"/></radialGradient><linearGradient id="p4h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a3208"/><stop offset="1" stop-color="#ffd593"/></linearGradient></defs><path d="'+gearPath(32,32,28,21,8)+'" fill="url(#p4g)" stroke="#e0650f" stroke-width="1.6" stroke-linejoin="round" stroke-opacity=".5"/><circle cx="32" cy="32" r="14.5" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><circle cx="32" cy="32" r="9.2" fill="url(#p4h)"/><path d="M17 23a17 17 0 0 1 12-9" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.4" stroke-linecap="round"/></svg>'
 };
 const NC={pub:"#35c8ff",prv:"#a77bff",game:"#ff6f91",set:"#ffc65c"},NC2={pub:"#4f6bff",prv:"#ff5fa8",game:"#ff9f5c",set:"#ff8a4c"};
-function netRow(){return `<div class="li"><span>وضعیت اینترنت ویسکال</span><span style="display:flex;align-items:center;gap:8px"><span class="sub" id="nett">در حال بررسی…</span><i class="nd n" id="netd" style="width:11px;height:11px"></i></span></div>`}
+function netRow(){return `<div class="li"><span>وضعیت اینترنت ROYAL</span><span style="display:flex;align-items:center;gap:8px"><span class="sub" id="nett">در حال بررسی…</span><i class="nd n" id="netd" style="width:11px;height:11px"></i></span></div>`}
 function netLine(){const m=R&&R.M.get(S.id);return `<div class="li"><span>وضعیت اینترنت شما</span><i class="nd ${m?qc(m):"n"}" style="width:11px;height:11px"></i></div>`}
 let NETT=0;
 async function netProbe(){
@@ -585,7 +601,7 @@ async function loadPrv(){
 function prvView(){
  const draw=()=>{
   const list=S.sub=="in"?S.inv:S.out;
-  $("#main").innerHTML=`<div class="sub" style="margin-bottom:8px">آیدی شما: <b style="color:#fff">${S.id}</b> <button class="btn g" style="padding:3px 10px;font-size:12px" onclick="navigator.clipboard&&navigator.clipboard.writeText('${S.id}');toast('کپی شد')">کپی</button></div>
+  $("#main").innerHTML=`<div class="sub" style="margin-bottom:8px">آیدی شما: <b style="color:var(--t)">${S.id}</b> <button class="btn g" style="padding:3px 10px;font-size:12px" onclick="navigator.clipboard&&navigator.clipboard.writeText('${S.id}');toast('کپی شد')">کپی</button></div>
   <div style="display:flex;gap:8px"><input id="tid" placeholder="آیدی کاربر"><button class="btn" onclick="sendReq()" style="flex:none">درخواست</button></div>
   <div class="seg"><button class="${S.sub=="in"?"on":""}" onclick="S.sub='in';draw2()">درخواست‌های دریافتی</button><button class="${S.sub=="out"?"on":""}" onclick="S.sub='out';draw2()">درخواست‌های داده‌شده</button></div>
   ${list.length?list.map(r=>`<div class="card">${avh(r.name,r.photo)}<div class="grow"><b>${esc(r.name||r.id)}</b><div class="sub">${esc(r.id)}</div></div>${S.sub=="in"?`<button class="btn" onclick="ansReq('${esc(r.id)}',1)">قبول</button><button class="btn g" onclick="ansReq('${esc(r.id)}',0)">رد</button>`:`<span class="sub">در انتظار</span>`}</div>`).join(""):`<div class="empty">${S.sub=="in"?"درخواست دریافتی ندارید.":"درخواستی نفرستاده‌اید."}</div>`}
@@ -605,9 +621,9 @@ async function ansReq(id,ok){
  try{await sb(`vc_requests?from_id=eq.${id}&to_id=eq.${S.id}`,{method:"PATCH",body:JSON.stringify({status:ok?"accepted":"rejected"})});log((ok?"قبول":"رد")+" درخواست "+id);prvView()}catch(e){toast(e.message)}
 }
 function setView(){
- $("#main").innerHTML=`<div class="pf"><div class="pw">${avh(S.name,S.photo)}<button class="pen" onclick="editMenu()">${I.pen}</button></div><b style="font-size:18px">${esc(S.name)}</b></div>
- <div class="list">${netRow()}${langRow()}<div class="li" onclick="supp()">ارتباط با پشتیبانی<span class="sub">›</span></div><div class="li" onclick="actv()">فعالیت<span class="sub">›</span></div></div><div id="thw">${thHtml()}</div><div id="ownr"></div>
- <input type="file" id="pf" accept="image/*" hidden onchange="setPhoto(this.files[0])">`;loadThemes();loadOwner();netProbe();
+ $("#main").innerHTML=`<div class="rybrand">ROYAL</div><div class="pf"><div class="pw">${avh(S.name,S.photo)}<button class="pen" onclick="editMenu()">${I.pen}</button></div><b style="font-size:18px">${esc(S.name)}</b></div>
+ <div class="list">${netRow()}${langRow()}<div class="li" onclick="supp()">ارتباط با پشتیبانی<span class="sub">›</span></div><div class="li" onclick="actv()">فعالیت<span class="sub">›</span></div></div><div id="thw">${thHtml()}</div><div id="ryBox"></div><div id="ownr"></div>
+ <input type="file" id="pf" accept="image/*" hidden onchange="setPhoto(this.files[0])">`;loadThemes();loadOwner();netProbe();RY.drawSettings();
 }
 function editMenu(){dlg("",[["تغییر عکس","",()=>{$("#pf").click()}],["تغییر نام","",()=>{setTimeout(nameDlg,0)}],["بستن","g"]])}
 function nameDlg(){dlg(`<p>نام جدید</p><input id="nn" value="${esc(S.name)}" maxlength="30">`,[["تایید","",()=>{const v=$("#nn").value.trim();if(!v)return false;S.name=v;S.nameTg=0;S.nameSet=1;log("تغییر نام");save();syncProfile();setView()}],["لغو","g"]])}
@@ -617,7 +633,7 @@ function setPhoto(f){
 function supp(){CONFIG.SUPPORT?window.open(CONFIG.SUPPORT,"_blank"):toast("لینک پشتیبانی هنوز تنظیم نشده")}
 function actv(){prune();save();dlg(`<p><b>فعالیت</b></p>${S.act.length?S.act.map(a=>`<div class="li"><span>${esc(a.t)}</span><span class="sub">${a.d}</span></div>`).join(""):'<div class="empty">فعالیتی ثبت نشده.</div>'}`,[["بستن","g"]])}
 /* ---- ساخت اتاق ---- */
-function askCreate(){dlg("<p>آیا اتاق عمومی ایجاد شود؟</p>",[["لغو","g"],["تایید","",()=>{setTimeout(()=>enterRoom({id:Math.random().toString(36).slice(2,10),role:"owner"}),0)}]])}
+function askCreate(){dlg("<p>آیا اتاق عمومی ایجاد شود؟</p>",[["لغو","g"],["تایید","",()=>{setTimeout(async()=>{if(await RY.gate())enterRoom({id:Math.random().toString(36).slice(2,10),role:"owner",host:1})},0)}]])}
 const COL=["#ff7a8a","#ffb347","#6ee7a8","#6cc4ff","#c39bff","#ff8fd8"];
 const SPK='<svg class="spk" viewBox="0 0 24 24"><path d="M3 9.5h3.2L11 5.5v13l-4.8-4H3z"/><path d="M14.5 9.2a4 4 0 010 5.6M17.2 6.6a8 8 0 010 10.8"/><path d="M4 4l16 16" stroke="#ff5468"/></svg>';
 const CK='<svg viewBox="0 0 12 12"><path d="M2.5 6.5l2.4 2.4 4.6-5"/></svg>';
@@ -627,8 +643,8 @@ async function enterRoom(o){
  R={...o,M:new Map(),mic:false,hand:false,chatOff:false,mem:false,ns:true,hp:false,cam:false,cur:null,yt:null,msgs:[],kind:"",lk:null,tr:null,life:7000,pq:[],reply:null,mt:0};
  R.M.set(S.id,{id:S.id,name:S.name,photo:S.photo,role:o.role,hand:false,muted:true,me:1,q:"unknown"});
  if(!o.priv){log((o.role=="owner"?"ایجاد":"ورود به")+" اتاق "+o.id);S.rooms.history=[{id:o.id,name:"اتاق "+o.id,date:new Date().toLocaleString(LOC()),ts:Date.now()},...S.rooms.history.filter(x=>x.id!=o.id)].slice(0,20);save()}
- drawRoom();keepAlive(1);R.mt=setInterval(purge,500);if(S.theme=="white")$("#room").classList.add("day");
- if(CONFIG.LIVEKIT_URL&&CONFIG.TOKEN_ENDPOINT)connectLK();
+ drawRoom();keepAlive(1);R.mt=setInterval(purge,500);if(curTh()=="white")$("#room").classList.add("day");
+ if(CONFIG.LIVEKIT_URL)connectLK();
 }
 function drawRoom(){
  const r=$("#room");r.hidden=false;
@@ -658,7 +674,7 @@ function leave(){
  if(isAdm())dlg("<p>خروج از اتاق</p>",[["بستن برای همه","r",()=>{bc({t:"end"});exit()}],["بستن برای خودم","g",()=>exit()],["لغو","g"]]);
  else dlg("<p>از اتاق خارج می‌شوید؟</p>",[["خروج","r",()=>exit()],["لغو","g"]]);
 }
-function exit(){keepAlive(0);clearInterval(R.tm);clearInterval(R.mt);clearInterval(R.nt);try{R.yt&&R.yt.destroy()}catch(e){}
+function exit(){RY.stop();keepAlive(0);clearInterval(R.tm);clearInterval(R.mt);clearInterval(R.nt);try{R.yt&&R.yt.destroy()}catch(e){}
  if(R.stream)R.stream.getTracks().forEach(t=>t.stop());
  if(R.lk)R.lk.disconnect();
  const r=$("#room");r.hidden=true;r.innerHTML="";r.className="";R=null;pubView();
@@ -704,7 +720,7 @@ const canCtl=()=>isAdm()||R.mem;
 function loadYT(){return new Promise(ok=>{if(window.YT&&YT.Player)return ok();window.onYouTubeIframeAPIReady=ok;const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";document.head.append(s)})}
 function mk(){$("#k1").className=R.kind=="m"?"on":"";$("#k2").className=R.kind=="f"?"on":""}
 function kind(k){R.kind=k;mk()}
-function stopMedia(b){clearInterval(R.tm);try{R.yt&&R.yt.destroy()}catch(e){}R.yt=null;R.cur=null;R.pl=false;$("#mx").innerHTML="";drawMem();paintMsgs();if(b&&canCtl())bc({t:"stop"})}
+function stopMedia(b){R.eqNA="";clearInterval(R.tm);try{R.yt&&R.yt.destroy()}catch(e){}R.yt=null;R.cur=null;R.pl=false;$("#mx").innerHTML="";drawMem();paintMsgs();if(b&&canCtl())bc({t:"stop"})}
 async function doSearch(){
  const q=$("#q").value.trim();if(!q)return;if(!canCtl())return toast("جستجو برای شما فعال نیست");
  if(!R.kind){R.kind="m";mk()}
@@ -722,12 +738,12 @@ async function play(id,k,t0,u,by){
  if(!R)return;if(!u){await loadYT();if(!R)return}
  stopMedia();R.kind=k;mk();R.cur={id:id||"",k,u:u||"",by:by||""};
  const c=canCtl()?`<button ${k=="f"?"":'class="pp" '}onclick="closeMedia()">${k=="f"?"بستن":"✕"}</button>`:"";
- $("#mx").innerHTML=k=="f"?`<div id="fw"><div id="ytp"></div><div class="ov"><button id="fsb" onclick="fs()">تمام صفحه</button><button id="lnd" onclick="land()">افقی</button>${c}</div></div>`
- :`<div id="mp"><div id="ytm"><div id="ytp"></div></div><button class="pp" id="ppb" onclick="pp()">▶</button><input type="range" id="sk" min="0" max="100" step="0.1" value="0" oninput="R.drag=1" onchange="seek(this.value)">${c}</div>`;
+ $("#mx").innerHTML=k=="f"?`<div id="fw"><div id="ytp"></div><div class="ov"><button id="fsb" onclick="fs()">تمام صفحه</button><button id="lnd" onclick="land()">افقی</button>${c}${RY.eqBtn(k)}</div></div>`
+ :`<div id="mp"><div id="ytm"><div id="ytp"></div></div><button class="pp" id="ppb" onclick="pp()">▶</button><input type="range" id="sk" min="0" max="100" step="0.1" value="0" oninput="R.drag=1" onchange="seek(this.value)">${c}${RY.eqBtn(k)}</div>`;
  drawMem();paintMsgs();
  if(u){
   const el=document.createElement(k=="f"?"video":"audio");el.id="ytp";el.preload="auto";el.setAttribute("playsinline","");if(k=="f")el.controls=true;
-  el.onplay=()=>mstate(1);el.onpause=()=>{if(!el.ended)mstate(2)};el.onended=()=>mstate(0);el.onerror=()=>mediaErr();
+  el.onplay=()=>mstate(1);el.onpause=()=>{if(!el.ended)mstate(2)};el.onended=()=>mstate(0);el.crossOrigin="anonymous";el.onerror=()=>{if(el.crossOrigin&&!el.dataset.nc){el.dataset.nc=1;el.removeAttribute("crossorigin");const t0=el.currentTime;el.src=u;if(t0)el.addEventListener("loadedmetadata",()=>{try{el.currentTime=t0}catch(e){}},{once:true});el.play().catch(()=>{});R&&(R.eqNA="cors")}else mediaErr()};el.addEventListener("canplay",()=>{if(el.crossOrigin)RY.eqAttach(el)},{once:true});
   if(t0)el.addEventListener("loadedmetadata",()=>{try{el.currentTime=t0}catch(e){}},{once:true});
   $("#ytp").replaceWith(el);el.src=u;R.yt=h5(el);el.play().catch(()=>{});
  }else{
@@ -736,9 +752,9 @@ async function play(id,k,t0,u,by){
    onStateChange:e=>mstate(e.data),
    onError:()=>mediaErr()}});
  }
- R.tm=setInterval(tick,500);
+ R.tm=setInterval(tick,500);RY.eqApply();
 }
-function tick(){const y=R&&R.yt;if(!y||!y.getCurrentTime)return;const s=$("#sk"),d=y.getDuration(),t=y.getCurrentTime();if(s&&d&&!R.drag)s.value=t/d*100;if(R.pl&&canCtl()&&!R.rem){if(R.lt!=null&&Math.abs(t-R.lt-0.5)>2)bc({t:"ctl",a:"seek",v:t});R.lt=t}else R.lt=null}
+function tick(){const y=R&&R.yt;if(!y||!y.getCurrentTime)return;RY.syncTick(y);const s=$("#sk"),d=y.getDuration(),t=y.getCurrentTime();if(s&&d&&!R.drag)s.value=t/d*100;if(R.pl&&canCtl()&&!R.rem){if(R.lt!=null&&Math.abs(t-R.lt-0.5)>2)bc({t:"ctl",a:"seek",v:t});R.lt=t}else R.lt=null}
 function rem(){R.rem=1;clearTimeout(R.rt);R.rt=setTimeout(()=>R.rem=0,2500)}
 function seek(v){const d=R.yt&&R.yt.getDuration();R.drag=0;if(!d)return;const t=v/100*d;R.yt.seekTo(t,true);if(canCtl())bc({t:"ctl",a:"seek",v:t})}
 function pp(){if(!R.yt)return;const w=!R.pl;w?R.yt.playVideo():R.yt.pauseVideo();if(canCtl())bc({t:"ctl",a:w?"play":"pause"})}
@@ -794,9 +810,9 @@ function setChat(){R.chatOff=!R.chatOff;bc({t:"chatoff",v:R.chatOff})}
 function muteAll(v){bc({t:v?"muteall":"unmuteall"});R.M.forEach(p=>{if(!p.me&&!["owner","admin"].includes(p.role))p.blk=!!v});toast(v?"همه ساکت شدند":"همه آزاد شدند");reSheet()}
 function muteOne(id){bc({t:"mute",id});R.M.get(id).blk=true;reSheet()}
 function unmuteOne(id){bc({t:"unmute",id});R.M.get(id).blk=false;reSheet()}
-function rmAdm(id){R.M.get(id).role="member";bc({t:"unadmin",id});drawMem();reSheet()}
+async function rmAdm(id){if(!await RY.setAdmin(id,"remove"))return;R.M.get(id).role="member";bc({t:"unadmin",id});drawMem();reSheet()}
 function reSheet(){const o=$(".sheet");if(o){o.remove();sheet()}}
-function mkAdm(id){R.M.get(id).role="admin";bc({t:"admin",id});drawMem();$(".sheet").remove();sheet()}
+async function mkAdm(id){if(!await RY.setAdmin(id,"add"))return;R.M.get(id).role="admin";bc({t:"admin",id});drawMem();$(".sheet")&&$(".sheet").remove();sheet()}
 /* ---- LiveKit ---- */
 function thumb(){return new Promise(ok=>{
  const p=S.photo;if(!p)return ok("");const fb=/^https:/.test(p)&&p.length<500?p:"";
@@ -810,10 +826,10 @@ async function connectLK(){
  try{
   if(R.lk){try{R.lk.disconnect()}catch(e){}R.lk=null}
   await loadLK();const L=window.LivekitClient;
-  const rs=await fetch(`${CONFIG.TOKEN_ENDPOINT}?room=${encodeURIComponent(R.id)}&name=${encodeURIComponent(S.name)}&identity=${S.id}&role=${R.role}`);if(!rs.ok)throw new Error("سرور توکن "+rs.status);const t=await rs.json();if(!t.token)throw new Error("توکن خالی");
+  let t;try{t=await RY.api("token",{room:R.id,name:S.name,identity:S.id,host:!!R.host})}catch(e){RY.fail(e);return}if(!R)return;if(!t.token)throw new Error("توکن خالی");R.role=t.role||"member";{const m0=me();if(m0)m0.role=R.role}R.hosting=!!t.hosting;RY.beatStart();drawMem();
   const room=new L.Room({adaptiveStream:true,dynacast:true,audioCaptureDefaults:{noiseSuppression:true,echoCancellation:true}});
   const add=p=>{const o=R.M.get(p.identity)||{};R.M.set(p.identity,{...o,id:p.identity,name:p.name||o.name||p.identity,photo:o.photo||"",role:mdOf(p).role||o.role||"member",hand:o.hand||false,muted:!p.isMicrophoneEnabled,q:p.connectionQuality||o.q||"unknown"});wantProf(p.identity);drawMem()};
-  room.on(L.RoomEvent.ParticipantConnected,p=>{add(p);bc({t:"prof",p:R.thumb},p.identity);if(isAdm()){const to=p.identity;if(R.cur&&R.yt)bc({t:"media",id:R.cur.id,k:R.cur.k,u:R.cur.u||"",by:R.cur.by,t0:R.yt.getCurrentTime?R.yt.getCurrentTime():0},to);bc({t:"pq",q:R.pq},to);bc({t:"life",v:R.life},to);bc({t:"mem",v:R.mem},to);bc({t:"chatoff",v:R.chatOff},to);if(R.q)bc({t:"q",q:R.q},to)}});
+  room.on(L.RoomEvent.ParticipantConnected,p=>{add(p);bc({t:"prof",p:R.thumb},p.identity);if(isAdm()){const to=p.identity;if(R.cur&&R.yt)bc({t:"media",id:R.cur.id,k:R.cur.k,u:R.cur.u||"",by:R.cur.by,t0:R.yt.getCurrentTime?R.yt.getCurrentTime():0,pl:R.pl?1:0},to);bc({t:"pq",q:R.pq},to);bc({t:"life",v:R.life},to);bc({t:"mem",v:R.mem},to);RY.eqSnap(to);bc({t:"chatoff",v:R.chatOff},to);if(R.q)bc({t:"q",q:R.q},to)}});
   room.on(L.RoomEvent.ParticipantDisconnected,p=>{R.M.delete(p.identity);untile(p.identity);drawMem()});
   room.on(L.RoomEvent.ActiveSpeakersChanged,sp=>{const b=$("#bm");if(b)b.classList.toggle("talk",sp.some(s=>s.identity==S.id));noteLoop(sp.some(s=>s.identity==S.id));R.spk=new Set(sp.map(s=>s.identity));document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("sp",R.spk.has(c.dataset.id)))});
   room.on(L.RoomEvent.TrackSubscribed,(tr,pub,p)=>{if(tr.kind=="audio"){const a=tr.attach();a.style.display="none";document.body.append(a)}else tile(p.identity,p.name||p.identity,tr)});
@@ -832,9 +848,11 @@ async function connectLK(){
    if(d.t=="chat"){if(typeof d.v=="string"){const r=d.r&&typeof d.r=="object"&&typeof d.r.v=="string"?{n:String(d.r.n||"").slice(0,30),v:d.r.v.slice(0,80)}:null;addMsg(String(d.n||p.name||"").slice(0,30),d.v,p.identity,typeof d.i=="string"&&/^[\w-]{1,24}$/.test(d.i)?d.i:"",r)}}
    else if(d.t=="hand"&&from){from.hand=d.v;drawMem()}
    else if(d.t=="prof"&&from){if(okPh(d.p))from.photo=d.p;drawMem()}
-   else if(ok&&d.t=="media"){const yid=typeof d.id=="string"&&/^[\w-]{11}$/.test(d.id)?d.id:"",uu=okUrl(d.u)?d.u:"",kk=d.k=="f"?"f":"m";if((yid||uu)&&!(kk=="f"&&R.cam)){rem();play(uu?"":yid,kk,+d.t0||0,uu,typeof d.by=="string"?d.by.slice(0,64):p.identity)}}
+   else if(ok&&d.t=="media"){const yid=typeof d.id=="string"&&/^[\w-]{11}$/.test(d.id)?d.id:"",uu=okUrl(d.u)?d.u:"",kk=d.k=="f"?"f":"m";if((yid||uu)&&!(kk=="f"&&R.cam)){rem();play(uu?"":yid,kk,+d.t0||0,uu,typeof d.by=="string"?d.by.slice(0,64):p.identity);RY.snap(d)}}
    else if(ok&&d.t=="pq"){R.pq=cleanQ(d.q);paintQ()}
    else if(adm&&d.t=="life"&&LIFES.some(x=>x[0]===d.v)){R.life=d.v}
+   else if(ok&&d.t=="msync")RY.syncRecv(d);
+   else if(adm&&d.t=="eq")RY.eqRecv(d);
    else if(ok&&d.t=="stop")stopMedia();
    else if(ok&&d.t=="ctl")ctl(d);
    else if(adm&&d.t=="chatoff")R.chatOff=d.v;
@@ -845,8 +863,8 @@ async function connectLK(){
    else if(adm&&d.t=="mem"){R.mem=d.v;drawMem()}
    else if(adm&&((d.t=="muteall"&&!isAdm())||(d.t=="mute"&&d.id==S.id))){R.blocked=true;if(R.mic)mic(false);toast("مدیر شما را ساکت کرد")}
    else if(adm&&(d.t=="unmuteall"||(d.t=="unmute"&&d.id==S.id))){if(R.blocked){R.blocked=false;toast("اجازه صحبت دارید")}}
-   else if(adm&&d.t=="unadmin"){const m=R.M.get(d.id);if(m){m.role="member";drawMem()}}
-   else if(adm&&d.t=="admin"){const m=R.M.get(d.id);if(m){m.role="admin";drawMem()}}
+   else if(mdOf(p).role=="owner"&&d.t=="unadmin"){const m=R.M.get(d.id);if(m){m.role="member";drawMem()}}
+   else if(mdOf(p).role=="owner"&&d.t=="admin"){const m=R.M.get(d.id);if(m){m.role="admin";drawMem()}}
    else if(adm&&d.t=="end")exit();
   });
   R.thumb=await thumb();await room.connect(CONFIG.LIVEKIT_URL,t.token);R.lk=room;bc({t:"prof",p:R.thumb});room.startAudio().catch(()=>{});if(R.mic)room.localParticipant.setMicrophoneEnabled(true,{noiseSuppression:R.ns,echoCancellation:!R.hp,autoGainControl:false}).catch(()=>{});room.remoteParticipants.forEach(add);{const mm=me();if(mm)mm.q=room.localParticipant.connectionQuality||"unknown";drawMem()}
@@ -856,12 +874,15 @@ async function connectLK(){
 let TGU="",TGID="",TGREADY=0;
 const isOwner=()=>(CONFIG.OWNER_ID&&S.id==CONFIG.OWNER_ID)||(!!TGU&&TGU.toLowerCase()==CONFIG.OWNER_TG.toLowerCase());
 (function(){const s=document.createElement("script");s.src="https://telegram.org/js/telegram-web-app.js";s.onload=()=>{try{const u=Telegram.WebApp.initDataUnsafe.user;TGU=(u&&u.username)||"";if(u&&u.id)TGID=String(u.id);if(u)tgProfile(u);const W=Telegram.WebApp;if(W.ready)W.ready();if(W.expand)W.expand();const sp=W.initDataUnsafe&&W.initDataUnsafe.start_param;if(sp&&/^room-[\w-]+$/.test(sp))joinPrompt(sp.slice(5));if(!W.initData&&CONFIG.TG_LINK&&CONFIG.OPEN_IN_TG){const h=location.hash.match(/^#(room-[\w-]+)$/);location.replace(CONFIG.TG_LINK+(CONFIG.TG_LINK.includes("?")?"&":"?")+(h?"startapp="+h[1]:""))}TGREADY=1;loadThemes();if(S.tab=="set"&&!R)setView()}catch(e){TGREADY=1;loadThemes()}};s.onerror=()=>{TGREADY=1;loadThemes()};document.head.append(s)})();
-const canTheme=k=>k!="white"||isOwner()||(S.grants||[]).includes(k);
-function applyTh(){document.documentElement.dataset.th=S.theme||"";mafiaTheme()}
-function thHtml(){return `<h2 style="margin-top:20px">تم‌ها</h2><div class="ths">${[["","پیش‌فرض"],["gold","طلایی"],["pink","صورتی"],["rainbow","هفت‌رنگ"],["white","سفید"]].map(([k,l])=>`<button class="thb ${(S.theme||"")==k?"on":""}" onclick="setTh('${k}')">${k=="white"?'<small class="tx">تم اختصاصی</small>':""}<i class="th ${k}"></i><span>${l}${k&&!canTheme(k)?" (قفل)":""}</span></button>`).join("")}</div>`}
+const THEME_LOCKED=[];/* تم‌های قفل‌شده؛ سفید دیگر قفل نیست. برای قفل کردن تمی، نامش را اینجا بگذارید */
+const canTheme=k=>!THEME_LOCKED.includes(k)||isOwner()||(S.grants||[]).includes(k);
+const curTh=()=>(S.theme===undefined||S.theme===null)?"white":S.theme;/* پیش‌فرض: سفید؛ تاریک = رشته‌ی خالی ذخیره‌شده */
+function applyTh(){const th=curTh();document.documentElement.dataset.th=th;try{const W=window.Telegram&&Telegram.WebApp;if(W){const c=th=="white"?"#f4f8ff":"#000000";W.setHeaderColor&&W.setHeaderColor(c);W.setBackgroundColor&&W.setBackgroundColor(c)}}catch(e){}mafiaTheme()}
+function thHtml(){const c=curTh();return `<h2 style="margin-top:20px">تم‌ها</h2><div class="ths">${[["white","سفید"],["dark","تاریک"],["gold","طلایی"],["pink","صورتی"],["rainbow","هفت‌رنگ"]].map(([k,l])=>{const v=k=="dark"?"":k;return `<button class="thb ${c==v?"on":""}" onclick="setTh('${k}')"><i class="th ${v||'dk'}"></i><span>${l}${v&&!canTheme(v)?" (قفل)":""}</span></button>`}).join("")}</div>`}
 function setTh(k){
- if(k&&!canTheme(k))return askTheme(k);
- S.theme=(S.theme==k?"":k);save();applyTh();const w=$("#thw");if(w)w.innerHTML=thHtml();if(R){$("#room").classList.toggle("day",S.theme=="white");reSheet()}
+ const v=k=="dark"?"":k;
+ if(v&&!canTheme(v))return askTheme(v);
+ S.theme=(v&&curTh()==v&&v!="white")?"white":v;save();applyTh();const w=$("#thw");if(w)w.innerHTML=thHtml();if(R){$("#room").classList.toggle("day",curTh()=="white");reSheet()}
 }
 async function askTheme(k){
  try{await sb("vc_themes",jb({uid:TGID?"tg"+TGID:S.id,name:S.name,theme:k}));toast("درخواست بازگشایی تم برای مالک ارسال شد")}catch(e){toast(e.code==409?"قبلاً درخواست داده‌اید؛ منتظر تأیید مالک باشید":e.message)}
@@ -871,7 +892,7 @@ async function loadThemes(){
  if(!TGREADY)return;
  try{const ids=themeUids().filter(i=>/^[\w-]{1,64}$/.test(i));
   const g=await sb(`vc_themes?uid=in.(${ids.join(",")})&status=eq.approved`);
-  S.grants=[...new Set(g.map(x=>x.theme))];if(S.theme&&!canTheme(S.theme))S.theme="";save();applyTh();const w=$("#thw");if(w)w.innerHTML=thHtml()}catch(e){}
+  S.grants=[...new Set(g.map(x=>x.theme))];if(S.theme&&!canTheme(S.theme))S.theme="white";save();applyTh();const w=$("#thw");if(w)w.innerHTML=thHtml()}catch(e){}
 }
 async function loadOwner(){
  const w=$("#ownr");if(!w||!isOwner())return;
@@ -1092,7 +1113,7 @@ const LANGS={fa:["فارسی","rtl","fa-IR"],en:["English","ltr","en-US"],de:["D
 const LCI={en:1,de:2,ar:3,ja:4};
 const LOC=()=>(LANGS[S.lang]||LANGS.fa)[2];
 function langRow(){return `<div class="li"><span>زبان</span><select class="lgs" onchange="setLang(this.value)">${Object.entries(LANGS).map(([k,v])=>`<option value="${k}" ${(S.lang||"fa")==k?"selected":""}>${v[0]}</option>`).join("")}</select></div>`}
-function mafiaTheme(){try{const f=document.getElementById("gnGameFrame");if(f&&f.dataset.loaded&&f.contentWindow)f.contentWindow.postMessage({type:"vc-theme",theme:S.theme||"",dark:S.theme!="white",lang:S.lang||"fa"},MAFIA_ORIGIN)}catch(e){}}
+function mafiaTheme(){try{const f=document.getElementById("gnGameFrame");if(f&&f.dataset.loaded&&f.contentWindow)f.contentWindow.postMessage({type:"vc-theme",theme:curTh()=="dark"?"":curTh(),dark:curTh()!="white",lang:S.lang||"fa"},MAFIA_ORIGIN)}catch(e){}}
 //I18N-CORE-START
 const NRM=s=>String(s).replace(/[\u200c\u200e\u200f]/g,"").replace(/ي/g,"ی").replace(/ك/g,"ک").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\s+/g," ").trim();
 const DICT=new Map();
@@ -1213,6 +1234,7 @@ const DICT=new Map();
 ["صورتی","Pink","Pink","وردي","ピンク"],
 ["هفت‌رنگ","Rainbow","Regenbogen","قوس قزح","レインボー"],
 ["سفید","White","Weiß","أبيض","ホワイト"],
+["تاریک","Dark","Dunkel","داكن","ダーク"],
 ["تم اختصاصی","Exclusive theme","Exklusives Design","سمة حصرية","限定テーマ"],
 ["درخواست بازگشایی تم برای مالک ارسال شد","Unlock request sent to the owner","Freischaltungsanfrage an den Besitzer gesendet","تم إرسال طلب فتح السمة إلى المالك","テーマ解除のリクエストをオーナーに送信しました"],
 ["قبلاً درخواست داده‌اید؛ منتظر تأیید مالک باشید","Already requested; wait for the owner's approval","Bereits angefragt; warte auf die Zustimmung des Besitzers","لقد قدّمت الطلب من قبل؛ انتظر موافقة المالك","リクエスト済みです。オーナーの承認をお待ちください"],
@@ -1276,7 +1298,7 @@ const DICT=new Map();
 ["تماس را قطع کرد","Hung up the call","Hat aufgelegt","أنهى المكالمة","通話を切りました"],
 ["در حال بازی مافیا رویال است","Is playing Mafia Royale","Spielt Mafia Royale","يلعب مافيا رويال","マフィア・ロイヤルをプレイ中"],
 ["در ویسکال است","Is in VisCall","Ist in VisCall","في فيسكال","ビスコールにいます"],
-["وضعیت اینترنت ویسکال","VisCall internet status","VisCall-Internetstatus","حالة إنترنت فيسكال","ビスコールのネット状態"],
+["وضعیت اینترنت ROYAL","ROYAL internet status","ROYAL-Internetstatus","حالة إنترنت ROYAL","ROYALのネット状態"],
 ["در حال بررسی…","Checking…","Wird geprüft…","جارٍ الفحص…","確認中…"],
 ["وضعیت اینترنت شما","Your internet status","Dein Internetstatus","حالة إنترنتك","あなたのネット状態"],
 ["اینترنت قطع است","Offline","Offline","لا يوجد اتصال بالإنترنت","オフライン"],
@@ -1608,9 +1630,10 @@ function ringAccept(){const c=RING;if(!c)return;ringHide();sendTo(c.from,"answer
 function ringDecline(){const c=RING;if(!c)return;const w=myWhere();ringHide();sendTo(c.from,"decline",{reason:whereText(w)||"تماس را قطع کرد"})}
 function sendTo(peer,event,payload){if(!RT)return;const ch=RT.channel("u-"+peer);
  ch.subscribe(s=>{if(s=="SUBSCRIBED"){ch.send({type:"broadcast",event,payload}).finally(()=>setTimeout(()=>RT.removeChannel(ch),800))}})}
-function callContact(id){const c=S.contacts.find(x=>x.id==id);if(!c)return;const room="dm-"+[S.id,c.id].sort().join("-");
+async function callContact(id){const c=S.contacts.find(x=>x.id==id);if(!c)return;const room="dm-"+[S.id,c.id].sort().join("-");
+ if(!await RY.gate())return;
  if(ONL.has(c.id)){sendTo(c.id,"ring",{from:S.id,name:S.name,photo:S.photo,room});toast("در حال زنگ زدن به "+c.name+"…")}else toast(c.name+" آنلاین نیست");
- enterRoom({id:room,role:"member",priv:1})}
+ enterRoom({id:room,role:"member",priv:1,host:1})}
 function initRT(){
  try{if(!window.supabase?.createClient||!S.id)return;
   RT=window.supabase.createClient(CONFIG.SB_URL,CONFIG.SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
@@ -1625,6 +1648,126 @@ function initRT(){
   setInterval(()=>{if(!PRES)return;const w=myWhere();if(w!=lastWhere){lastWhere=w;PRES.track({where:w})}},3000);
  }catch(e){console.warn("حضور آنلاین فعال نشد",e)}
 }
+/* ===== ROYAL فاز ۲: اشتراک، پنل مالک، اکولایزر، همگام‌سازی ===== */
+const RY={
+ API:CONFIG.SB_URL+"/functions/v1/royal",me:null,meT:0,bt:0,w60:0,G:null,syncN:0,sv:0,
+ tgData(){try{return Telegram.WebApp.initData||""}catch(e){return ""}},
+ async api(a,b){const r=await fetch(this.API,{method:"POST",headers:{"Content-Type":"application/json","apikey":CONFIG.SB_KEY},body:JSON.stringify({...b,action:a,initData:this.tgData()})});let j={};try{j=await r.json()}catch(e){}if(!r.ok||j.error){const e=new Error(j.error||("HTTP "+r.status));e.code=j.error||("http_"+r.status);e.status=r.status;throw e}return j},
+ async status(f){if(!f&&this.me&&Date.now()-this.meT<15000)return this.me;try{this.me=await this.api("me");this.meT=Date.now()}catch(e){this.me=null}return this.me},
+ fmt(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")},
+ async gate(){
+  if(!this.tgData()){toast("میزبانی فقط داخل تلگرام ممکن است؛ پیوستن به اتاق‌ها آزاد است");return false}
+  const m=await this.status(1);if(!m){toast("اتصال به سرور ROYAL برقرار نشد");return false}
+  if(m.can_host)return true;this.expired(0);return false},
+ expired(inRoom){
+  if(this.dl&&document.body.contains(this.dl))return;
+  this.dl=dlg(`<p><b>فرصت رایگان ۱۰ دقیقه‌ای میزبانی تمام شد</b></p><p class="sub">برای میزبانی اتاق یا تماس باید اشتراک تهیه کنید. پیوستن به اتاق‌های دیگران همیشه رایگان است.</p>`,
+   [["خرید اشتراک","",()=>{RY.buy();return false}],[inRoom?"پایان تماس":"بستن","r",()=>{if(inRoom&&R)exit()}]])},
+ fail(e){const c=e.code;
+  if(c=="trial_over")return this.expired(1);
+  const M={not_room_owner:"این اتاق متعلق به کاربر دیگری است؛ از لینک دعوت او وارد شوید",room_not_found:"اتاق پیدا نشد یا هنوز توسط میزبان ساخته نشده",tg_required:"میزبانی فقط داخل تلگرام ممکن است",identity_taken:"این شناسه در اتاق متعلق به کاربر دیگری است"};
+  toast(M[c]||("اتصال برقرار نشد: "+(e.message||"")));if(R&&M[c])exit()},
+ beatStart(){clearInterval(this.bt);this.w60=0;if(!R||!R.hosting)return;this.bt=setInterval(()=>this.beat(),10000)},
+ async beat(){const r=R;if(!r||!r.lk||!r.hosting)return;try{const j=await this.api("beat",{room:r.id});if(j.expired)return this.expired(1);const e=j.ent;if(e&&!e.sub_active&&!e.owner&&e.trial_left!=null&&e.trial_left<=60&&!this.w60){this.w60=1;toast("کمتر از ۱ دقیقه از فرصت رایگان باقی مانده")}}catch(e){}},
+ stop(){clearInterval(this.bt);if(R&&R.hosting&&R.id)this.api("stop",{room:R.id}).catch(()=>{})},
+ async setAdmin(id,op){try{await this.api("room_admin",{room:R.id,identity:id,op});return true}catch(e){toast(e.code=="target_not_verified"?"این کاربر با تلگرام تأیید نشده است":"تغییر مدیر انجام نشد");return false}},
+ /* ---- تنظیمات / خرید ---- */
+ async drawSettings(){const b=document.getElementById("ryBox");if(!b)return;const m=await this.status(1);
+  if(!m){b.innerHTML="";return}
+  if(!m.tg){b.innerHTML=`<div class="list"><div class="li"><span>اشتراک ROYAL</span><span class="sub">برای میزبانی، داخل تلگرام باز کنید</span></div></div>`;return}
+  const s=m.sub,t=m.trial;
+  b.innerHTML=`<div class="list"><div class="li"><span>اشتراک ROYAL</span><span class="sub">${m.owner?"مالک (نامحدود)":s.active?"فعال تا "+esc(new Date(s.ends_at).toLocaleDateString(LOC())):"بدون اشتراک"}</span></div>
+  ${m.owner?"":`<div class="li"><span>فرصت رایگان میزبانی</span><span class="sub">${this.fmt(t.left)} از ${this.fmt(t.limit)}</span></div>`}
+  <div class="li" onclick="RY.buy()"><span>درخواست خرید / تمدید اشتراک</span><span class="sub">›</span></div>
+  ${m.owner?`<div class="li" onclick="RY.panel()"><span>مدیریت اشتراک‌ها</span><span class="sub">›</span></div>`:""}</div>`},
+ async buy(){
+  const username=(TGU||"").trim();
+  const telegramId=(TGID||"").trim();
+  const displayName=(S&&S.name?String(S.name):"").trim();
+  const details=[
+   "سلام، برای خرید یا تمدید اشتراک میزبانی ROYAL راهنمایی می‌خواهم.",
+   displayName?"نام نمایشی: "+displayName:"",
+   username?"یوزرنیم تلگرام: @"+username:"",
+   telegramId?"شناسه تلگرام: "+telegramId:"",
+   "لطفاً راهنمایی‌ام کنید."
+  ].filter(Boolean).join("\n");
+  const url="https://t.me/"+CONFIG.OWNER_TG+"?text="+encodeURIComponent(details);
+  try{
+   const W=window.Telegram&&Telegram.WebApp;
+   if(W&&typeof W.openTelegramLink==="function")W.openTelegramLink(url);
+   else window.open(url,"_blank","noopener,noreferrer");
+  }catch(e){window.location.href=url}
+ },
+ async panel(){
+  dlg(`<p><b>مدیریت اشتراک</b></p><input id="ryT" inputmode="numeric" placeholder="شناسه عددی تلگرام کاربر"><div id="ryU" class="sub"></div>
+  <p class="sub">تنظیمات خرید</p><input id="ryP" inputmode="decimal" placeholder="قیمت"><input id="ryD" inputmode="numeric" placeholder="مدت اشتراک (روز)"><input id="ryC" placeholder="واحد پول">
+  <p class="sub">سفارش‌های در انتظار</p><div id="ryO"></div><p class="sub">گزارش تغییرات</p><div id="ryL"></div>`,
+   [["جست‌وجو","",()=>{RY.admFind();return false}],["ذخیره تنظیمات","",()=>{RY.admSave();return false}],["بستن","g"]]);
+  try{const j=await this.api("adm_init");$("#ryP").value=j.settings.price;$("#ryD").value=j.settings.duration_days;$("#ryC").value=j.settings.currency;this.admLists(j)}catch(e){toast("دسترسی مجاز نیست")}},
+ admLists(j){const o=$("#ryO"),l=$("#ryL");if(!o)return;
+  o.innerHTML=(j.orders||[]).map(x=>`<div class="li"><span>${esc(x.tg_id)} · ${esc(x.amount)}</span><button onclick="RY.admConfirm('${esc(x.id)}')">تأیید پرداخت</button></div>`).join("")||'<div class="sub">—</div>';
+  l.innerHTML=(j.log||[]).map(x=>`<div class="sub">${esc(new Date(x.at).toLocaleString(LOC()))} · ${esc(x.action)} · ${esc(x.target_tg??"")}</div>`).join("")||'<div class="sub">—</div>'},
+ async admFind(){const tg=($("#ryT").value||"").trim();try{const j=await this.api("adm_user",{tg});const s=j.sub,d=s.left_sec?Math.ceil(s.left_sec/86400):0;
+   $("#ryU").innerHTML=`<b>${esc(j.tg)}</b> — ${j.owner?"مالک":s.active?"فعال":s.status=="canceled"?"لغو شده":s.ends_at?"منقضی":"بدون اشتراک"}<br>شروع: ${s.starts_at?esc(new Date(s.starts_at).toLocaleDateString(LOC())):"—"} · پایان: ${s.ends_at?esc(new Date(s.ends_at).toLocaleDateString(LOC())):"—"} · باقی‌مانده: ${d} روز<br>آزمایشی: ${this.fmt(j.trial.left)} باقی<br>
+   <button onclick="RY.admGrant(${+j.tg},1)">۱ ماه</button> <button onclick="RY.admGrant(${+j.tg},2)">۲ ماه</button> <button onclick="RY.admGrant(${+j.tg},3)">۳ ماه</button> <button onclick="RY.admCancel(${+j.tg})">لغو اشتراک</button>`}catch(e){toast("شناسه معتبر نیست یا دسترسی ندارید")}},
+ async admGrant(tg,mo){try{await this.api("adm_grant",{tg,months:mo});toast("انجام شد (در صورت فعال بودن، به پایان فعلی اضافه شد)");$("#ryT").value=tg;this.admFind();this.admReload()}catch(e){toast("انجام نشد")}},
+ async admCancel(tg){try{await this.api("adm_cancel",{tg});toast("اشتراک لغو شد");this.admFind();this.admReload()}catch(e){toast("انجام نشد")}},
+ async admSave(){try{await this.api("adm_settings",{price:$("#ryP").value,duration_days:$("#ryD").value,currency:$("#ryC").value});toast("ذخیره شد");this.admReload()}catch(e){toast("مقادیر نامعتبر است")}},
+ async admConfirm(id){try{await this.api("adm_confirm",{order_id:id});toast("پرداخت تأیید و اشتراک فعال شد");this.admReload()}catch(e){toast("انجام نشد")}},
+ async admReload(){try{this.admLists(await this.api("adm_init"))}catch(e){}},
+ /* ---- همگام‌سازی رسانه ---- */
+ syncTick(y){this.syncN=(this.syncN+1)%8;
+  if(this.syncN==0&&R.cur&&R.cur.by==S.id&&canCtl())bc({t:"msync",id:R.cur.id,u:R.cur.u||"",pos:y.getCurrentTime(),pl:R.pl?1:0});
+  if(this.syncN==4)this.eqApply()},
+ syncRecv(d){const y=R&&R.yt;if(!y||!R.cur||R.cur.by==S.id)return;if((d.id||"")!=(R.cur.id||"")||(d.u||"")!=(R.cur.u||""))return;
+  const pos=+d.pos;if(!(pos>=0))return;rem();const cur=y.getCurrentTime?y.getCurrentTime():0;
+  if(d.pl&&!R.pl)y.playVideo();else if(!d.pl&&R.pl)y.pauseVideo();
+  if(Math.abs(cur-pos)>1.5)y.seekTo(pos,true)},
+ snap(d){if(d.pl==null)return;let n=0;const iv=setInterval(()=>{if(!R||++n>25)return clearInterval(iv);const y=R.yt;
+   if(!y||!y.getDuration||!(y.getDuration()>0)||!R.cur||(R.cur.id||"")!=(d.id||"")||(R.cur.u||"")!=(d.u||""))return;clearInterval(iv);rem();if(!d.pl)y.pauseVideo()},300)},
+ /* ---- اکولایزر (فقط صدای موسیقی/ویدئوی اتاق؛ میکروفون از این مسیر رد نمی‌شود) ---- */
+ EQF:[60,230,910,3600,14000],
+ PRE:{normal:{b:0,m:0,t:0,x:[0,0,0,0,0]},bass:{b:8,m:0,t:0,x:[6,4,0,0,0]},vocal:{b:-2,m:4,t:2,x:[-2,-1,3,3,0]},classical:{b:3,m:0,t:3,x:[3,2,-1,2,3]},rock:{b:5,m:-2,t:4,x:[5,3,-2,2,4]},pop:{b:-1,m:3,t:3,x:[-1,2,4,2,-1]}},
+ PN:{normal:"Normal",bass:"Bass Boost",vocal:"Vocal",classical:"Classical",rock:"Rock",pop:"Pop",custom:"Custom"},
+ def(){return{b:0,m:0,t:0,v:100,x:[0,0,0,0,0],pre:"normal"}},
+ mine(){if(!S.eqP)S.eqP=this.def();return S.eqP},
+ eff(){return R&&R.eqRoom&&R.eqRoom.on?R.eqRoom.p:this.mine()},
+ clampP(p){const n=(v,a,b)=>Math.max(a,Math.min(b,+v||0));return{b:n(p.b,-12,12),m:n(p.m,-12,12),t:n(p.t,-12,12),v:n(p.v==null?100:p.v,0,150),x:[0,1,2,3,4].map(i=>n((p.x||[])[i],-12,12)),pre:String(p.pre||"custom").slice(0,12)}},
+ eqBtn(k){return k=="f"?`<button onclick="RY.eqOpen()">اکولایزر</button>`:`<button class="pp" onclick="RY.eqOpen()">🎚</button>`},
+ eqAttach(el){try{const c=audioCtx();if(!c)return;this.eqDetach();const s=c.createMediaElementSource(el);
+   const f=(ty,fr,q)=>{const n=c.createBiquadFilter();n.type=ty;n.frequency.value=fr;if(q)n.Q.value=q;return n};
+   const nodes=[f("lowshelf",120),f("peaking",1000,1),f("highshelf",6000),...this.EQF.map(x=>f("peaking",x,1.1))];
+   const g=c.createGain();let prev=s;nodes.forEach(n=>{prev.connect(n);prev=n});prev.connect(g);g.connect(c.destination);
+   this.G={c,s,nodes,g,el};this.eqApply()}catch(e){if(R)R.eqNA="err"}},
+ eqDetach(){const G=this.G;if(!G)return;try{G.s.disconnect();G.nodes.forEach(n=>n.disconnect());G.g.disconnect()}catch(e){}this.G=null},
+ eqApply(){if(!R)return;const p=this.eff(),G=this.G;
+  if(G&&G.el.isConnected){const n=G.nodes;n[0].gain.value=p.b;n[1].gain.value=p.m;n[2].gain.value=p.t;p.x.forEach((v,i)=>n[3+i].gain.value=v);G.g.gain.value=p.v/100}
+  else if(R.yt&&R.yt.setVolume){try{R.yt.setVolume(Math.min(100,p.v))}catch(e){}}
+  else if(R.yt&&R.yt.el){try{R.yt.el.volume=Math.min(1,p.v/100)}catch(e){}}},
+ cap(){if(!R||!R.cur)return"هنوز موسیقی یا ویدئویی پخش نمی‌شود.";if(!R.cur.u)return"یوتیوب اجازه‌ی دسترسی به صدای خام را نمی‌دهد؛ برای یوتیوب فقط کنترل ولوم کار می‌کند.";if(R.eqNA=="cors")return"سرور این فایل اجازه‌ی پردازش صدا (CORS) نداده؛ فقط ولوم کار می‌کند.";if(!(this.G&&this.G.el.isConnected))return"پردازش صدا هنوز آماده نیست؛ چند ثانیه بعد دوباره باز کنید.";return""},
+ eqOpen(){const old=document.getElementById("ryEq");const pos=old?0:0;if(old)old.remove();
+  const room=!!(R.eqRoom&&R.eqRoom.on),adm=isAdm(),p=this.eff(),dis=room&&!adm,cap=this.cap(),yt=!!(R.cur&&!R.cur.u)||R.eqNA=="cors"||!(this.G&&this.G.el.isConnected);
+  const sl=(l,k,i,mn,mx,v,off)=>`<div class="li"><span>${l}</span><input type="range" min="${mn}" max="${mx}" step="1" value="${v}" ${(dis||off)?"disabled":""} oninput="RY.eqSet('${k}',${i},this.value)"></div>`;
+  const pb=Object.keys(this.PN).map(k=>`<button class="btn ${p.pre==k?"":"g"}" ${dis?"disabled":""} onclick="RY.eqPre('${k}')">${this.PN[k]}</button>`).join(" ");
+  const m=dlg(`<p><b>اکولایزر</b></p>${cap?`<p class="sub">${cap}</p>`:""}
+  <div class="li"><span>حالت سراسری اتاق</span>${adm?`<div class="tg ${room?"on":""}" onclick="RY.eqRoomToggle()"></div>`:`<span class="sub">${room?"روشن":"خاموش"}</span>`}</div>
+  <p class="sub">${room?(adm?"تنظیمات شما برای همه‌ی اعضا اعمال می‌شود":"مدیر اتاق تنظیمات را تعیین کرده است (فقط مشاهده)"):"حالت شخصی: فقط روی صدایی که شما می‌شنوید اثر دارد"}</p>
+  <div style="display:flex;flex-wrap:wrap;gap:6px">${pb}</div>
+  ${sl("Bass","b",0,-12,12,p.b,yt)}${sl("Mid","m",0,-12,12,p.m,yt)}${sl("Treble","t",0,-12,12,p.t,yt)}${sl("Volume","v",0,0,150,p.v,0)}
+  ${this.EQF.map((f,i)=>sl((f>=1000?f/1000+"k":f)+" Hz","x",i,-12,12,p.x[i],yt)).join("")}`,
+  [["بازنشانی","",()=>{RY.eqPre("normal",1);return false}],["ذخیره دلخواه","",()=>{RY.eqSave();return false}],["بستن","g"]]);m.id="ryEq"},
+ eqTarget(){const room=R.eqRoom&&R.eqRoom.on;if(room)return isAdm()?R.eqRoom.p:null;return this.mine()},
+ eqSet(k,i,v){const t=this.eqTarget();if(!t)return;v=+v;if(k=="x")t.x[i]=v;else t[k]=v;t.pre="custom";this.eqApply();this.eqCommit()},
+ eqCommit(){clearTimeout(this.sv);this.sv=setTimeout(()=>{if(R&&R.eqRoom&&R.eqRoom.on&&isAdm())this.eqSend();else save()},200)},
+ eqPre(n,rst){const t=this.eqTarget();if(!t)return;let s=n=="custom"?S.eqSaved:this.PRE[n];if(!s)return toast("هنوز تنظیم دلخواهی ذخیره نکرده‌اید");
+  const v=rst?100:t.v;Object.assign(t,this.clampP({...s,v,pre:n}));this.eqApply();this.eqCommit();this.eqOpen()},
+ eqSave(){const t=this.eqTarget()||this.eff();S.eqSaved=JSON.parse(JSON.stringify(this.clampP(t)));save();toast("تنظیم دلخواه ذخیره شد (گزینه Custom)")},
+ eqRoomToggle(){if(!isAdm())return;if(!R.eqRoom)R.eqRoom={on:false,p:this.clampP(this.mine())};R.eqRoom.on=!R.eqRoom.on;this.eqApply();this.eqSend();this.eqOpen()},
+ eqSend(to){if(R&&R.eqRoom)bc({t:"eq",on:R.eqRoom.on,p:R.eqRoom.p},to)},
+ eqSnap(to){if(R&&R.eqRoom&&R.eqRoom.on)this.eqSend(to)},
+ eqRecv(d){R.eqRoom={on:!!d.on,p:this.clampP(d.p||{})};this.eqApply();if(document.getElementById("ryEq"))this.eqOpen()}
+};
+
 initI18n();
 initTilt();
 bootstrapVoicecall();
