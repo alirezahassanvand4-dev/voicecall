@@ -539,7 +539,43 @@ html[data-th=cosmos] #cfx{display:block;position:fixed;inset:0;z-index:60;pointe
 html.cl #cosmos .st,html.cl #cosmos .pl{animation:none!important}
 html.cz #cosmos *{animation-play-state:paused!important}
 html[data-th=cosmos] #room{background:#04040fe0}
-html[data-th=cosmos] :is(.card,.chip,.sheet,.li,.pkc,.gn-card,.csh,.thb,.tile,.ph){background:linear-gradient(145deg,#0f1a4ad9,#1a0f3ad9)!important;border:1px solid #35e0ff33!important;box-shadow:0 0 18px -8px #35e0ff66,inset 0 1px 0 #ffffff12}
+
+/* ROYAL COSMOS — cinematic deep-space rendering */
+html[data-th=cosmos] #cosmos{background-color:#02040b;background-image:radial-gradient(ellipse at 17% 24%,#5a276b55 0%,transparent 34%),radial-gradient(ellipse at 78% 12%,#164c7950 0%,transparent 38%),radial-gradient(ellipse at 62% 76%,#3b1d6650 0%,transparent 42%),radial-gradient(ellipse at 12% 88%,#0b536044 0%,transparent 36%),linear-gradient(145deg,#02040b 0%,#080b1c 48%,#03050d 100%)}
+#cosmos .neb{inset:-18%;filter:blur(34px);opacity:.5;mix-blend-mode:screen;transform:rotate(-18deg);animation:nebulaDrift 95s ease-in-out infinite alternate}
+#cosmos .n1{background:radial-gradient(ellipse at 28% 38%,#b34b9b55 0%,#693c9b32 18%,transparent 48%)}
+#cosmos .n2{background:radial-gradient(ellipse at 72% 30%,#2c9bc655 0%,#235e9d35 22%,transparent 52%);animation-duration:125s;animation-direction:alternate-reverse}
+#cosmos .n3{background:radial-gradient(ellipse at 54% 75%,#6840a944 0%,#185c7840 22%,transparent 54%);animation-duration:145s}
+#cosmos .dust{inset:0;opacity:.17;background-image:radial-gradient(ellipse at 50% 50%,transparent 30%,#000 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");background-size:100% 100%,180px 180px;mix-blend-mode:soft-light}
+#cosmos .st{background-image:radial-gradient(circle,#fff 1px,transparent 1.6px),radial-gradient(circle,#b9dfff .75px,transparent 1.3px),radial-gradient(circle,#e2caff .65px,transparent 1.2px),radial-gradient(circle,#fff .45px,transparent 1px);background-size:113px 97px,173px 149px,227px 191px,61px 67px;background-position:0 0,31px 47px,73px 19px,12px 29px;opacity:.78;animation:cstw 8s ease-in-out infinite alternate}
+#cosmos .s2{opacity:.38;filter:blur(.25px);animation-duration:11s}
+#cosmos .pl{width:clamp(190px,46vmin,460px);height:clamp(190px,46vmin,460px);left:-17vmin;bottom:8vh;background:radial-gradient(ellipse at 30% 27%,#b9c9db 0%,#647b9c 13%,#344b70 31%,#172744 57%,#070e1d 76%,#01030a 100%);box-shadow:inset -5vmin -2vmin 7vmin #000e,inset 1vmin 1vmin 2vmin #d9edff55,0 0 45px #416caa35;opacity:.9;animation:planetDrift 110s ease-in-out infinite alternate}
+#cosmos .pl::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(168deg,transparent 0 8px,#d9e7f51c 9px,#101d351f 13px,transparent 17px),radial-gradient(ellipse at 28% 28%,#fff2 0%,transparent 43%);mix-blend-mode:screen;opacity:.72}
+#cosmos .pl::after{inset:-6% -34%;border:1px solid #a7c9e755;border-left-color:#d4e6ff33;box-shadow:0 0 14px #75baff22;transform:rotate(-24deg) scaleY(.26)}
+#cosmos .mn{width:clamp(42px,9vmin,94px);height:clamp(42px,9vmin,94px);right:8vw;top:12vh;background:radial-gradient(circle at 32% 27%,#fff 0%,#d5e2f2 18%,#8398b8 43%,#394d70 73%,#101a2b 100%);box-shadow:inset -13px -8px 18px #000c,0 0 24px #8bbaff30}
+@keyframes nebulaDrift{from{transform:translate3d(-2%,1%,0) rotate(-18deg) scale(1)}to{transform:translate3d(2%,-1%,0) rotate(-12deg) scale(1.08)}}
+@keyframes planetDrift{from{transform:translate3d(0,0,0) rotate(-2deg)}to{transform:translate3d(2vmin,-1vmin,0) rotate(2deg)}}
+.cship{z-index:2;filter:drop-shadow(0 8px 8px #000b);will-change:transform;transform-origin:50% 50%}
+.cship svg{overflow:visible;filter:drop-shadow(0 0 5px #7bdfff66) drop-shadow(0 2px 5px #000b)}
+.cholo{top:calc(100% + 7px);left:50%;width:min(290px,78vw);margin-left:0;transform:translateX(-50%);padding:10px 14px 9px;text-align:center;font-size:12.5px;line-height:1.75;color:#eaf7ff;background:linear-gradient(145deg,#111d31ed,#081321f2 65%,#10182ceF);border:1px solid #9edcff66;border-radius:13px;box-shadow:0 10px 28px #0009,0 0 18px #4bbde52a,inset 0 1px 0 #fff2;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);clip-path:none;overflow:hidden}
+.cholo::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#8deaff,#c4a4ff,transparent);opacity:.9}
+.cholo-kicker{display:flex;align-items:center;justify-content:center;gap:7px;color:#9ebbd4;font-size:9px;letter-spacing:.25px;margin-bottom:4px}
+.cholo-kicker i{width:5px;height:5px;border-radius:50%;background:#70f0c8;box-shadow:0 0 8px #70f0c8}
+.cholo b{display:block;font-size:10px;letter-spacing:3px;color:#9cecff;margin:0 0 3px;text-shadow:0 0 10px #58cfff66}
+.cholo-text{display:block;color:#f1f7ff;font-size:12px}
+.cholo-foot{display:block;margin-top:5px;padding-top:5px;border-top:1px solid #a9d6ef22;color:#6f91ab;font:8px/1.2 monospace;letter-spacing:1.1px}
+.cholo-foot i{font-style:normal;color:#9cecff;margin-inline-start:4px}
+@media (max-width:380px){.cholo{width:min(260px,76vw);padding:8px 10px}.cship{width:138px!important}}
+@media (prefers-reduced-motion:reduce){#cosmos .neb,#cosmos .st,#cosmos .pl{animation:none!important}}
+
+html[data-th=cosmos] :is(.card,.chip,.sheet,.li,.pkc,.gn-card,.csh,.thb,.tile){background:linear-gradient(145deg,#0f1a4ad9,#1a0f3ad9)!important;border:1px solid #35e0ff33!important;box-shadow:0 0 18px -8px #35e0ff66,inset 0 1px 0 #ffffff12}
+/* پروفایل: کلاس ph روی آواتار یعنی تصویر؛ پس نباید background آن با گرادیان جایگزین شود. */
+html[data-th=cosmos] .av.ph{border:1px solid #35e0ff55;box-shadow:0 0 12px #35e0ff33}
+html[data-th=cosmos] #room .ph:not(.av){background:linear-gradient(145deg,#0f1a4ad9,#1a0f3ad9)!important;border:1px solid #35e0ff33!important;box-shadow:0 0 18px -8px #35e0ff66,inset 0 1px 0 #ffffff12}
+/* افکت‌های فضایی پشت رابط قرار می‌گیرند؛ پنجره‌های ویرایش همیشه در دسترس می‌مانند. */
+html[data-th=cosmos] #cfx{z-index:1}
+html[data-th=cosmos] #app{position:relative;z-index:2}
+html[data-th=cosmos] .mask{z-index:100000}
 html[data-th=cosmos] input{background:#0b1240cc;border-color:#35e0ff44;color:#e8f4ff}
 html[data-th=cosmos] .tg.on{background:linear-gradient(90deg,#35e0ff,#7b5cff)}
 html[data-th=cosmos] #hd{color:#9defff;text-shadow:0 0 12px #35e0ff88}
@@ -1932,17 +1968,28 @@ const isC=()=>H.dataset.th=="cosmos";
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const MSG=["سیگنال ناشناخته‌ای از اعماق فضا دریافت شد.","فرمانده، یک ایستگاه جدید شناسایی شد.","به محدوده فضایی ROYAL خوش آمدید.","یک پیام از کهکشان برای شما ارسال شده است.","ارتباط با پایگاه مرکزی برقرار شد.","یک مسافر ناشناس وارد مدار شده است.","مدار پایدار است؛ مسیر امن است.","یک سحابی جدید در برد حسگرها ظاهر شد."];
 const ALM=["سلام زمینی!","فقط عبور می‌کردم.","ارتباط برقرار است."];
-const SHIP='<svg viewBox="0 0 120 52"><defs><linearGradient id="csh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f3ff"/><stop offset=".5" stop-color="#8a97c4"/><stop offset="1" stop-color="#2b3160"/></linearGradient><radialGradient id="csd" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#c9fbff" stop-opacity=".95"/><stop offset="1" stop-color="#2a8cff" stop-opacity=".55"/></radialGradient></defs><ellipse cx="60" cy="30" rx="56" ry="13" fill="url(#csh)"/><ellipse cx="60" cy="27" rx="56" ry="9" fill="#fff" fill-opacity=".14"/><path d="M38 26c2-16 42-16 44 0z" fill="url(#csd)" stroke="#9defff" stroke-opacity=".6"/><g fill="#35e0ff"><circle cx="22" cy="33" r="2"/><circle cx="40" cy="38" r="2"/><circle cx="60" cy="40" r="2.2"/><circle cx="80" cy="38" r="2"/><circle cx="98" cy="33" r="2"/></g><path d="M48 42h24l8 10H40z" fill="#35e0ff" fill-opacity=".18"/></svg>';
+const SHIP='<svg viewBox="0 0 220 104" role="img" aria-label="سفینه حامل پیام"><defs><linearGradient id="hull" x1="0" y1="0" x2="0.15" y2="1"><stop stop-color="#f5f8ff"/><stop offset=".22" stop-color="#aebbd0"/><stop offset=".52" stop-color="#53647c"/><stop offset=".78" stop-color="#26364c"/><stop offset="1" stop-color="#101b2a"/></linearGradient><linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dce7f6"/><stop offset=".45" stop-color="#63758d"/><stop offset="1" stop-color="#17263a"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#f5ffff" stop-opacity=".95"/><stop offset=".3" stop-color="#74d9ee" stop-opacity=".72"/><stop offset="1" stop-color="#142b4b" stop-opacity=".95"/></linearGradient><linearGradient id="engine" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#78eaff" stop-opacity=".85"/><stop offset="1" stop-color="#d9fbff"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="3"/></filter></defs><g opacity=".6" filter="url(#glow)"><path d="M10 54H66" stroke="#5ce6ff" stroke-width="13"/><path d="M10 54H66" stroke="#e9fdff" stroke-width="4"/></g><path d="M64 47 20 27 3 39 53 58 20 80 65 65Z" fill="url(#wing)" stroke="#d9e8f6" stroke-opacity=".45"/><path d="m153 47 47-20 16 12-50 19 33 22-45-15Z" fill="url(#wing)" stroke="#d9e8f6" stroke-opacity=".45"/><path d="m48 52 26-15 86 0 22 17-24 18H73Z" fill="url(#hull)" stroke="#e8f3ff" stroke-opacity=".65" stroke-width="1.4"/><path d="M72 48Q105 13 151 43L165 54 150 63H72Z" fill="url(#glass)" stroke="#d7fbff" stroke-width="1.2"/><path d="M86 45Q111 25 143 43" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="2"/><path d="M62 56H174M78 63h78" stroke="#dce8f7" stroke-opacity=".24"/><path d="m49 53-19-2 12-7 20 4m108 5 19-2-12-7-20 4" fill="none" stroke="#f1f6ff" stroke-opacity=".65"/><g fill="#6beaff"><circle cx="77" cy="67" r="2"/><circle cx="91" cy="69" r="1.5"/><circle cx="151" cy="66" r="2"/></g><g fill="#ffcf8b"><circle cx="58" cy="55" r="2"/><circle cx="164" cy="55" r="2"/></g><path d="M69 72 61 91 81 78m70-6 8 19-20-12" fill="#273a52" stroke="#9db0c8" stroke-width="1"/><path d="M91 72h39l-8 9h-23Z" fill="#15273c"/><path d="M92 81h28" stroke="#8aeaff" stroke-width="2" opacity=".8"/><path d="M8 54H55" stroke="url(#engine)" stroke-width="3"/><path d="M3 54H43" stroke="#dffcff" stroke-width="1" opacity=".9"/></g></svg>';
 const ALN='<svg viewBox="0 0 60 70"><defs><radialGradient id="cag" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#d4ffee"/><stop offset=".6" stop-color="#7fdcc0"/><stop offset="1" stop-color="#2e8f86"/></radialGradient></defs><path d="M30 4C12 4 5 22 10 40c3 12 12 24 20 24s17-12 20-24C55 22 48 4 30 4z" fill="url(#cag)"/><path d="M11 30c6-4 12 0 16 8-4 6-14 4-16-8zM49 30c-6-4-12 0-16 8 4 6 14 4 16-8z" fill="#06101c"/><circle cx="19" cy="34" r="2" fill="#fff" fill-opacity=".8"/><circle cx="41" cy="34" r="2" fill="#fff" fill-opacity=".8"/><path d="M25 52q5 3 10 0" stroke="#145a58" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
 let bg,fx,tm,busy=0,intro=0,last=-1,AC;
-function mk(){if(bg)return;bg=document.createElement("div");bg.id="cosmos";bg.innerHTML='<i class="st"></i><i class="st s2"></i><i class="pl"></i><i class="mn"></i>';document.body.prepend(bg);fx=document.createElement("div");fx.id="cfx";document.body.append(fx)}
+function mk(){if(bg)return;bg=document.createElement("div");bg.id="cosmos";bg.innerHTML='<i class="neb n1"></i><i class="neb n2"></i><i class="neb n3"></i><i class="dust"></i><i class="st"></i><i class="st s2"></i><i class="pl"></i><i class="mn"></i>';document.body.prepend(bg);fx=document.createElement("div");fx.id="cfx";document.body.append(fx)}
 function snd(k){if(!CX.snd||(typeof R!="undefined"&&R))return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const f={ship:[180,520,.5],msg:[660,990,.18],tab:[420,640,.1],pnl:[300,500,.12]}[k],o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type="sine";o.frequency.setValueAtTime(f[0],t);o.frequency.exponentialRampToValueAtTime(f[1],t+f[2]);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.04,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+f[2]+.1);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+f[2]+.15)}catch(e){}}
 function add(cls,html,st){const e=document.createElement("div");e.className=cls;if(html)e.innerHTML=html;if(st)e.style.cssText=st;fx.append(e);return e}
 function fin(e,a,cb){const f=()=>{e.remove();cb&&cb()};a.onfinish=f;a.oncancel=f}
-function ship(msg,cb){const vw=innerWidth,d=msg?(weak()?7000:9500):(weak()?5000:6500),e=add("cship",SHIP,"top:"+rnd(8,msg?16:26)+"vh"+(msg?"":";width:"+rnd(52,70)+"px;margin-left:-30px")),half=vw/2+110,dir=Math.random()<.5?1:-1;
- if(!msg)e.style.opacity=.85;snd("ship");
- if(msg){let m;do{m=Math.random()*MSG.length|0}while(m==last);last=m;const h=document.createElement("div");h.className="cholo";h.innerHTML="<b>ROYAL</b>"+MSG[m];e.append(h);h.animate({opacity:[0,0,1,1,0,0]},{duration:d,offsets:[0,.33,.4,.64,.7,1]});setTimeout(()=>snd("msg"),d*.38)}
- const a=e.animate(msg?{transform:["translateX("+-dir*half+"px)","translateX(0)","translateX(0)","translateX("+dir*half+"px)"],offset:[0,.35,.68,1]}:{transform:["translateX("+-dir*half+"px)","translateX("+dir*half+"px)"]},{duration:d,easing:"ease-in-out"});fin(e,a,cb)}
+function ship(msg,cb){
+ const vw=innerWidth,small=weak(),d=msg?(small?8200:11200):(small?6200:8200);
+ const lane=rnd(10,36),shipW=rnd(132,174),e=add("cship",SHIP,"top:"+lane+"vh;width:"+shipW+"px;margin-left:-"+(shipW/2)+"px");
+ const half=vw/2+190,dir=Math.random()<.5?1:-1,tilt=dir>0?2:-2;
+ e.style.opacity=msg?"1":".9";e.style.setProperty("--flight-tilt",tilt+"deg");snd("ship");
+ if(msg){let m;do{m=Math.random()*MSG.length|0}while(m===last);last=m;
+  const h=document.createElement("div");h.className="cholo";
+  h.innerHTML='<span class="cholo-kicker"><i></i> پیام دریافتی · ROYAL NETWORK</span><b>ROYAL</b><span class="cholo-text">'+MSG[m]+'</span><span class="cholo-foot">SECURE TRANSMISSION <i>✦</i></span>';
+  e.append(h);h.animate({opacity:[0,0,1,1,0,0],transform:["translate(-50%,-5px)","translate(-50%,-5px)","translate(-50%,0)","translate(-50%,0)","translate(-50%,4px)","translate(-50%,4px)"]},{duration:d,offsets:[0,.28,.36,.68,.76,1]});
+  setTimeout(()=>snd("msg"),d*.36);
+ }
+ const from=-dir*half,to=dir*half;
+ const a=e.animate({transform:[`translate3d(${from}px,0,0) rotate(${tilt}deg)`,`translate3d(${from*.34}px,-7px,0) rotate(${tilt*.45}deg)`,`translate3d(${to*.34}px,5px,0) rotate(${tilt*.45}deg)`,`translate3d(${to}px,0,0) rotate(${tilt}deg)`]},{duration:d,easing:"cubic-bezier(.42,0,.58,1)"});
+ fin(e,a,cb)
+}
 function meteors(cb){const n=weak()?1:3;let k=0;for(let i=0;i<n;i++){const e=add("cmet","","left:"+rnd(35,95)+"vw;top:"+rnd(2,35)+"vh");const a=e.animate({transform:["rotate(150deg) translateX(0)","rotate(150deg) translateX(520px)"],opacity:[0,1,0]},{duration:rnd(800,1200),delay:i*rnd(250,500),easing:"ease-in"});fin(e,a,()=>{if(++k==n)cb()})}}
 function alien(cb){const m=Math.random()<.5,e=add("cal",ALN+(m?"<em>"+ALM[Math.random()*3|0]+"</em>":""));const a=e.animate({transform:["translateX(70px) rotate(8deg)","translateX(0) rotate(-4deg)","translateX(0) rotate(-4deg)","translateX(70px) rotate(8deg)"],offset:[0,.2,.8,1]},{duration:3400,easing:"ease-in-out"});fin(e,a,cb)}
 function planet(cb){const p=bg.querySelector(".pl");p.classList.add("pu");setTimeout(()=>{p.classList.remove("pu");cb()},2700)}
@@ -1966,33 +2013,6 @@ const g0=window.go;if(typeof g0=="function")window.go=function(t){g0.apply(this,
 window.cosT=function(k){if(k=="snd")CX.snd=CX.snd?0:1;else CX.low=weak()?0:1;sv();H.classList.toggle("cl",weak());const w=document.getElementById("thw");if(w&&typeof thHtml=="function")w.innerHTML=thHtml()};
 window.cosUI=function(){const r=(l,on,k)=>`<div class="li"><span>${l}</span><div class="tg ${on?"on":""}" onclick="cosT('${k}')"></div></div>`;return `<div style="margin-top:10px">${r("صداهای فضایی",CX.snd,"snd")}${r("حالت کم‌مصرف",weak(),"low")}</div>`};
 apply();
-})();
-</script><!-- ROYAL: واترمارک هویتی (ماژول مستقل؛ حذف همین بلوک کل قابلیت را برمی‌دارد) -->
-<script id="royal-wm-js">
-(function(){
-try{
-if(window.__royalWM)return;window.__royalWM=1;
-var ID="royal-wm",el=null,uid="",ob=null;
-/* شناسه فقط از Telegram WebApp خوانده می‌شود؛ بدون initData معتبر چیزی ساخته نمی‌شود */
-function readUid(){try{var W=window.Telegram&&Telegram.WebApp;if(!W||!W.initData)return"";var u=W.initDataUnsafe&&W.initDataUnsafe.user;return(u&&u.id&&/^\d{3,15}$/.test(String(u.id)))?String(u.id):""}catch(e){return""}}
-function svg(id){var s="<svg xmlns='http://www.w3.org/2000/svg' width='270' height='170'><g font-family='monospace' font-size='12' text-anchor='middle' fill='rgb(127,127,127)' fill-opacity='.36' stroke='rgb(255,255,255)' stroke-opacity='.10' stroke-width='.4' paint-order='stroke'>"
-+"<text transform='translate(68 48) rotate(-24)'>ROYAL</text><text transform='translate(68 64) rotate(-24)'>"+id+"</text>"
-+"<text transform='translate(203 133) rotate(-24)'>ROYAL</text><text transform='translate(203 149) rotate(-24)'>"+id+"</text></g></svg>";
-return"url(\"data:image/svg+xml;utf8,"+encodeURIComponent(s)+"\")"}
-function css(e){e.style.cssText="position:fixed!important;inset:0!important;width:100%!important;height:100%!important;pointer-events:none!important;z-index:2147483647!important;display:block!important;visibility:visible!important;opacity:1!important;margin:0!important;padding:0!important;border:0!important;transform:none!important;mix-blend-mode:normal!important;-webkit-user-select:none!important;user-select:none!important;background-repeat:repeat!important;background-size:270px 170px!important;background-image:"+svg(uid)+"!important"}
-function host(){var f=document.fullscreenElement||document.webkitFullscreenElement;return(f&&!/^(IFRAME|VIDEO|AUDIO|CANVAS|IMG)$/.test(f.tagName))?f:document.body}
-function mount(){if(!uid||!document.body)return;if(!el){el=document.createElement("div");el.id=ID;el.setAttribute("aria-hidden","true");el.setAttribute("role","presentation")}
-css(el);var h=host();if(el.parentNode!==h)h.appendChild(el);else if(h.lastChild!==el&&h===document.body&&!document.fullscreenElement)h.appendChild(el)}
-function shift(){if(!el)return;var x=Math.floor(Math.random()*270),y=Math.floor(Math.random()*170);el.style.setProperty("background-position",x+"px "+y+"px","important")}
-function guard(){if(ob)return;ob=new MutationObserver(function(){if(!uid)return;var bad=!el||!el.isConnected||el.getAttribute("style")==null||el.style.display!="block"||el.style.opacity!="1"||el.style.visibility!="visible";if(bad)mount()});
-ob.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["style","class","hidden"]})}
-function start(){var n=readUid();if(!n)return false;uid=n;mount();shift();guard();return true}
-var tries=0,iv=setInterval(function(){if(start()||++tries>60)clearInterval(iv)},500);
-document.addEventListener("fullscreenchange",mount);document.addEventListener("webkitfullscreenchange",mount);
-document.addEventListener("visibilitychange",function(){if(!document.hidden){if(!uid)start();else{mount();shift()}}});
-setInterval(function(){if(uid){mount();shift()}},60000);
-window.addEventListener("pageshow",function(){if(uid)mount()});
-}catch(e){try{console.warn("[royal-wm]",e)}catch(x){}}
 })();
 </script>
 </body></html>
