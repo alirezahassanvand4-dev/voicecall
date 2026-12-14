@@ -4,7 +4,7 @@
 <title>ROYAL</title>
 <meta name="claude:search" content="Persian mini app for voice calls with private contact requests, public group voice rooms, a settings page, in-room chat, hand raise, shared YouTube music and film. Dark Telegram-like look with neon controls. Needs LiveKit and a small server to connect people.">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
-<script>try{var __s=JSON.parse(localStorage.getItem("vc")||"{}");document.documentElement.dataset.th=(__s.theme===undefined||__s.theme===null)?"white":__s.theme}catch(e){document.documentElement.dataset.th="white"}</script>
+<script>try{var __s=JSON.parse(localStorage.getItem("vc")||"{}");document.documentElement.dataset.th=(__s.theme===undefined||__s.theme===null)?"white":((__s.theme==="pink"||(__s.theme==="cosmos"&&!(__s.grants||[]).includes("cosmos")))?"white":__s.theme)}catch(e){document.documentElement.dataset.th="white"}</script>
 <style>
 :root{--bg:#000;--s:#141414;--s2:#1f1f1f;--t:#eef1f6;--m:#8a8a8a;--a:#fff;--g:#2ee66b;--y:#ffd23a;--r:#ff5468;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -144,14 +144,14 @@ nav svg{width:30px;height:30px;fill:currentColor}
 .row2{display:flex;gap:8px;margin-top:10px}.row2 .btn{flex:1}
 .thr{display:flex;align-items:center;gap:8px}
 .th{display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid #333;background:#fff}
-.th.gold{background:linear-gradient(135deg,#ffe28a,#c8941a)}.th.pink{background:linear-gradient(135deg,#ffb3d9,#ff4f9d)}.th.rainbow{background:conic-gradient(#f33,#fa0,#ee3,#3d3,#3cf,#63f,#f3c,#f33)}
+.th.gold{background:linear-gradient(135deg,#ffe28a,#c8941a)}.th.cosmos{background:radial-gradient(circle at 30% 30%,#35e0ff,#5b3cff 55%,#06061a)}.th.rainbow{background:conic-gradient(#f33,#fa0,#ee3,#3d3,#3cf,#63f,#f3c,#f33)}
 .th.on{border-color:var(--a);box-shadow:0 0 0 2px #000,0 0 0 3.5px var(--a)}
 .ths{display:flex;gap:8px;flex-wrap:wrap}
 .thb{display:flex;align-items:center;gap:6px;background:#161616;border-radius:12px;padding:8px 10px;font-size:12px}
 .thb.on{outline:1.5px solid var(--a)}
 #room.day .ph,#room.day .tile,#room.day #fw{filter:invert(1) hue-rotate(180deg)}
 html[data-th=gold]{--a:#f5c542;--ic:#ffd76a}
-html[data-th=pink]{--a:#ff6fb5;--ic:#ff9fd0}
+html[data-th=cosmos]{--bg:#04040f;--s:#0d1238cc;--s2:#161d52cc;--t:#e8f4ff;--m:#8fa3d6;--a:#35e0ff;--ic:#9defff}
 html[data-th=rainbow]{--a:#fff;--ic:#fff}
 .ctl svg{stroke:var(--ic,#fff)}
 .tg.on{background:var(--a)}
@@ -437,8 +437,141 @@ html[data-th=white] .pkp-box{background:#f4f8ff}html[data-th=white] .pkp-box ifr
 html[data-th=white] .pkp-ld{color:#52627f}html[data-th=white] .pkp-slow,html[data-th=white] .pkp-info p{color:#33425e}
 html[data-th=white] .pkp-info h4{color:#2f6bff}
 html[data-th=white] #app .pk-chip.on{color:#fff}
+/* ROYAL v8: نوار ناوبری ثابت، شناور و بدون لرزش (همه تم‌ها) */
+nav,nav *{animation:none!important}
+nav{inset-inline:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));height:62px;padding:0;border-radius:22px;border:1px solid #2a2a2a;box-shadow:0 8px 24px -10px #000a;align-items:center;transform:none!important;transition:none}
+nav button{height:100%;justify-content:center;transition:color .2s}
+html[data-th=white] nav{inset-inline:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));height:64px;padding:0;border:1px solid #e3e8f0;border-radius:22px;background:#fffffff5;box-shadow:0 8px 24px -12px #1b2b4a55}
+html[data-th=white] .ni{width:44px;height:32px}
+html[data-th=white] .i3{width:30px;height:30px;transform:none!important;transition:none!important}
+html[data-th=white] .i3 svg{width:30px;height:30px;transform:none!important;filter:none!important;animation:none!important}
+html[data-th=white] nav button.on .ni::before,html[data-th=white] nav button.on .ni::after{display:none}
+html[data-th=white] .nl{transform:none!important}
+main,html[data-th=white] main{padding-bottom:112px}
+
+/* ================= ROYAL v9: بازطراحی بصری (فقط ظاهر) ================= */
+/* نوار ناوبری: شناور، گرد، آیکون خطی یکسان، نور خاکستری نئونی ظریف */
+nav{inset-inline:14px;bottom:calc(10px + env(safe-area-inset-bottom,0px));height:64px;border-radius:24px;background:#111114f2;border:1px solid #26262c;box-shadow:0 12px 28px -14px #000c;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:0 6px;gap:2px;contain:layout paint style}
+nav::before{content:"";position:absolute;top:-1px;left:14%;right:14%;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#9ca3af 50%,transparent);box-shadow:0 0 8px 0 #9ca3af88;opacity:.75;pointer-events:none}
+nav::after{content:"";position:absolute;top:-7px;left:22%;right:22%;height:12px;background:radial-gradient(ellipse at 50% 50%,#9ca3af3d,transparent 70%);filter:blur(3px);pointer-events:none}
+nav button{position:relative;flex:1;min-width:0;height:100%;gap:3px;justify-content:center;color:#8b8b95;font-weight:600;-webkit-user-select:none;user-select:none;transition:color .18s,transform .12s}
+nav button:active{transform:scale(.95)}
+nav button.on{color:var(--tc)}
+html[data-th] nav .ni{display:grid;place-items:center;width:54px;height:30px;border-radius:15px;position:relative;transition:background .18s}
+nav button.on .ni{background:color-mix(in srgb,var(--tc) 15%,transparent)}
+nav .ni svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html[data-th] nav .nl{display:block;font-size:10.5px;line-height:1.2;font-weight:600;white-space:nowrap;transform:none!important}
+nav button[data-k=set].on{--tc:#d4d4dc!important}
+.fab,html[data-th=white] #app .fab{bottom:calc(98px + env(safe-area-inset-bottom,0px))}
+/* وضعیت اینترنت: نقطه کوچک و هاله خیلی ملایم */
+.nd{box-shadow:0 0 0 3px color-mix(in srgb,var(--nc,#777) 18%,transparent)!important}
+.nd.xs,.nd.sm{box-shadow:0 0 0 2px color-mix(in srgb,var(--nc,#777) 18%,transparent)!important}
+.nd.g{--nc:#22c55e}.nd.y{--nc:#eab308}.nd.r{--nc:#ef4444}
+/* تم سفید واقعی: سفید گرم، کارت سفید، مرز ظریف، دکمه اصلی مشکی زغالی */
+html[data-th=white],html[data-th=white] body{background:#f6f5f2;color-scheme:light}
+html[data-th=white] :is(#app,.mask){--s:#fff;--s2:#efeeea;--t:#17171a;--m:#7b7b84;--a:#1c1c20;--ic:#1c1c20}
+html[data-th=white] :is(#app,.mask) input{background:#f3f2ee;border-color:#e4e2dc}
+html[data-th=white] :is(#app,.mask) input:focus{border-color:#1c1c20}
+html[data-th=white] :is(#app,.mask) .btn{background:#1c1c20;color:#fff;border-radius:14px;box-shadow:0 1px 2px #0000001f,0 6px 14px -8px #00000059;transition:transform .15s ease,box-shadow .15s ease,background .15s}
+html[data-th=white] :is(#app,.mask) .btn:active{transform:scale(.97);box-shadow:0 1px 2px #0000001a}
+html[data-th=white] :is(#app,.mask) .btn.g{background:#efeeea;color:var(--t);box-shadow:none}
+html[data-th=white] :is(#app,.mask) .btn.r{background:#e5484d;color:#fff}
+html[data-th=white] :is(#app,.mask) .li{border-color:#ecebe6}
+html[data-th=white] #app :is(.card,.thb){background:#fff;border:1px solid #ecebe6;box-shadow:0 1px 2px #0000000a,0 10px 24px -16px #0000002e}
+html[data-th=white] #app .av:not(.dv){background-color:#e9e8e3}
+html[data-th=white] #app .seg{background:#ecebe7}
+html[data-th=white] #app .seg .on{background:#fff;box-shadow:0 1px 3px #00000014}
+html[data-th=white] #app .th{border-color:#d9d7d0}
+html[data-th=white] .toast{background:#1c1c20;color:#fff}
+html[data-th=white] .mask{background:#17171a40}
+html[data-th=white] .dlg{box-shadow:0 24px 50px -18px #00000055}
+html[data-th=white] .mask :is(.lkx,.back){background:#efeeea;color:var(--t)}
+html[data-th=white] .mask .spn{border-color:#dedcd5;border-top-color:#1c1c20}
+html[data-th=white] .mask .lkw{color:#6b6b74}html[data-th=white] .mask .lkn{color:#17171a}
+html[data-th=white] #app .pen{background:#1c1c20}html[data-th=white] #app .pen svg{stroke:#fff}
+html[data-th=white] #app .pc{color:#fff}
+html[data-th=white] #app .qi button{color:#fff}
+html[data-th=white] #app .tg.on{background:#1c1c20}html[data-th=white] #app .tg.on::after{background:#fff}
+html[data-th=white] #app .tg{background:#dedcd5}
+html[data-th=white] #app .fab{background:#1c1c20;color:#fff;box-shadow:0 1px 2px #0000002e,0 10px 20px -10px #0000006b}
+html[data-th=white] #app .fab::before{display:none}
+html[data-th=white] #app .fab svg{stroke:#fff}
+html[data-th=white] .tx{background:#1c1c20}
+html[data-th=white] .th.white{background:linear-gradient(135deg,#fff,#e6e4de)}
+html[data-th=white] #app .pk-chip.on{background:#1c1c20;color:#fff;box-shadow:none}
+html[data-th=white] .pkp-info h4{color:#1c1c20}
+html[data-th=white] .gn-frame,html[data-th=white] .pkp,html[data-th=white] .pkp-box{background:#f6f5f2}
+html[data-th=white] .gn-framebar,html[data-th=white] .pkp-bar,html[data-th=white] .pkp-info{border-color:#e4e2dc}
+html[data-th=white] nav{background:#ffffffeb;border:1px solid #e8e6e0;box-shadow:0 14px 30px -16px #00000040,0 2px 6px -2px #0000000f;height:64px;border-radius:24px}
+html[data-th=white] nav button{color:#8d8d96}
+html[data-th=white] nav button.on{color:var(--tc)}
+html[data-th=white] nav button[data-k=set].on{--tc:#2a2a30!important}
+html[data-th=white] nav::before{background:linear-gradient(90deg,transparent,#8a9099 50%,transparent);box-shadow:0 0 8px 0 #8a909966;opacity:.6}
+html[data-th=white] nav::after{background:radial-gradient(ellipse at 50% 50%,#8a909929,transparent 70%)}
+html[data-th=white] nav button.on .ni{background:color-mix(in srgb,var(--tc) 12%,transparent)}
+.rybrand{letter-spacing:7px;font-size:19px}
+
+/* خط نوری ملایم ۴۵ درجه هنگام لمس آیکون نوار ناوبری */
+nav .ni{overflow:hidden}
+nav .ni .sw{position:absolute;top:-60%;left:50%;width:38%;height:220%;margin-left:-19%;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--tc) 55%,#fff) 50%,transparent);filter:blur(1.5px);transform:rotate(45deg) translateX(-260%)}
+nav button.tap .ni .sw{animation:navsweep 1.5s cubic-bezier(.35,.5,.35,1) 1 both!important}
+@keyframes navsweep{0%{opacity:0;transform:rotate(45deg) translateX(-260%)}25%{opacity:.85}100%{opacity:0;transform:rotate(45deg) translateX(260%)}}
+@media (prefers-reduced-motion:reduce){nav button.tap .ni .sw{animation:none!important}}
+/* آیکون ایجاد اتاق */
+.fab svg,html[data-th=white] #app .fab svg{width:26px;height:26px;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* ===== ROYAL COSMOS ===== */
+#cosmos,#cfx,#cintro{display:none}
+html[data-th=cosmos]{background:#04040f}
+html[data-th=cosmos] body{background:transparent}
+html[data-th=cosmos] #cosmos{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 18% 8%,#3a1480cc,transparent 55%),radial-gradient(ellipse at 88% 28%,#0b4aa0cc,transparent 55%),radial-gradient(ellipse at 50% 105%,#07606acc,transparent 60%),#04040f}
+html[data-th=cosmos] #cfx{display:block;position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+#cosmos i{position:absolute;display:block}
+#cosmos .st{inset:0;background-image:radial-gradient(circle,#fff .8px,transparent 1.3px),radial-gradient(circle,#9defff .7px,transparent 1.2px),radial-gradient(circle,#c9a7ff .7px,transparent 1.2px);background-size:97px 89px,131px 113px,167px 149px;background-position:0 0,31px 47px,73px 19px;animation:cstw 5s ease-in-out infinite alternate}
+#cosmos .s2{background-size:61px 67px,83px 79px,113px 107px;background-position:17px 9px,5px 41px,59px 23px;opacity:.55;animation-duration:3.4s;animation-delay:-1.7s}
+#cosmos .pl{width:46vmin;height:46vmin;left:-15vmin;bottom:10vh;border-radius:50%;background:radial-gradient(circle at 32% 28%,#a4efff,#3a7bff 36%,#2a1a7a 66%,#05051a 100%);box-shadow:inset -3vmin -2vmin 6vmin #000c,0 0 8vmin #35e0ff33;opacity:.8;animation:cdr 70s ease-in-out infinite alternate}
+#cosmos .pl::after{content:"";position:absolute;inset:-6% -34%;border-radius:50%;border:1.1vmin solid #c9a7ff55;border-left-color:#35e0ff44;transform:rotate(-24deg) scaleY(.26)}
+#cosmos .pl.pu{animation:cdr 70s ease-in-out infinite alternate,cpu 2.6s ease-in-out 1}
+#cosmos .mn{width:9vmin;height:9vmin;right:9vw;top:13vh;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#b8c4ff 40%,#4a4f8a 80%);box-shadow:inset -1.4vmin -1vmin 2vmin #000a,0 0 3vmin #9defff44;opacity:.75}
+@keyframes cstw{from{opacity:.45}to{opacity:1}}
+@keyframes cdr{to{transform:translate(4vmin,-3vmin)}}
+@keyframes cpu{50%{filter:brightness(1.7) saturate(1.3)}}
+html.cl #cosmos .st,html.cl #cosmos .pl{animation:none!important}
+html.cz #cosmos *{animation-play-state:paused!important}
+html[data-th=cosmos] #room{background:#04040fe0}
+html[data-th=cosmos] :is(.card,.chip,.sheet,.li,.pkc,.gn-card,.csh,.thb,.tile,.ph){background:linear-gradient(145deg,#0f1a4ad9,#1a0f3ad9)!important;border:1px solid #35e0ff33!important;box-shadow:0 0 18px -8px #35e0ff66,inset 0 1px 0 #ffffff12}
+html[data-th=cosmos] input{background:#0b1240cc;border-color:#35e0ff44;color:#e8f4ff}
+html[data-th=cosmos] .tg.on{background:linear-gradient(90deg,#35e0ff,#7b5cff)}
+html[data-th=cosmos] #hd{color:#9defff;text-shadow:0 0 12px #35e0ff88}
+html[data-th=cosmos] nav{background:linear-gradient(180deg,#0b1240e6,#070a24ee);border:1px solid #35e0ff44;box-shadow:0 0 24px -6px #35e0ff55,0 12px 28px -14px #000c,inset 0 0 18px #7b5cff22}
+html[data-th=cosmos] nav::before{background:linear-gradient(90deg,transparent,#35e0ff 40%,#8b5cff 60%,transparent);box-shadow:0 0 10px #35e0ffaa;opacity:.9}
+html[data-th=cosmos] nav::after{background:radial-gradient(ellipse at 50% 50%,#35e0ff30,transparent 70%)}
+html[data-th=cosmos] nav button{color:#7f90c8}
+html[data-th=cosmos] nav button.on{color:#8ff3ff}
+html[data-th=cosmos] nav button.on .ni{background:#35e0ff1f;box-shadow:0 0 14px #35e0ff55,inset 0 0 8px #35e0ff33}
+html[data-th=cosmos] nav button.on .ni svg{filter:drop-shadow(0 0 4px #35e0ff)}
+html[data-th=cosmos] .fab,html[data-th=cosmos] #app .fab{background:linear-gradient(135deg,#35e0ff,#7b5cff);color:#050520;box-shadow:0 0 22px #35e0ff66}
+html[data-th=cosmos] .fab svg{stroke:#050520}
+.cship{position:absolute;left:50%;width:92px;margin-left:-46px;will-change:transform}
+.cship svg{display:block;width:100%;filter:drop-shadow(0 0 8px #35e0ff88)}
+.cholo{position:absolute;top:100%;left:50%;width:230px;margin-left:-115px;margin-top:4px;padding:10px 12px;text-align:center;font-size:12.5px;line-height:1.7;color:#d9f8ff;background:linear-gradient(180deg,#35e0ff30,#0b124099);border:1px solid #35e0ff77;border-radius:12px;box-shadow:0 0 18px #35e0ff55;opacity:0;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.cholo b{display:block;font-size:9.5px;letter-spacing:3px;color:#35e0ff;margin-bottom:2px}
+.cmet{position:absolute;width:130px;height:2px;background:linear-gradient(90deg,transparent,#fff);border-radius:2px;opacity:0;box-shadow:0 0 8px #9defff}
+.cal{position:absolute;right:0;bottom:calc(112px + env(safe-area-inset-bottom,0px));width:58px}
+.cal svg{display:block;width:100%;filter:drop-shadow(0 0 6px #5cf0c8aa)}
+.cal em{position:absolute;right:62px;top:4px;white-space:nowrap;font-style:normal;font-size:11.5px;padding:5px 9px;border-radius:10px;background:#0b1240ee;border:1px solid #35e0ff66;color:#d9f8ff}
+.cwv{position:absolute;left:50%;top:46%;width:60vmin;height:60vmin;margin:-30vmin 0 0 -30vmin;border-radius:50%;border:2px solid #35e0ff;box-shadow:0 0 24px #35e0ff,inset 0 0 24px #7b5cff88;opacity:0}
+.csg{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);padding:7px 14px;border-radius:14px;font-size:12px;color:#d9f8ff;background:#0b1240ee;border:1px solid #35e0ff77;box-shadow:0 0 16px #35e0ff55;white-space:nowrap;opacity:0}
+.csg::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#35e0ff;box-shadow:0 0 8px #35e0ff;margin-inline-end:8px}
+.cfl{position:absolute;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle,#fff,#9defff 25%,transparent 65%);opacity:0}
+html[data-th=cosmos] #cintro{display:block;position:fixed;inset:0;z-index:99999;background:#02020a;overflow:hidden;touch-action:manipulation}
+#cintro .ci-s{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at 30% 20%,#3a1480aa,transparent 55%),radial-gradient(ellipse at 80% 70%,#0b4aa0aa,transparent 55%),radial-gradient(circle,#fff .8px,transparent 1.3px) 0 0/71px 67px,radial-gradient(circle,#9defff .8px,transparent 1.3px) 20px 30px/113px 97px}
+#cintro .ci-l{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;text-align:center;direction:ltr}
+#cintro .ci-l b{font-size:44px;letter-spacing:12px;padding-left:12px;color:#fff;text-shadow:0 0 18px #35e0ff,0 0 44px #7b5cff}
+#cintro .ci-l span{font-size:15px;letter-spacing:14px;padding-left:14px;color:#9defff;margin-top:6px}
+#cintro .ci-k{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;font-size:11px;color:#8fa3d6aa}
 </style></head><body><div id="app"><header id="hd"></header><main id="main"></main>
-<button class="fab" id="fab" onclick="askCreate()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>ایجاد اتاق</button>
+<button class="fab" id="fab" onclick="askCreate()"><svg viewBox="0 0 24 24"><rect x="8.4" y="4.6" width="7.2" height="10.2" rx="3.6"/><path d="M5.2 11.6a6.8 6.8 0 0 0 13.6 0M12 18.4v2.8M9.2 21.2h5.6"/><path d="M19.4 2.4v4.4M17.2 4.6h4.4"/></svg>ایجاد اتاق</button>
 <nav id="nav"></nav></div><div id="room" hidden></div><section id="gnFrame" class="gn-frame"><div class="gn-framebar"><b>مافیا رویال</b><button onclick="closeMafia()" aria-label="بستن">×</button></div><iframe id="gnGameFrame" title="مافیا رویال" allow="microphone; camera; autoplay; fullscreen; clipboard-write; clipboard-read" allowfullscreen></iframe></section>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -538,27 +671,37 @@ prv:'<svg viewBox="0 0 64 64"><defs><linearGradient id="p2b" x1=".1" y1="0" x2="
 game:'<svg viewBox="0 0 64 64"><defs><linearGradient id="p3b" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#ffa0bd"/><stop offset=".55" stop-color="#ff5f84"/><stop offset="1" stop-color="#ff8a4c"/></linearGradient><radialGradient id="p3c" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#8fe9ff"/><stop offset="1" stop-color="#1fa8ff"/></radialGradient><radialGradient id="p3y" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#ffe38a"/><stop offset="1" stop-color="#ffb000"/></radialGradient><radialGradient id="p3g" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#a6ffd0"/><stop offset="1" stop-color="#1fcf7a"/></radialGradient><radialGradient id="p3p" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#ffd1e6"/><stop offset="1" stop-color="#ff6fa8"/></radialGradient></defs><path d="M17 20H47a12 12 0 0 1 11.6 15l-3.6 13a8 8 0 0 1-13.3 3.6L38.5 46H25.5l-3.2 5.6A8 8 0 0 1 9 48L5.4 35A12 12 0 0 1 17 20z" fill="url(#p3b)" stroke="#c63a63" stroke-opacity=".3"/><ellipse cx="32" cy="24.5" rx="20" ry="3.4" fill="#fff" opacity=".32"/><g fill="#9b1d45" opacity=".35"><rect x="16.6" y="32.6" width="10.4" height="3.8" rx="1.4"/><rect x="19.9" y="29.3" width="3.8" height="10.4" rx="1.4"/></g><g fill="#fff"><rect x="15.8" y="31.6" width="10.4" height="3.8" rx="1.4"/><rect x="19.1" y="28.3" width="3.8" height="10.4" rx="1.4"/></g><circle cx="44" cy="29.5" r="2.9" fill="url(#p3c)"/><circle cx="50" cy="34.5" r="2.9" fill="url(#p3y)"/><circle cx="44" cy="39.5" r="2.9" fill="url(#p3g)"/><circle cx="38" cy="34.5" r="2.9" fill="url(#p3p)"/><circle cx="30" cy="31.5" r="1.3" fill="#fff" opacity=".75"/><circle cx="34" cy="31.5" r="1.3" fill="#fff" opacity=".75"/></svg>',
 set:'<svg viewBox="0 0 64 64"><defs><radialGradient id="p4g" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#fff2b8"/><stop offset=".35" stop-color="#ffc247"/><stop offset="1" stop-color="#ff7a1a"/></radialGradient><linearGradient id="p4h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a3208"/><stop offset="1" stop-color="#ffd593"/></linearGradient></defs><path d="'+gearPath(32,32,28,21,8)+'" fill="url(#p4g)" stroke="#e0650f" stroke-width="1.6" stroke-linejoin="round" stroke-opacity=".5"/><circle cx="32" cy="32" r="14.5" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><circle cx="32" cy="32" r="9.2" fill="url(#p4h)"/><path d="M17 23a17 17 0 0 1 12-9" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.4" stroke-linecap="round"/></svg>'
 };
-const NC={pub:"#35c8ff",prv:"#a77bff",game:"#ff6f91",set:"#ffc65c"},NC2={pub:"#4f6bff",prv:"#ff5fa8",game:"#ff9f5c",set:"#ff8a4c"};
-function netRow(){return `<div class="li"><span>وضعیت اینترنت ROYAL</span><span style="display:flex;align-items:center;gap:8px"><span class="sub" id="nett">در حال بررسی…</span><i class="nd n" id="netd" style="width:11px;height:11px"></i></span></div>`}
-function netLine(){const m=R&&R.M.get(S.id);return `<div class="li"><span>وضعیت اینترنت شما</span><i class="nd ${m?qc(m):"n"}" style="width:11px;height:11px"></i></div>`}
+const I4={
+pub:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19.5c0-3.2 2.7-5 6-5s6 1.8 6 5"/><circle cx="17.2" cy="9.5" r="2.4"/><path d="M16.8 14.6c2.6.1 4.2 1.6 4.2 4"/></svg>',
+prv:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 19.6c0-3.6 3.2-5.6 7.2-5.6s7.2 2 7.2 5.6"/></svg>',
+game:'<svg viewBox="0 0 24 24"><path d="M7.5 7.5h9a4.2 4.2 0 0 1 4.1 3.3l.9 4.2a2.7 2.7 0 0 1-4.6 2.3l-2-2.1H9.1l-2 2.1A2.7 2.7 0 0 1 2.5 15l.9-4.2a4.2 4.2 0 0 1 4.1-3.3Z"/><path d="M8 10.6v3.2M6.4 12.2h3.2"/><path d="M15.6 11.4h.01M17.8 13.4h.01" stroke-width="2.4"/></svg>',
+set:'<svg viewBox="0 0 24 24"><path d="M4 7h8.5M17.5 7H20M4 17h2.5M11.5 17H20"/><circle cx="15" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></svg>'
+};
+const NC={pub:"#14b8c4",prv:"#8b5cf6",game:"#10b981",set:"#8b8fa0"},NC2=NC;
+
+function netRow(){return `<div class="li"><span>وضعیت اینترنت ROYAL</span><span style="display:flex;align-items:center;gap:8px"><span class="sub" id="nett">در حال بررسی…</span><i class="nd n" id="netd" style="width:8px;height:8px"></i></span></div>`}
+function netLine(){const m=R&&R.M.get(S.id);return `<div class="li"><span>وضعیت اینترنت شما</span><span style="display:flex;align-items:center;gap:8px"><span class="sub">${({g:"متصل",y:"ناپایدار",r:"قطع اتصال",n:"در حال بررسی…"})[m?qc(m):"n"]}</span><i class="nd ${m?qc(m):"n"}" style="width:8px;height:8px"></i></span></div>`}
 let NETT=0;
 async function netProbe(){
  if(!$("#netd"))return;let c,txt;
- if(!navigator.onLine){c="r";txt="اینترنت قطع است"}
+ const ping=async(u,ms)=>{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),ms),t0=performance.now();try{await fetch(u+(u.includes("?")?"&":"?")+"_="+Date.now(),{cache:"no-store",mode:"no-cors",signal:ac.signal});return performance.now()-t0}catch(e){return -1}finally{clearTimeout(to)}};
+ if(!navigator.onLine){c="r";txt="قطع اتصال"}
  else{
-  const t0=performance.now();let ok=1;
-  try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),6000);await fetch(CONFIG.SB_URL+"/auth/v1/health?_="+Date.now(),{cache:"no-store",mode:"no-cors",signal:ac.signal});clearTimeout(to)}catch(e){ok=0}
-  const ms=performance.now()-t0;
-  if(!ok){c="r";txt="اتصال برقرار نشد"}else if(ms<500){c="g";txt="خوب"}else if(ms<1500){c="y";txt="ضعیف"}else{c="r";txt="افتضاح"}
+  const lk=CONFIG.LIVEKIT_URL?CONFIG.LIVEKIT_URL.replace(/^wss:/,"https:").replace(/^ws:/,"http:"):"";
+  const [a,b]=await Promise.all([ping(CONFIG.SB_URL+"/auth/v1/health",6000),lk?ping(lk,6000):Promise.resolve(0)]);
+  if(a<0){c="r";txt="قطع اتصال"}
+  else if(b<0||a>1500||b>1500){c="y";txt="ناپایدار"}
+  else{c="g";txt="متصل"}
  }
  const d=$("#netd");if(d){d.className="nd "+c;const t=$("#nett");if(t)t.textContent=txt}
  clearTimeout(NETT);if($("#netd"))NETT=setTimeout(netProbe,8000);
 }
+let TAPK="";
 function nav(){
- $("#nav").innerHTML=[["pub","اتاق عمومی",I.pub],["prv","اتاق خصوصی",I.prv],["game","گیم‌نت",I.game],["set","تنظیمات",I.set]].map(([k,l,s])=>`<button class="${S.tab==k?"on":""}" style="--tc:${NC[k]};--tc2:${NC2[k]}" onclick="go('${k}')"><span class="ni"><span class="i2">${s}</span><span class="i3">${I3[k]}</span></span><span class="nl">${l}</span></button>`).join("");
+ $("#nav").innerHTML=[["pub","اتاق عمومی"],["prv","اتاق خصوصی"],["game","گیم‌نت"],["set","تنظیمات"]].map(([k,l])=>`<button data-k="${k}" class="${S.tab==k?"on":""}${TAPK==k?" tap":""}" style="--tc:${NC[k]}" onclick="go('${k}')"><span class="ni">${I4[k]}<i class="sw"></i></span><span class="nl">${l}</span></button>`).join("");
  $("#fab").style.display=S.tab=="pub"?"flex":"none";
 }
-function go(t){S.tab=t;save();render()}
+function go(t){TAPK=t;S.tab=t;save();render();setTimeout(()=>{TAPK=""},700)}
 function render(){$("#hd").textContent=appName();nav();({pub:pubView,prv:prvView,set:setView,game:gameView})[S.tab]()}
 function gameView(){
  $("#main").innerHTML=`<h2 class="gw">خوش آمدی، ${esc(S.name)}</h2><section class="gn-card"><div class="gn-copy"><h2>مافیا رویال</h2><p>بازی گروهی پر از نقش‌های مخفی، شب و روز، رأی‌گیری، صدا و چت.</p><div class="gn-tags"><span>۲۱ نقش</span><span>صدا و چت</span><span>بدون ثبت‌نام مجدد</span></div><button class="gn-start" onclick="launchMafia()">شروع بازی</button></div><div class="gn-cover" role="img" aria-label="تصویر مافیا رویال"></div></section>${pkSection()}`;pkInit();
@@ -784,7 +927,7 @@ function sheet(){
  const adm=isAdm(),own=me().role=="owner";
  const tg=(l,on,fn)=>`<div class="li"><span>${l}</span><div class="tg ${on?"on":""}" onclick="${fn};this.classList.toggle('on')"></div></div>`;
  const h=document.createElement("div");h.className="sheet";
- if(R.sp=="q")h.innerHTML=qPanel();else h.innerHTML=`${people()}<div class="li bar" onclick="chatSet()"><span>تنظیمات چت</span><span class="sub">›</span></div>${netLine()}${tg("حذف نویز",R.ns,"toggleNS()")}${tg("حالت هدفون (کیفیت بهتر صدا)",R.hp,"toggleHP()")}<div class="li"><span>حالت روز</span><span class="thr"><i class="th gold${S.theme=="gold"?" on":""}" onclick="setTh('gold')"></i><i class="th pink${S.theme=="pink"?" on":""}" onclick="setTh('pink')"></i><i class="th rainbow${S.theme=="rainbow"?" on":""}" onclick="setTh('rainbow')"></i><div class="tg ${$("#room").classList.contains("day")?"on":""}" onclick="$('#room').classList.toggle('day');this.classList.toggle('on')"></div></span></div>
+ if(R.sp=="q")h.innerHTML=qPanel();else h.innerHTML=`${people()}<div class="li bar" onclick="chatSet()"><span>تنظیمات چت</span><span class="sub">›</span></div>${netLine()}${tg("حذف نویز",R.ns,"toggleNS()")}${tg("حالت هدفون (کیفیت بهتر صدا)",R.hp,"toggleHP()")}<div class="li"><span>حالت روز</span><span class="thr"><i class="th gold${S.theme=="gold"?" on":""}" onclick="setTh('gold')"></i><i class="th cosmos${S.theme=="cosmos"?" on":""}" onclick="setTh('cosmos')"></i><i class="th rainbow${S.theme=="rainbow"?" on":""}" onclick="setTh('rainbow')"></i><div class="tg ${$("#room").classList.contains("day")?"on":""}" onclick="$('#room').classList.toggle('day');this.classList.toggle('on')"></div></span></div>
  
  <div class="li"><span>لینک اتاق</span><button onclick="copyLink()">کپی</button></div>
  ${adm?`<h3>مدیریت</h3><div class="li"><span>صف (بازی دسته‌جمعی)</span><button onclick="qOpen()">صف</button></div><div class="li"><span>دعوت با آیدی</span></div><div style="display:flex;gap:6px"><input id="iv" placeholder="آیدی دوست"><button class="btn" onclick="invite()">دعوت</button></div>
@@ -874,11 +1017,11 @@ async function connectLK(){
 let TGU="",TGID="",TGREADY=0;
 const isOwner=()=>(CONFIG.OWNER_ID&&S.id==CONFIG.OWNER_ID)||(!!TGU&&TGU.toLowerCase()==CONFIG.OWNER_TG.toLowerCase());
 (function(){const s=document.createElement("script");s.src="https://telegram.org/js/telegram-web-app.js";s.onload=()=>{try{const u=Telegram.WebApp.initDataUnsafe.user;TGU=(u&&u.username)||"";if(u&&u.id)TGID=String(u.id);if(u)tgProfile(u);const W=Telegram.WebApp;if(W.ready)W.ready();if(W.expand)W.expand();const sp=W.initDataUnsafe&&W.initDataUnsafe.start_param;if(sp&&/^room-[\w-]+$/.test(sp))joinPrompt(sp.slice(5));if(!W.initData&&CONFIG.TG_LINK&&CONFIG.OPEN_IN_TG){const h=location.hash.match(/^#(room-[\w-]+)$/);location.replace(CONFIG.TG_LINK+(CONFIG.TG_LINK.includes("?")?"&":"?")+(h?"startapp="+h[1]:""))}TGREADY=1;loadThemes();if(S.tab=="set"&&!R)setView()}catch(e){TGREADY=1;loadThemes()}};s.onerror=()=>{TGREADY=1;loadThemes()};document.head.append(s)})();
-const THEME_LOCKED=[];/* تم‌های قفل‌شده؛ سفید دیگر قفل نیست. برای قفل کردن تمی، نامش را اینجا بگذارید */
+const THEME_LOCKED=["cosmos"];/* تم‌های قفل‌شده؛ سفید دیگر قفل نیست. برای قفل کردن تمی، نامش را اینجا بگذارید */
 const canTheme=k=>!THEME_LOCKED.includes(k)||isOwner()||(S.grants||[]).includes(k);
-const curTh=()=>(S.theme===undefined||S.theme===null)?"white":S.theme;/* پیش‌فرض: سفید؛ تاریک = رشته‌ی خالی ذخیره‌شده */
+const curTh=()=>(S.theme===undefined||S.theme===null||S.theme=="pink")?"white":((THEME_LOCKED.includes(S.theme)&&!isOwner()&&!(S.grants||[]).includes(S.theme))?"white":S.theme);/* پیش‌فرض: سفید؛ تاریک = رشته‌ی خالی ذخیره‌شده */
 function applyTh(){const th=curTh();document.documentElement.dataset.th=th;try{const W=window.Telegram&&Telegram.WebApp;if(W){const c=th=="white"?"#f4f8ff":"#000000";W.setHeaderColor&&W.setHeaderColor(c);W.setBackgroundColor&&W.setBackgroundColor(c)}}catch(e){}mafiaTheme()}
-function thHtml(){const c=curTh();return `<h2 style="margin-top:20px">تم‌ها</h2><div class="ths">${[["white","سفید"],["dark","تاریک"],["gold","طلایی"],["pink","صورتی"],["rainbow","هفت‌رنگ"]].map(([k,l])=>{const v=k=="dark"?"":k;return `<button class="thb ${c==v?"on":""}" onclick="setTh('${k}')"><i class="th ${v||'dk'}"></i><span>${l}${v&&!canTheme(v)?" (قفل)":""}</span></button>`}).join("")}</div>`}
+function thHtml(){const c=curTh();return `<h2 style="margin-top:20px">تم‌ها</h2><div class="ths">${[["white","سفید"],["dark","تاریک"],["gold","طلایی"],["cosmos","فضایی"],["rainbow","هفت‌رنگ"]].map(([k,l])=>{const v=k=="dark"?"":k;return `<button class="thb ${c==v?"on":""}" onclick="setTh('${k}')"><i class="th ${v||'dk'}"></i><span>${l}${v&&!canTheme(v)?" (قفل)":""}</span></button>`}).join("")}</div>${typeof cosUI=="function"&&c=="cosmos"?cosUI():""}`}
 function setTh(k){
  const v=k=="dark"?"":k;
  if(v&&!canTheme(v))return askTheme(v);
@@ -1181,6 +1324,9 @@ const DICT=new Map();
 ["مدیر شما را ساکت کرده است","An admin has muted you","Ein Admin hat dich stummgeschaltet","قام المشرف بكتمك","管理者にミュートされています"],
 ["دسترسی به میکروفون ممکن نشد","Couldn't access the microphone","Kein Zugriff auf das Mikrofon","تعذّر الوصول إلى الميكروفون","マイクにアクセスできませんでした"],
 ["برای شنیده‌شدن، LiveKit را وصل کنید","To be heard, connect LiveKit","Zum Gehörtwerden LiveKit verbinden","للتحدث، قم بتوصيل LiveKit","声を届けるにはLiveKitを接続してください"],
+["متصل","Connected","Verbunden","متصل","接続済み"],
+["ناپایدار","Unstable","Instabil","غير مستقر","不安定"],
+["قطع اتصال","Disconnected","Getrennt","انقطع الاتصال","切断"],
 ["اتصال LiveKit برقرار نیست","LiveKit isn't connected","LiveKit ist nicht verbunden","LiveKit غير متصل","LiveKitに接続されていません"],
 ["توکن خالی","Empty token","Leeres Token","رمز فارغ","トークンが空です"],
 ["چت غیرفعال است","Chat is disabled","Chat ist deaktiviert","الدردشة معطّلة","チャットは無効です"],
@@ -1231,7 +1377,7 @@ const DICT=new Map();
 ["تم‌ها","Themes","Designs","السمات","テーマ"],
 ["پیش‌فرض","Default","Standard","الافتراضي","デフォルト"],
 ["طلایی","Gold","Gold","ذهبي","ゴールド"],
-["صورتی","Pink","Pink","وردي","ピンク"],
+["فضایی","Cosmos","Kosmos","فضائي","コスモス"],
 ["هفت‌رنگ","Rainbow","Regenbogen","قوس قزح","レインボー"],
 ["سفید","White","Weiß","أبيض","ホワイト"],
 ["تاریک","Dark","Dunkel","داكن","ダーク"],
@@ -1324,7 +1470,7 @@ const DICT=new Map();
 ["دسکتاپ","Desktop","Desktop","سطح المكتب","デスクトップ"],
 ["نمایش بیشتر","Show more","Mehr anzeigen","عرض المزيد","もっと見る"],
 ["بازی‌ای پیدا نشد","No games found","Keine Spiele gefunden","لم يتم العثور على ألعاب","ゲームが見つかりません"],
-["اتصال به کاتالوگ PlayKovo برقرار نشد","Couldn't connect to the PlayKovo catalog","Verbindung zum PlayKovo-Katalog fehlgeschlagen","تعذّر الاتصال بكتالوج PlayKovo","PlayKovoカタログに接続できません"],
+["اتصال به کاتالوگ بازی‌ها برقرار نشد","Couldn't connect to the game catalog","Verbindung zum Spielekatalog fehlgeschlagen","تعذّر الاتصال بكتالوج الألعاب","ゲームカタログに接続できません"],
 ["اینترنت را بررسی کنید و دوباره تلاش کنید.","Check your internet and try again.","Prüfe dein Internet und versuche es erneut.","تحقق من الإنترنت وحاول مرة أخرى.","ネット接続を確認して、もう一度お試しください。"],
 ["تلاش دوباره","Try again","Erneut versuchen","حاول مرة أخرى","再試行"],
 ["بارگذاری دوباره","Reload","Neu laden","إعادة التحميل","再読み込み"],
@@ -1356,7 +1502,7 @@ const PATS=[
 ["^(.+) \\(قفل\\)$","{t1} (locked)","{t1} (gesperrt)","{t1} (مقفل)","{t1}（ロック中）"],
 ["^پیام‌ها پس از (.+) از صفحه پاک می‌شوند\\.$","Messages disappear after {t1}.","Nachrichten verschwinden nach {t1}.","تختفي الرسائل بعد {t1}.","メッセージは{t1}後に消えます。"],
 ["^خوش آمدی، (.+)$","Welcome, {1}","Willkommen, {1}","أهلاً بك، {1}","ようこそ、{1}"],
-["^(\\d+) بازی از PlayKovo$","{1} games from PlayKovo","{1} Spiele von PlayKovo","{1} لعبة من PlayKovo","PlayKovoの{1}ゲーム"]
+["^(\\d+) بازی$","{1} games","{1} Spiele","{1} لعبة","{1}ゲーム"]
 ].map(p=>[new RegExp(NRM(p[0])),...p.slice(1)]);
 function trStr(s){
  const L=LCI[S.lang];if(!L)return null;
@@ -1418,7 +1564,7 @@ function spawnNote(){
  n.style.cssText=`--dx:${dx}px;--r:${(dx*.6)|0}deg;--s:${16+(Math.random()*10|0)}px;animation-duration:${dur}ms`;
  r.append(n);setTimeout(()=>n.remove(),dur+80);
 }
-function initTilt(){
+function initTilt(){return;
  const nav=document.getElementById("nav");if(!nav||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
  let raf=0,tx=0,ty=0,cx=0,cy=0,sx=0,sy=0,jx=0,jy=0,got=0,gx=0,gy=0,init=0,asked=0;
  const cl=(v,a)=>Math.max(-a,Math.min(a,v));
@@ -1493,7 +1639,7 @@ async function pkLoad(force){
  pkDraw();
 }
 function pkSection(){
- return `<section class="pk"><div class="pk-h"><h2>کاتالوگ بازی‌ها</h2><span class="pk-by">PlayKovo</span></div><div class="pk-s"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="pkq" type="search" autocomplete="off" placeholder="جستجوی بازی..." value="${esc(PK.q)}"></div><div class="pk-chips" id="pkc"></div><div class="pk-st" id="pkst"></div><div class="pk-grid" id="pkg"></div><div id="pkmore"></div></section>`;
+ return `<section class="pk"><div class="pk-h"><h2>کاتالوگ بازی‌ها</h2></div><div class="pk-s"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="pkq" type="search" autocomplete="off" placeholder="جستجوی بازی..." value="${esc(PK.q)}"></div><div class="pk-chips" id="pkc"></div><div class="pk-st" id="pkst"></div><div class="pk-grid" id="pkg"></div><div id="pkmore"></div></section>`;
 }
 let PKT=0,PKIO=null;
 function pkInit(){
@@ -1516,11 +1662,11 @@ function pkDraw(){
  const sk='<div class="pks"></div>'.repeat(6);
  if(!PK.games.length){
   st.innerHTML="";mo.innerHTML="";
-  g.innerHTML=PK.loading?sk:(PK.err?`<div class="pk-err"><b>اتصال به کاتالوگ PlayKovo برقرار نشد</b>اینترنت را بررسی کنید و دوباره تلاش کنید.<code>${esc([PK.errLive&&"live: "+PK.errLive,PK.errSnap&&"snapshot: "+PK.errSnap].filter(Boolean).join(" | "))}</code><button class="btn" onclick="pkLoad(1)">تلاش دوباره</button></div>`:sk);
+  g.innerHTML=PK.loading?sk:(PK.err?`<div class="pk-err"><b>اتصال به کاتالوگ بازی‌ها برقرار نشد</b>اینترنت را بررسی کنید و دوباره تلاش کنید.<code>${esc([PK.errLive&&"live: "+PK.errLive,PK.errSnap&&"snapshot: "+PK.errSnap].filter(Boolean).join(" | "))}</code><button class="btn" onclick="pkLoad(1)">تلاش دوباره</button></div>`:sk);
   return;
  }
  const all=pkList(),vis=all.slice(0,PK.shown);
- st.innerHTML=`<span>${all.length} بازی از PlayKovo</span><span style="display:flex;align-items:center;gap:8px">${PK.loading?'<i class="spn"></i>':""}<button onclick="pkLoad(1)" aria-label="بارگذاری دوباره">↻</button></span>`;
+ st.innerHTML=`<span>${all.length} بازی</span><span style="display:flex;align-items:center;gap:8px">${PK.loading?'<i class="spn"></i>':""}<button onclick="pkLoad(1)" aria-label="بارگذاری دوباره">↻</button></span>`;
  g.innerHTML=vis.length?vis.map(pkCard).join(""):'<div class="pk-none">بازی‌ای پیدا نشد</div>';
  mo.innerHTML=all.length>vis.length?'<button class="pk-more" onclick="pkMore()">نمایش بیشتر</button>':"";
  if(PKIO){PKIO.disconnect();PKIO=null}
@@ -1593,10 +1739,13 @@ document.addEventListener("visibilitychange",async()=>{
 });
 /* ---- شروع برنامه پس از آماده‌شدن هویت مشترک ---- */
 async function bootstrapVoicecall(){
- await initSharedIdentity();
+ /* رابط فوراً نمایش داده می‌شود؛ ورود مشترک Supabase مانع باز شدن برنامه نیست */
  if(/^#room-[\w-]+$/.test(location.hash))joinPrompt(location.hash.slice(6));
- document.title=appName();applyTh();loadThemes();prune();syncProfile();render();initRT();
+ document.title=appName();applyTh();prune();render();
+ try{await Promise.race([initSharedIdentity(),new Promise(r=>setTimeout(r,8000))])}catch(e){}
+ syncProfile();loadThemes();initRT();
  if(!sharedIdentityReady)console.warn("برای فعال‌شدن ورود مشترک، Anonymous Sign-ins را در Supabase پروژه مافیا فعال کنید.");
+ if(!R&&S.tab==="pub")pubView();
  setInterval(()=>{prune();if(S.tab==="pub"&&!R)pubView()},30000);
 }
 /* ---- حضور آنلاین و زنگ تماس ---- */
@@ -1772,4 +1921,78 @@ const RY={
 initI18n();
 initTilt();
 bootstrapVoicecall();
-</script></body></html>
+</script>
+<script>
+(function(){
+const H=document.documentElement,RM=matchMedia("(prefers-reduced-motion:reduce)");
+let CX={};try{CX=JSON.parse(localStorage.getItem("vcx")||"{}")}catch(e){}
+const sv=()=>{try{localStorage.setItem("vcx",JSON.stringify(CX))}catch(e){}};
+const weak=()=>RM.matches||CX.low===1||(CX.low===undefined&&((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||4)<=2));
+const isC=()=>H.dataset.th=="cosmos";
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const MSG=["سیگنال ناشناخته‌ای از اعماق فضا دریافت شد.","فرمانده، یک ایستگاه جدید شناسایی شد.","به محدوده فضایی ROYAL خوش آمدید.","یک پیام از کهکشان برای شما ارسال شده است.","ارتباط با پایگاه مرکزی برقرار شد.","یک مسافر ناشناس وارد مدار شده است.","مدار پایدار است؛ مسیر امن است.","یک سحابی جدید در برد حسگرها ظاهر شد."];
+const ALM=["سلام زمینی!","فقط عبور می‌کردم.","ارتباط برقرار است."];
+const SHIP='<svg viewBox="0 0 120 52"><defs><linearGradient id="csh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f3ff"/><stop offset=".5" stop-color="#8a97c4"/><stop offset="1" stop-color="#2b3160"/></linearGradient><radialGradient id="csd" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#c9fbff" stop-opacity=".95"/><stop offset="1" stop-color="#2a8cff" stop-opacity=".55"/></radialGradient></defs><ellipse cx="60" cy="30" rx="56" ry="13" fill="url(#csh)"/><ellipse cx="60" cy="27" rx="56" ry="9" fill="#fff" fill-opacity=".14"/><path d="M38 26c2-16 42-16 44 0z" fill="url(#csd)" stroke="#9defff" stroke-opacity=".6"/><g fill="#35e0ff"><circle cx="22" cy="33" r="2"/><circle cx="40" cy="38" r="2"/><circle cx="60" cy="40" r="2.2"/><circle cx="80" cy="38" r="2"/><circle cx="98" cy="33" r="2"/></g><path d="M48 42h24l8 10H40z" fill="#35e0ff" fill-opacity=".18"/></svg>';
+const ALN='<svg viewBox="0 0 60 70"><defs><radialGradient id="cag" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#d4ffee"/><stop offset=".6" stop-color="#7fdcc0"/><stop offset="1" stop-color="#2e8f86"/></radialGradient></defs><path d="M30 4C12 4 5 22 10 40c3 12 12 24 20 24s17-12 20-24C55 22 48 4 30 4z" fill="url(#cag)"/><path d="M11 30c6-4 12 0 16 8-4 6-14 4-16-8zM49 30c-6-4-12 0-16 8 4 6 14 4 16-8z" fill="#06101c"/><circle cx="19" cy="34" r="2" fill="#fff" fill-opacity=".8"/><circle cx="41" cy="34" r="2" fill="#fff" fill-opacity=".8"/><path d="M25 52q5 3 10 0" stroke="#145a58" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
+let bg,fx,tm,busy=0,intro=0,last=-1,AC;
+function mk(){if(bg)return;bg=document.createElement("div");bg.id="cosmos";bg.innerHTML='<i class="st"></i><i class="st s2"></i><i class="pl"></i><i class="mn"></i>';document.body.prepend(bg);fx=document.createElement("div");fx.id="cfx";document.body.append(fx)}
+function snd(k){if(!CX.snd||(typeof R!="undefined"&&R))return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const f={ship:[180,520,.5],msg:[660,990,.18],tab:[420,640,.1],pnl:[300,500,.12]}[k],o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type="sine";o.frequency.setValueAtTime(f[0],t);o.frequency.exponentialRampToValueAtTime(f[1],t+f[2]);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.04,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+f[2]+.1);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+f[2]+.15)}catch(e){}}
+function add(cls,html,st){const e=document.createElement("div");e.className=cls;if(html)e.innerHTML=html;if(st)e.style.cssText=st;fx.append(e);return e}
+function fin(e,a,cb){const f=()=>{e.remove();cb&&cb()};a.onfinish=f;a.oncancel=f}
+function ship(msg,cb){const vw=innerWidth,d=msg?(weak()?7000:9500):(weak()?5000:6500),e=add("cship",SHIP,"top:"+rnd(8,msg?16:26)+"vh"+(msg?"":";width:"+rnd(52,70)+"px;margin-left:-30px")),half=vw/2+110,dir=Math.random()<.5?1:-1;
+ if(!msg)e.style.opacity=.85;snd("ship");
+ if(msg){let m;do{m=Math.random()*MSG.length|0}while(m==last);last=m;const h=document.createElement("div");h.className="cholo";h.innerHTML="<b>ROYAL</b>"+MSG[m];e.append(h);h.animate({opacity:[0,0,1,1,0,0]},{duration:d,offsets:[0,.33,.4,.64,.7,1]});setTimeout(()=>snd("msg"),d*.38)}
+ const a=e.animate(msg?{transform:["translateX("+-dir*half+"px)","translateX(0)","translateX(0)","translateX("+dir*half+"px)"],offset:[0,.35,.68,1]}:{transform:["translateX("+-dir*half+"px)","translateX("+dir*half+"px)"]},{duration:d,easing:"ease-in-out"});fin(e,a,cb)}
+function meteors(cb){const n=weak()?1:3;let k=0;for(let i=0;i<n;i++){const e=add("cmet","","left:"+rnd(35,95)+"vw;top:"+rnd(2,35)+"vh");const a=e.animate({transform:["rotate(150deg) translateX(0)","rotate(150deg) translateX(520px)"],opacity:[0,1,0]},{duration:rnd(800,1200),delay:i*rnd(250,500),easing:"ease-in"});fin(e,a,()=>{if(++k==n)cb()})}}
+function alien(cb){const m=Math.random()<.5,e=add("cal",ALN+(m?"<em>"+ALM[Math.random()*3|0]+"</em>":""));const a=e.animate({transform:["translateX(70px) rotate(8deg)","translateX(0) rotate(-4deg)","translateX(0) rotate(-4deg)","translateX(70px) rotate(8deg)"],offset:[0,.2,.8,1]},{duration:3400,easing:"ease-in-out"});fin(e,a,cb)}
+function planet(cb){const p=bg.querySelector(".pl");p.classList.add("pu");setTimeout(()=>{p.classList.remove("pu");cb()},2700)}
+function signal(cb){const e=add("csg","سیگنال ناشناخته دریافت شد");snd("msg");const a=e.animate({opacity:[0,1,1,0]},{duration:3200,offsets:[0,.12,.8,1]});fin(e,a,cb)}
+function flash(cb){const e=add("cfl","","left:"+rnd(10,85)+"vw;top:"+rnd(6,50)+"vh");const a=e.animate({opacity:[0,.8,0],transform:["scale(.2)","scale(1)","scale(1.6)"]},{duration:1300});fin(e,a,cb)}
+function wave(){if(weak())return;const e=add("cwv");snd("tab");const a=e.animate({opacity:[.7,0],transform:["scale(.1)","scale(1.6)"]},{duration:800,easing:"ease-out"});fin(e,a)}
+function evt(){const r=Math.random(),w=weak(),d=()=>{busy=0};busy=1;
+ if(r<.4)ship(1,d);else if(r<.55)ship(0,d);else if(r<.7)meteors(d);else if(r<.8&&!w)alien(d);else if(r<.88)planet(d);else if(r<.95)signal(d);else flash(d)}
+function sched(first){clearTimeout(tm);if(!isC())return;const w=weak();tm=setTimeout(()=>{if(!document.hidden&&!busy&&!intro&&isC())evt();sched()},first?9000:(w?70000:26000)+Math.random()*(w?60000:34000))}
+function playIntro(){if(RM.matches||intro)return;intro=1;const o=document.createElement("div");o.id="cintro";o.innerHTML='<div class="ci-s"></div><div class="ci-l"><b>ROYAL</b><span>COSMOS</span></div><div class="ci-k">برای رد کردن لمس کنید</div>';document.body.append(o);
+ const S=o.querySelector(".ci-s"),Lg=o.querySelector(".ci-l");let done=0;const end=()=>{if(done)return;done=1;intro=0;const a=o.animate({opacity:[1,0]},{duration:350});a.onfinish=()=>o.remove();setTimeout(()=>o.remove(),600);sched(1)};o.onclick=end;
+ S.animate({opacity:[0,1]},{duration:700,delay:300,fill:"forwards"});
+ const sh=document.createElement("div");sh.className="cship";sh.style.cssText="top:38%;opacity:0";sh.innerHTML=SHIP;o.append(sh);sh.animate({transform:["translateX(-70vw)","translateX(70vw)"],opacity:[1,1]},{duration:1300,delay:700,fill:"both",easing:"ease-in-out"});snd("ship");
+ const w=document.createElement("div");w.className="cwv";w.style.top="50%";o.append(w);w.animate({opacity:[.8,0],transform:["scale(.1)","scale(2)"]},{duration:1000,delay:1500,fill:"both",easing:"ease-out"});
+ Lg.animate({opacity:[0,1,1],transform:["scale(.9)","scale(1)","scale(1.03)"],offset:[0,.3,1]},{duration:1000,delay:1700,fill:"forwards"});
+ setTimeout(end,3000)}
+function apply(old){const c=isC();H.classList.toggle("cl",weak());if(c){mk();if(old!==undefined&&old!="cosmos"&&old!==null)playIntro();else sched(1)}else{clearTimeout(tm);busy=0;if(fx)fx.innerHTML="";const i=document.getElementById("cintro");if(i)i.remove();intro=0}}
+new MutationObserver(m=>apply(m[0].oldValue)).observe(H,{attributes:true,attributeFilter:["data-th"],attributeOldValue:true});
+document.addEventListener("visibilitychange",()=>H.classList.toggle("cz",document.hidden));
+const g0=window.go;if(typeof g0=="function")window.go=function(t){g0.apply(this,arguments);if(isC()){wave();if(t=="game"&&!weak()&&!busy&&Math.random()<.35){busy=1;setTimeout(()=>alien(()=>{busy=0}),700)}}};
+window.cosT=function(k){if(k=="snd")CX.snd=CX.snd?0:1;else CX.low=weak()?0:1;sv();H.classList.toggle("cl",weak());const w=document.getElementById("thw");if(w&&typeof thHtml=="function")w.innerHTML=thHtml()};
+window.cosUI=function(){const r=(l,on,k)=>`<div class="li"><span>${l}</span><div class="tg ${on?"on":""}" onclick="cosT('${k}')"></div></div>`;return `<div style="margin-top:10px">${r("صداهای فضایی",CX.snd,"snd")}${r("حالت کم‌مصرف",weak(),"low")}</div>`};
+apply();
+})();
+</script><!-- ROYAL: واترمارک هویتی (ماژول مستقل؛ حذف همین بلوک کل قابلیت را برمی‌دارد) -->
+<script id="royal-wm-js">
+(function(){
+try{
+if(window.__royalWM)return;window.__royalWM=1;
+var ID="royal-wm",el=null,uid="",ob=null;
+/* شناسه فقط از Telegram WebApp خوانده می‌شود؛ بدون initData معتبر چیزی ساخته نمی‌شود */
+function readUid(){try{var W=window.Telegram&&Telegram.WebApp;if(!W||!W.initData)return"";var u=W.initDataUnsafe&&W.initDataUnsafe.user;return(u&&u.id&&/^\d{3,15}$/.test(String(u.id)))?String(u.id):""}catch(e){return""}}
+function svg(id){var s="<svg xmlns='http://www.w3.org/2000/svg' width='270' height='170'><g font-family='monospace' font-size='12' text-anchor='middle' fill='rgb(127,127,127)' fill-opacity='.36' stroke='rgb(255,255,255)' stroke-opacity='.10' stroke-width='.4' paint-order='stroke'>"
++"<text transform='translate(68 48) rotate(-24)'>ROYAL</text><text transform='translate(68 64) rotate(-24)'>"+id+"</text>"
++"<text transform='translate(203 133) rotate(-24)'>ROYAL</text><text transform='translate(203 149) rotate(-24)'>"+id+"</text></g></svg>";
+return"url(\"data:image/svg+xml;utf8,"+encodeURIComponent(s)+"\")"}
+function css(e){e.style.cssText="position:fixed!important;inset:0!important;width:100%!important;height:100%!important;pointer-events:none!important;z-index:2147483647!important;display:block!important;visibility:visible!important;opacity:1!important;margin:0!important;padding:0!important;border:0!important;transform:none!important;mix-blend-mode:normal!important;-webkit-user-select:none!important;user-select:none!important;background-repeat:repeat!important;background-size:270px 170px!important;background-image:"+svg(uid)+"!important"}
+function host(){var f=document.fullscreenElement||document.webkitFullscreenElement;return(f&&!/^(IFRAME|VIDEO|AUDIO|CANVAS|IMG)$/.test(f.tagName))?f:document.body}
+function mount(){if(!uid||!document.body)return;if(!el){el=document.createElement("div");el.id=ID;el.setAttribute("aria-hidden","true");el.setAttribute("role","presentation")}
+css(el);var h=host();if(el.parentNode!==h)h.appendChild(el);else if(h.lastChild!==el&&h===document.body&&!document.fullscreenElement)h.appendChild(el)}
+function shift(){if(!el)return;var x=Math.floor(Math.random()*270),y=Math.floor(Math.random()*170);el.style.setProperty("background-position",x+"px "+y+"px","important")}
+function guard(){if(ob)return;ob=new MutationObserver(function(){if(!uid)return;var bad=!el||!el.isConnected||el.getAttribute("style")==null||el.style.display!="block"||el.style.opacity!="1"||el.style.visibility!="visible";if(bad)mount()});
+ob.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:["style","class","hidden"]})}
+function start(){var n=readUid();if(!n)return false;uid=n;mount();shift();guard();return true}
+var tries=0,iv=setInterval(function(){if(start()||++tries>60)clearInterval(iv)},500);
+document.addEventListener("fullscreenchange",mount);document.addEventListener("webkitfullscreenchange",mount);
+document.addEventListener("visibilitychange",function(){if(!document.hidden){if(!uid)start();else{mount();shift()}}});
+setInterval(function(){if(uid){mount();shift()}},60000);
+window.addEventListener("pageshow",function(){if(uid)mount()});
+}catch(e){try{console.warn("[royal-wm]",e)}catch(x){}}
+})();
+</script>
+</body></html>
