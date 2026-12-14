@@ -625,16 +625,26 @@ html[data-th=cosmos] #cintro{display:block;position:fixed;inset:0;z-index:99999;
 #bh.on{--c:#f0c24d!important;background:#33250b!important;border-color:#f0c24d!important;box-shadow:0 0 7px #e9b83d66!important}
 #bh.on svg{stroke:#ffd45a!important}
 
-/* Mic: flat blue with white 45-degree mute slash; active state uses a green-to-blue gradient. No frame or neon ring. */
-#bm{width:88px;height:88px;background:linear-gradient(145deg,#2196ff 0%,#0878f5 100%)!important;border:0!important;outline:0!important;color:#fff!important;box-shadow:none!important}
-#bm svg{width:40px!important;height:40px!important;stroke:#fff!important;stroke-width:2.2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+/* Telegram-like microphone: clean button, soft neon in both states, live pulse while speaking. */
+#bm{isolation:isolate;overflow:visible;width:88px;height:88px;background:linear-gradient(145deg,#2196ff 0%,#0878f5 100%)!important;border:0!important;outline:0!important;color:#fff!important;box-shadow:0 0 9px #168bff99,0 0 22px #168bff55!important;transition:background .22s ease,box-shadow .22s ease,transform .22s ease!important}
+#bm svg{position:relative;z-index:2;width:40px!important;height:40px!important;stroke:#fff!important;stroke-width:2.2!important;stroke-linecap:round!important;stroke-linejoin:round!important;filter:drop-shadow(0 0 2px #ffffff55)}
 #bm .slash{display:none;stroke:#fff!important;stroke-width:2.7!important;stroke-linecap:round!important}
 #bm.off .slash{display:block}
-#bm.on{background:linear-gradient(135deg,#2ddd68 0%,#12c6a5 54%,#168cff 100%)!important;border:0!important;outline:0!important;color:#fff!important;box-shadow:none!important}
+#bm.on{background:linear-gradient(135deg,#2ddd68 0%,#12c6a5 54%,#168cff 100%)!important;border:0!important;outline:0!important;color:#fff!important;box-shadow:0 0 10px #22e987aa,0 0 24px #16dba477,0 0 38px #168cff44!important}
 #bm.on svg{stroke:#fff!important}
 #bm.on .slash{display:none!important}
-#bm::before,#bm::after,#bm.talk::before,#bm.talk::after{display:none!important;animation:none!important;content:none!important}
-#bm.talk{animation:none!important}
+#bm::before,#bm::after{content:""!important;position:absolute!important;inset:-5px!important;z-index:0!important;display:block!important;border-radius:50%!important;pointer-events:none!important;opacity:.62!important;transform:scale(1)!important;mask:none!important;-webkit-mask:none!important;background:transparent!important;}
+#bm::before{border:2px solid #45aaff!important;box-shadow:0 0 9px #168bff99,inset 0 0 8px #168bff33!important;animation:royalMicHalo 2.5s ease-out infinite!important}
+#bm::after{inset:-10px!important;border:1px solid #45aaff88!important;box-shadow:0 0 13px #168bff55!important;animation:royalMicHalo 2.5s ease-out infinite .8s!important}
+#bm.on::before{border-color:#35f09a!important;box-shadow:0 0 10px #22e987bb,inset 0 0 9px #22e98744!important}
+#bm.on::after{border-color:#40d9d9aa!important;box-shadow:0 0 15px #12c6a577!important}
+#bm.talk{animation:royalMicSpeak 1.05s ease-in-out infinite!important;box-shadow:0 0 13px #22e987cc,0 0 30px #12c6a599,0 0 46px #168cff66!important}
+#bm.talk::before{animation:royalMicTalk 1.05s ease-out infinite!important;opacity:.95!important}
+#bm.talk::after{animation:royalMicTalk 1.05s ease-out infinite .35s!important;opacity:.8!important}
+@keyframes royalMicHalo{0%,100%{opacity:.35}50%{opacity:.8}}
+@keyframes royalMicTalk{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.22);opacity:0}}
+@keyframes royalMicSpeak{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+@media(prefers-reduced-motion:reduce){#bm,#bm::before,#bm::after{animation:none!important;transition:none!important}}
 
 /* Composer: one button toggles between close-chat and send; preserve the existing field style */
 #cb{display:flex;align-items:center;gap:8px}
