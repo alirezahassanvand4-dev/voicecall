@@ -626,7 +626,7 @@ html[data-th=cosmos] #cintro{display:block;position:fixed;inset:0;z-index:99999;
 #bh.on svg{stroke:#ffd45a!important}
 
 /* Telegram-like microphone: clean button, soft neon in both states, live pulse while speaking. */
-#bm{isolation:isolate;overflow:visible;width:88px;height:88px;background:linear-gradient(145deg,#2196ff 0%,#0878f5 100%)!important;border:0!important;outline:0!important;color:#fff!important;box-shadow:0 0 9px #168bff99,0 0 22px #168bff55!important;transform:none!important;transition:background .22s ease,box-shadow .22s ease!important}
+#bm{left:50%!important;right:auto!important;bottom:8px!important;transform:translateX(-50%)!important;isolation:isolate;overflow:visible;width:88px;height:88px;background:linear-gradient(145deg,#2196ff 0%,#0878f5 100%)!important;border:0!important;outline:0!important;color:#fff!important;box-shadow:0 0 9px #168bff99,0 0 22px #168bff55!important;transition:background .22s ease,box-shadow .22s ease!important}
 #bm svg{position:relative;z-index:2;width:40px!important;height:40px!important;stroke:#fff!important;stroke-width:2.2!important;stroke-linecap:round!important;stroke-linejoin:round!important;filter:drop-shadow(0 0 2px #ffffff55);transform:none!important;animation:none!important}
 #bm .slash{display:none;stroke:#fff!important;stroke-width:2.7!important;stroke-linecap:round!important}
 #bm.off .slash{display:block}
@@ -919,15 +919,21 @@ async function mic(on){
  if(R.micBusy)return;
  R.micBusy=1;
  try{
-  if(R.lk){await R.lk.localParticipant.setMicrophoneEnabled(on,{noiseSuppression:R.ns,echoCancellation:!R.hp,autoGainControl:false})}
-  else if(on){
+  if(R.lk){
+   await R.lk.localParticipant.setMicrophoneEnabled(on,{noiseSuppression:R.ns,echoCancellation:!R.hp,autoGainControl:false});
+   R.lkMicEnabled=on;
+  }else if(CONFIG.LIVEKIT_URL){
+   // Keep the user's choice while LiveKit connects; only connectLK requests the mic once.
+   R.mic=on;me().muted=!on;$("#bm").classList.toggle("on",on);$("#bm").classList.toggle("off",!on);drawMem();
+   if(on)toast("میکروفون پس از اتصال صدا فعال می‌شود");
+   return;
+  }else if(on){
    const tracks=R.stream&&R.stream.getAudioTracks?R.stream.getAudioTracks():[];
    if(!tracks.length||tracks.every(t=>t.readyState==="ended"))R.stream=await navigator.mediaDevices.getUserMedia({audio:{noiseSuppression:R.ns,echoCancellation:!R.hp,autoGainControl:false}});
    R.stream.getAudioTracks().forEach(t=>t.enabled=true);
   }else if(R.stream){R.stream.getAudioTracks().forEach(t=>t.enabled=false)}
   if(on&&me().forceMute)return;
   R.mic=on;me().muted=!on;$("#bm").classList.toggle("on",on);$("#bm").classList.toggle("off",!on);drawMem();
-  if(!R.lk&&on)toast("برای شنیده‌شدن، LiveKit را وصل کنید");
  }catch(e){toast("دسترسی به میکروفون ممکن نشد")}
  finally{R.micBusy=0}
 }
@@ -1112,7 +1118,7 @@ function loadLK(){return new Promise((ok,no)=>{if(window.LivekitClient)return ok
 const mdOf=p=>{try{return JSON.parse(p.metadata||"{}")}catch(e){return{}}};
 async function connectLK(){
  try{
-  if(R.lk){try{R.lk.disconnect()}catch(e){}R.lk=null}
+  if(R.lk){try{R.lk.disconnect()}catch(e){}R.lk=null}R.lkMicEnabled=false;
   await loadLK();const L=window.LivekitClient;
   let t;try{t=await RY.api("token",{room:R.id,name:S.name,identity:S.id,host:!!R.host})}catch(e){RY.fail(e);return}if(!R)return;if(!t.token)throw new Error("توکن خالی");R.role=t.role||"member";{const m0=me();if(m0)m0.role=R.role}R.hosting=!!t.hosting;RY.beatStart();drawMem();
   const room=new L.Room({adaptiveStream:true,dynacast:true,audioCaptureDefaults:{noiseSuppression:true,echoCancellation:true}});
@@ -1155,7 +1161,7 @@ async function connectLK(){
    else if(mdOf(p).role=="owner"&&d.t=="admin"){const m=R.M.get(d.id);if(m){m.role="admin";drawMem()}}
    else if(adm&&d.t=="end")exit();
   });
-  R.thumb=await thumb();await room.connect(CONFIG.LIVEKIT_URL,t.token);R.lk=room;bc({t:"prof",p:R.thumb});room.startAudio().catch(()=>{});if(R.mic)room.localParticipant.setMicrophoneEnabled(true,{noiseSuppression:R.ns,echoCancellation:!R.hp,autoGainControl:false}).catch(()=>{});room.remoteParticipants.forEach(add);{const mm=me();if(mm)mm.q=room.localParticipant.connectionQuality||"unknown";drawMem()}
+  R.thumb=await thumb();await room.connect(CONFIG.LIVEKIT_URL,t.token);R.lk=room;bc({t:"prof",p:R.thumb});room.startAudio().catch(()=>{});if(R.mic&&!R.lkMicEnabled){room.localParticipant.setMicrophoneEnabled(true,{noiseSuppression:R.ns,echoCancellation:!R.hp,autoGainControl:false}).then(()=>{if(R)R.lkMicEnabled=true}).catch(()=>{if(R){R.mic=false;const b=$("#bm");if(b){b.classList.remove("on");b.classList.add("off")}}})}room.remoteParticipants.forEach(add);{const mm=me();if(mm)mm.q=room.localParticipant.connectionQuality||"unknown";drawMem()}
  }catch(e){toast("اتصال LiveKit برقرار نشد: "+(e.message||""))}
 }
 /* ---- نام برنامه، تم‌ها، صف ---- */
