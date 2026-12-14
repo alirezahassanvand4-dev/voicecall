@@ -606,6 +606,35 @@ html[data-th=cosmos] #cintro{display:block;position:fixed;inset:0;z-index:99999;
 #cintro .ci-l b{font-size:44px;letter-spacing:12px;padding-left:12px;color:#fff;text-shadow:0 0 18px #35e0ff,0 0 44px #7b5cff}
 #cintro .ci-l span{font-size:15px;letter-spacing:14px;padding-left:14px;color:#9defff;margin-top:6px}
 #cintro .ci-k{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;font-size:11px;color:#8fa3d6aa}
+
+/* ===== ROYAL COSMOS: performance + clean controls ===== */
+html[data-th=cosmos] #room{background:#04040f!important}
+html[data-th=cosmos] #cosmos .neb,
+html[data-th=cosmos] #cosmos .dust{display:none!important}
+html[data-th=cosmos] #cosmos .st{opacity:.62;background-image:radial-gradient(circle,#fff .8px,transparent 1.35px),radial-gradient(circle,#b9dfff .65px,transparent 1.2px);background-size:113px 97px,173px 149px;background-position:0 0,31px 47px;filter:none!important;animation:none!important}
+html[data-th=cosmos] #cosmos .pl{box-shadow:inset -4vmin -2vmin 6vmin #000c,0 0 22px #416caa22;filter:none!important;animation:none!important}
+html[data-th=cosmos] #cosmos .mn{box-shadow:inset -10px -7px 14px #000b,0 0 12px #8bbaff20}
+html[data-th=cosmos] #cfx{contain:layout paint style}
+html[data-th=cosmos] .cship{filter:none!important;will-change:transform;transform-origin:50% 50%}
+html[data-th=cosmos] .cship svg{filter:none!important}
+html[data-th=cosmos] .cholo{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#101a2bf5!important;border:1px solid #52647b!important;box-shadow:0 6px 16px #0008!important;color:#eaf1f8!important;clip-path:none!important}
+html[data-th=cosmos] .cholo::before{background:linear-gradient(90deg,transparent,#a7b9cc,transparent)!important;opacity:.55!important}
+html[data-th=cosmos] .cholo b{color:#c7d8eb!important;text-shadow:none!important}
+html[data-th=cosmos] .cholo-kicker,html[data-th=cosmos] .cholo-foot{color:#9cacbf!important}
+/* تنظیمات به شکل ردیف‌های ساده با جداکننده؛ نه کارت‌های مستطیلیِ نورانی */
+html[data-th=cosmos] .sheet{background:#080d18f7!important;border:1px solid #29364a!important;box-shadow:0 10px 26px #0009!important}
+html[data-th=cosmos] .li{background:transparent!important;border:0!important;border-bottom:1px solid #253044!important;border-radius:0!important;box-shadow:none!important;padding:13px 4px!important}
+html[data-th=cosmos] .thb{background:#101827!important;border:1px solid #334156!important;box-shadow:none!important;color:#dce6f2!important;border-radius:10px!important}
+html[data-th=cosmos] .thb.on{background:#172334!important;border-color:#8ca3bd!important;box-shadow:inset 0 0 0 1px #8ca3bd22!important}
+html[data-th=cosmos] .tg{background:#293445!important;box-shadow:none!important}
+html[data-th=cosmos] .tg.on{background:#8499b2!important}
+/* دکمه ایجاد اتاق بدون حلقه‌ی چرخان و بدون نور بنفش/فیروزه‌ای ثابت */
+#fab::before{display:none!important;content:none!important}
+html[data-th=cosmos] #fab,html[data-th=cosmos] .fab{background:#26364a!important;color:#f0f4f8!important;border:1px solid #60758e!important;box-shadow:0 5px 14px #0008!important}
+html[data-th=cosmos] #fab svg,html[data-th=cosmos] .fab svg{stroke:#f0f4f8!important}
+/* حذف تاری سنگین از نوارها و کنترل‌ها در گوشی‌های ضعیف‌تر */
+html[data-th=cosmos] nav,html[data-th=cosmos] .sheet{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
 </style></head><body><div id="app"><header id="hd"></header><main id="main"></main>
 <button class="fab" id="fab" onclick="askCreate()"><svg viewBox="0 0 24 24"><rect x="8.4" y="4.6" width="7.2" height="10.2" rx="3.6"/><path d="M5.2 11.6a6.8 6.8 0 0 0 13.6 0M12 18.4v2.8M9.2 21.2h5.6"/><path d="M19.4 2.4v4.4M17.2 4.6h4.4"/></svg>ایجاد اتاق</button>
 <nav id="nav"></nav></div><div id="room" hidden></div><section id="gnFrame" class="gn-frame"><div class="gn-framebar"><b>مافیا رویال</b><button onclick="closeMafia()" aria-label="بستن">×</button></div><iframe id="gnGameFrame" title="مافیا رویال" allow="microphone; camera; autoplay; fullscreen; clipboard-write; clipboard-read" allowfullscreen></iframe></section>
@@ -1976,18 +2005,22 @@ function snd(k){if(!CX.snd||(typeof R!="undefined"&&R))return;try{AC=AC||new(win
 function add(cls,html,st){const e=document.createElement("div");e.className=cls;if(html)e.innerHTML=html;if(st)e.style.cssText=st;fx.append(e);return e}
 function fin(e,a,cb){const f=()=>{e.remove();cb&&cb()};a.onfinish=f;a.oncancel=f}
 function ship(msg,cb){
- const vw=innerWidth,small=weak(),d=msg?(small?8200:11200):(small?6200:8200);
- const lane=rnd(10,36),shipW=rnd(132,174),e=add("cship",SHIP,"top:"+lane+"vh;width:"+shipW+"px;margin-left:-"+(shipW/2)+"px");
- const half=vw/2+190,dir=Math.random()<.5?1:-1,tilt=dir>0?2:-2;
- e.style.opacity=msg?"1":".9";e.style.setProperty("--flight-tilt",tilt+"deg");snd("ship");
- if(msg){let m;do{m=Math.random()*MSG.length|0}while(m===last);last=m;
+ const vw=Math.max(320,innerWidth),small=weak(),d=small?6400:7600;
+ const lane=rnd(18,66),shipW=small?112:126,fromLeft=Math.random()<.5;
+ const e=add("cship",SHIP,"top:"+lane+"vh;width:"+shipW+"px;left:0;margin-left:0;opacity:0");e.style.setProperty("width",shipW+"px","important");
+ if(!fromLeft){const svg=e.querySelector("svg");if(svg)svg.style.transform="scaleX(-1)"}
+ snd("ship");
+ if(msg){
+  let m;do{m=Math.random()*MSG.length|0}while(m===last);last=m;
   const h=document.createElement("div");h.className="cholo";
   h.innerHTML='<span class="cholo-kicker"><i></i> پیام دریافتی · ROYAL NETWORK</span><b>ROYAL</b><span class="cholo-text">'+MSG[m]+'</span><span class="cholo-foot">SECURE TRANSMISSION <i>✦</i></span>';
-  e.append(h);h.animate({opacity:[0,0,1,1,0,0],transform:["translate(-50%,-5px)","translate(-50%,-5px)","translate(-50%,0)","translate(-50%,0)","translate(-50%,4px)","translate(-50%,4px)"]},{duration:d,offsets:[0,.28,.36,.68,.76,1]});
-  setTimeout(()=>snd("msg"),d*.36);
+  h.style.cssText='position:absolute;width:min(235px,72vw);margin:0;transform:none;'+(fromLeft?'left:calc(100% - 20px);right:auto;':'right:calc(100% - 20px);left:auto;')+(lane>55?'bottom:calc(100% + 7px);top:auto;':'top:calc(100% + 7px);bottom:auto;');
+  e.append(h);
+  h.animate([{opacity:0,transform:"translateY(4px)",offset:0},{opacity:0,transform:"translateY(4px)",offset:.17},{opacity:1,transform:"translateY(0)",offset:.28},{opacity:1,transform:"translateY(0)",offset:.72},{opacity:0,transform:"translateY(3px)",offset:1}],{duration:d,easing:"ease-in-out"});
+  setTimeout(()=>{if(isC()&&!document.hidden)snd("msg")},d*.28);
  }
- const from=-dir*half,to=dir*half;
- const a=e.animate({transform:[`translate3d(${from}px,0,0) rotate(${tilt}deg)`,`translate3d(${from*.34}px,-7px,0) rotate(${tilt*.45}deg)`,`translate3d(${to*.34}px,5px,0) rotate(${tilt*.45}deg)`,`translate3d(${to}px,0,0) rotate(${tilt}deg)`]},{duration:d,easing:"cubic-bezier(.42,0,.58,1)"});
+ const from=fromLeft?-shipW-3:vw+3,to=fromLeft?-shipW+43:vw-43;
+ const a=e.animate([{transform:`translate3d(${from}px,0,0)`,opacity:0,offset:0},{transform:`translate3d(${to}px,0,0)`,opacity:1,offset:.2},{transform:`translate3d(${to}px,0,0)`,opacity:1,offset:.76},{transform:`translate3d(${from}px,0,0)`,opacity:0,offset:1}],{duration:d,easing:"ease-in-out"});
  fin(e,a,cb)
 }
 function meteors(cb){const n=weak()?1:3;let k=0;for(let i=0;i<n;i++){const e=add("cmet","","left:"+rnd(35,95)+"vw;top:"+rnd(2,35)+"vh");const a=e.animate({transform:["rotate(150deg) translateX(0)","rotate(150deg) translateX(520px)"],opacity:[0,1,0]},{duration:rnd(800,1200),delay:i*rnd(250,500),easing:"ease-in"});fin(e,a,()=>{if(++k==n)cb()})}}
@@ -1996,9 +2029,8 @@ function planet(cb){const p=bg.querySelector(".pl");p.classList.add("pu");setTim
 function signal(cb){const e=add("csg","سیگنال ناشناخته دریافت شد");snd("msg");const a=e.animate({opacity:[0,1,1,0]},{duration:3200,offsets:[0,.12,.8,1]});fin(e,a,cb)}
 function flash(cb){const e=add("cfl","","left:"+rnd(10,85)+"vw;top:"+rnd(6,50)+"vh");const a=e.animate({opacity:[0,.8,0],transform:["scale(.2)","scale(1)","scale(1.6)"]},{duration:1300});fin(e,a,cb)}
 function wave(){if(weak())return;const e=add("cwv");snd("tab");const a=e.animate({opacity:[.7,0],transform:["scale(.1)","scale(1.6)"]},{duration:800,easing:"ease-out"});fin(e,a)}
-function evt(){const r=Math.random(),w=weak(),d=()=>{busy=0};busy=1;
- if(r<.4)ship(1,d);else if(r<.55)ship(0,d);else if(r<.7)meteors(d);else if(r<.8&&!w)alien(d);else if(r<.88)planet(d);else if(r<.95)signal(d);else flash(d)}
-function sched(first){clearTimeout(tm);if(!isC())return;const w=weak();tm=setTimeout(()=>{if(!document.hidden&&!busy&&!intro&&isC())evt();sched()},first?9000:(w?70000:26000)+Math.random()*(w?60000:34000))}
+function evt(){if(!isC()||document.hidden||busy)return;busy=1;ship(1,()=>{busy=0})}
+function sched(first){clearTimeout(tm);if(!isC())return;const w=weak();tm=setTimeout(()=>{if(!document.hidden&&!busy&&!intro&&isC())evt();sched()},first?45000:(w?180000:135000)+Math.random()*(w?90000:105000))}
 function playIntro(){if(RM.matches||intro)return;intro=1;const o=document.createElement("div");o.id="cintro";o.innerHTML='<div class="ci-s"></div><div class="ci-l"><b>ROYAL</b><span>COSMOS</span></div><div class="ci-k">برای رد کردن لمس کنید</div>';document.body.append(o);
  const S=o.querySelector(".ci-s"),Lg=o.querySelector(".ci-l");let done=0;const end=()=>{if(done)return;done=1;intro=0;const a=o.animate({opacity:[1,0]},{duration:350});a.onfinish=()=>o.remove();setTimeout(()=>o.remove(),600);sched(1)};o.onclick=end;
  S.animate({opacity:[0,1]},{duration:700,delay:300,fill:"forwards"});
@@ -2009,7 +2041,7 @@ function playIntro(){if(RM.matches||intro)return;intro=1;const o=document.create
 function apply(old){const c=isC();H.classList.toggle("cl",weak());if(c){mk();if(old!==undefined&&old!="cosmos"&&old!==null)playIntro();else sched(1)}else{clearTimeout(tm);busy=0;if(fx)fx.innerHTML="";const i=document.getElementById("cintro");if(i)i.remove();intro=0}}
 new MutationObserver(m=>apply(m[0].oldValue)).observe(H,{attributes:true,attributeFilter:["data-th"],attributeOldValue:true});
 document.addEventListener("visibilitychange",()=>H.classList.toggle("cz",document.hidden));
-const g0=window.go;if(typeof g0=="function")window.go=function(t){g0.apply(this,arguments);if(isC()){wave();if(t=="game"&&!weak()&&!busy&&Math.random()<.35){busy=1;setTimeout(()=>alien(()=>{busy=0}),700)}}};
+/* ناوبری بدون افکت اضافه اجرا می‌شود تا جابه‌جایی بین بخش‌ها سبک بماند. */
 window.cosT=function(k){if(k=="snd")CX.snd=CX.snd?0:1;else CX.low=weak()?0:1;sv();H.classList.toggle("cl",weak());const w=document.getElementById("thw");if(w&&typeof thHtml=="function")w.innerHTML=thHtml()};
 window.cosUI=function(){const r=(l,on,k)=>`<div class="li"><span>${l}</span><div class="tg ${on?"on":""}" onclick="cosT('${k}')"></div></div>`;return `<div style="margin-top:10px">${r("صداهای فضایی",CX.snd,"snd")}${r("حالت کم‌مصرف",weak(),"low")}</div>`};
 apply();
