@@ -40,7 +40,7 @@ nav svg{width:30px;height:30px;fill:currentColor}
 .toast{position:fixed;bottom:100px;inset-inline:20px;margin:auto;max-width:340px;background:#2b2b2b;padding:11px 14px;border-radius:12px;text-align:center;z-index:99;font-size:13px}
 .list{display:flex;flex-direction:column;gap:2px}.li{display:flex;align-items:center;justify-content:space-between;padding:12px 4px;border-bottom:1px solid #222}
 /* room */
-#room{position:fixed;inset:0;background:#000;z-index:20;display:flex;flex-direction:column;max-width:560px;margin:auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);height:100dvh;min-height:100%}
+#room{position:fixed;inset:0;background:#000;z-index:20;display:flex;flex-direction:column;max-width:560px;margin:auto;padding-top:env(safe-area-inset-top,0px)}
 #room.day{filter:invert(1) hue-rotate(180deg)}
 #mem{display:flex;gap:8px;overflow-x:auto;padding:10px;min-height:62px;flex:none}
 .chip{display:flex;align-items:center;gap:7px;background:#121212;border-radius:14px;padding:6px 9px;width:128px;flex:none;position:relative}
@@ -61,21 +61,7 @@ nav svg{width:30px;height:30px;fill:currentColor}
 #sb{margin:0 10px;flex:none;background:#121212;border-radius:14px;padding:6px;display:flex;flex-direction:column;gap:6px}
 #sb .top{display:flex;gap:6px;align-items:center}
 #sb input{background:#000;border-radius:11px;padding:8px 11px;font-size:13px}
-.mg{width:34px;height:34px;flex:none;border-radius:10px;background:#000;display:grid;place-items:center;position:relative}.mg svg{width:17px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
-.mg.ld svg{display:none}.mg.ld::after{content:"";width:15px;height:15px;border-radius:50%;border:2px solid #444;border-top-color:#fff;animation:spin .75s linear infinite}
-/* نتایج جستجوی یوتیوب */
-#sr{display:flex;flex-direction:column;gap:6px;max-height:210px;overflow-y:auto;padding-top:2px}
-#sr:empty{display:none}
-.srh{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--m);padding:0 2px}
-.srh button{font-size:12px;color:var(--t);padding:2px 6px;border-radius:7px;background:#222}
-.sri{display:flex;align-items:center;gap:8px;background:#0a0a0a;border:1px solid #242424;border-radius:11px;padding:6px;text-align:start;width:100%}
-.sri:active{transform:scale(.99)}
-.sri img{width:64px;height:36px;border-radius:7px;object-fit:cover;background:#1a1a1a;flex:none}
-.sri .srt{flex:1;min-width:0}
-.sri .srt b{display:block;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:auto}
-.sri .srt span{display:block;font-size:11px;color:var(--m);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sri .srp{flex:none;background:var(--a);color:#000;border-radius:8px;padding:4px 9px;font-size:11px;font-weight:700}
-.sr-msg{font-size:12px;color:#ffb4be;background:#2a1218;border:1px solid #ff546844;border-radius:10px;padding:8px 10px;line-height:1.7}
+.mg{width:34px;height:34px;flex:none;border-radius:10px;background:#000;display:grid;place-items:center}.mg svg{width:17px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
 .ppl{background:#161616;border-radius:14px;padding:10px;margin-bottom:6px}
 .ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .pc{background:#fff;color:#000;border-radius:10px;padding:1px 10px;font-size:12px;font-weight:700}
@@ -84,7 +70,7 @@ nav svg{width:30px;height:30px;fill:currentColor}
 .pp2 .av{width:40px;height:40px;font-size:15px}
 .pp2 span{max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pp2 i{position:absolute;top:-3px;inset-inline-end:6px}
-#bk{left:56px;bottom:calc(72px + env(safe-area-inset-bottom,0px));width:38px;height:38px;--c:#3d9bff}#bk svg{width:18px}
+#bk{left:56px;bottom:72px;width:38px;height:38px;--c:#3d9bff}#bk svg{width:18px}
 .mt{display:flex;gap:6px}.mt button{padding:6px 10px;border-radius:9px;background:#000;font-size:12px;color:var(--m)}.mt .on{color:var(--t);background:#2a2a2a}
 #mp{display:flex;align-items:center;gap:10px;padding:2px 4px}
 #mp .pp{width:36px;height:36px;border-radius:50%;border:1.5px solid #fff;display:grid;place-items:center;flex:none}
@@ -100,29 +86,29 @@ nav svg{width:30px;height:30px;fill:currentColor}
 #cams.multi .tile{width:calc(50% - 3px);height:22vh}
 .tile video{width:100%;height:100%;object-fit:cover}
 .tile span{position:absolute;bottom:4px;inset-inline-start:6px;font-size:11px;background:#000a;padding:2px 7px;border-radius:8px}
-#cams .tile.big{position:absolute;left:8px;right:8px;top:var(--bt);bottom:calc(130px + env(safe-area-inset-bottom,0px));width:auto;height:auto;z-index:5}
+#cams .tile.big{position:absolute;left:8px;right:8px;top:var(--bt);bottom:130px;width:auto;height:auto;z-index:5}
 .tile.big video{object-fit:contain}
 #fw:fullscreen,#fw.fsx{aspect-ratio:auto!important;border-radius:0!important}
 #lnd{display:none}#fw.fsx #lnd{display:inline-block}
 #fw.fsx.land{inset:auto!important;top:0!important;left:0!important;width:100dvh!important;height:100dvw!important;transform-origin:0 0;transform:translateX(100dvw) rotate(90deg)}
 #fw.fsx{position:fixed!important;inset:0;z-index:30;width:100%;height:100%}
-#msgs{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;padding:10px 14px calc(130px + env(safe-area-inset-bottom,0px));overflow:hidden;pointer-events:none}
+#msgs{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:5px;padding:10px 14px 130px;overflow:hidden;pointer-events:none}
 .msg{background:#121212cc;border-radius:11px;padding:6px 10px;font-size:13px;align-self:flex-start;max-width:90%;word-break:break-word}
 .msg b{margin-inline-end:7px}
-.ctl{position:absolute;z-index:7;display:grid;place-items:center;border-radius:50%;background:#0008;border:2px solid var(--c,#a0a0a0);box-shadow:0 0 5px var(--c,#a0a0a0);transition:opacity .2s;touch-action:manipulation}
+.ctl{position:absolute;z-index:7;display:grid;place-items:center;border-radius:50%;background:#0008;border:2px solid var(--c,#a0a0a0);box-shadow:0 0 5px var(--c,#a0a0a0);transition:opacity .2s}
 .ctl svg{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#bx{left:max(24px,calc(50% - 132px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:46px;height:46px;--c:#a0a0a0}#bx svg{width:21px}
-#bm{left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom,0px));width:76px;height:76px;--c:#fff}#bm svg{width:36px}
-#bm.on{--c:var(--g)}#bh{right:max(24px,calc(50% - 132px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:46px;height:46px}#bh.on{--c:var(--y)}#bh svg{width:22px}
-#bc{right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));width:38px;height:38px;--c:#b46bff}#bc svg{width:18px}
-#bs{left:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));width:38px;height:38px;--c:#a0a0a0}#bs svg{width:18px}
+#bx{left:40px;bottom:14px;width:46px;height:46px;--c:#a0a0a0}#bx svg{width:21px}
+#bm{left:50%;transform:translateX(-50%);bottom:8px;width:76px;height:76px;--c:#fff}#bm svg{width:36px}
+#bm.on{--c:var(--g)}#bh{right:40px;bottom:14px;width:46px;height:46px}#bh.on{--c:var(--y)}#bh svg{width:22px}
+#bc{right:10px;bottom:72px;width:38px;height:38px;--c:#b46bff}#bc svg{width:18px}
+#bs{left:10px;bottom:72px;width:38px;height:38px;--c:#a0a0a0}#bs svg{width:18px}
 .slash{display:none}.off .slash{display:block}
 .hide{opacity:0;pointer-events:none}
-#cb{position:absolute;z-index:7;inset-inline:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:center;background:#121212;border-radius:16px;padding:6px}
+#cb{position:absolute;z-index:7;inset-inline:10px;bottom:10px;display:flex;gap:8px;align-items:center;background:#121212;border-radius:16px;padding:6px}
 #cb input{background:none;border:0;padding:8px}
 #cb button{width:38px;height:38px;border-radius:50%;background:var(--a);display:grid;place-items:center;flex:none}
 #cb button{order:-1}#cb button.dn{background:#2a2a2a}#cb button.dn svg{stroke:#fff}#cb button svg{stroke:#000}#cb svg{width:20px;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.sheet{position:absolute;left:10px;right:10px;bottom:calc(124px + env(safe-area-inset-bottom,0px));max-height:62%;overflow:auto;background:#0d0d0d;border:2px solid #9a9a9a;border-radius:18px;box-shadow:0 0 14px #9a9a9a99;padding:14px;z-index:8}
+.sheet{position:absolute;left:10px;right:10px;bottom:120px;max-height:62%;overflow:auto;background:#0d0d0d;border:2px solid #9a9a9a;border-radius:18px;box-shadow:0 0 14px #9a9a9a99;padding:14px;z-index:8}
 .sheet h3{font-size:13px;color:var(--m);margin:14px 0 6px;font-weight:600}
 .sheet .li button{padding:5px 10px;border-radius:9px;background:#222;font-size:12px;margin-inline-start:5px}
 .tg{width:44px;height:26px;border-radius:13px;background:#2c2c2c;position:relative;flex:none}
@@ -134,9 +120,9 @@ nav svg{width:30px;height:30px;fill:currentColor}
 .bdg.sm{position:absolute;left:-3px;bottom:-3px;width:14px;height:14px}
 .bdg.sm svg{width:8px}
 .bdg.sm.o::before{inset:-5px}
-#msgs.h{flex-direction:row;justify-content:flex-start;align-items:flex-end;padding:0 10px calc(58px + env(safe-area-inset-bottom,0px));gap:6px;flex-wrap:nowrap;min-height:34px}
+#msgs.h{flex-direction:row;justify-content:flex-start;align-items:flex-end;padding:0 10px 58px;gap:6px;flex-wrap:nowrap;min-height:34px}
 #msgs.h .msg{flex:none;max-width:55%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;padding:4px 9px;align-self:flex-end}
-#cb{background:none;padding:0;gap:9px;bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+#cb{background:none;padding:0;gap:9px;bottom:8px}
 #cb input{background:#0e0e0e;border:1px solid #ff3b4f66;border-radius:15px;padding:8px 14px;font-size:14px;height:38px;box-shadow:0 0 3px #ff3b4f,0 0 9px #ff3b4f66,0 0 16px #ff3b4f22}
 #cb input:focus{border-color:#ff3b4f}
 #cb button,#cb button.dn{width:40px;height:40px;background:#0b0b0b;border:1.5px solid #5fd4f0;box-shadow:0 0 4px #5fd4f0,0 0 10px #8a7dff66}
@@ -185,7 +171,7 @@ html[data-th=rainbow] .chip,html[data-th=rainbow] .card,html[data-th=rainbow] .s
 .bdg.sm{left:-1px;bottom:2px}
 .chip.sp .av{box-shadow:0 0 0 2px #000,0 0 0 3.5px #2ee66b,0 0 10px #2ee66b99}
 
-#bd{right:56px;bottom:calc(76px + env(safe-area-inset-bottom,0px));width:38px;height:38px;--c:#ff3b4f;opacity:.45}#bd svg{width:20px}
+#bd{right:56px;bottom:72px;width:38px;height:38px;--c:#ff3b4f;opacity:.45}#bd svg{width:20px}
 #bd.act{opacity:1;animation:beat 1s ease-in-out infinite}
 @keyframes beat{0%,100%{scale:1}15%{scale:1.18}30%{scale:1}45%{scale:1.12}}
 #dz{position:absolute;left:0;top:42%;z-index:9;transform:translateX(-120%);transition:transform .45s ease;background:#000d;border:1px solid #ff3b4f55;border-left:0;border-radius:0 16px 16px 0;padding:8px 14px 8px 10px;display:flex;align-items:center;gap:10px;box-shadow:0 0 10px #ff3b4f33;pointer-events:none}
@@ -243,16 +229,16 @@ html[data-th=rainbow] .chip,html[data-th=rainbow] .card,html[data-th=rainbow] .s
 #msgs::-webkit-scrollbar{display:none}
 #msgs>.msg:first-child{margin-top:auto}
 #msgs .msg{flex:none;pointer-events:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-#msgs.h{overflow-x:auto;overflow-y:hidden;-webkit-mask-image:none;mask-image:none;padding-bottom:calc(130px + env(safe-area-inset-bottom,0px));touch-action:pan-x;-webkit-overflow-scrolling:touch}
+#msgs.h{overflow-x:auto;overflow-y:hidden;-webkit-mask-image:none;mask-image:none;padding-bottom:130px;touch-action:pan-x;-webkit-overflow-scrolling:touch}
 #msgs.h>.msg:first-child{margin-top:0}
-#msgs.ty{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}#msgs.h.ty{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}#msgs.rr{padding-bottom:calc(106px + env(safe-area-inset-bottom,0px))}#msgs.h.rr{padding-bottom:calc(106px + env(safe-area-inset-bottom,0px))}
+#msgs.ty{padding-bottom:62px}#msgs.h.ty{padding-bottom:58px}#msgs.rr{padding-bottom:106px}#msgs.h.rr{padding-bottom:106px}
 @keyframes rotz{to{transform:rotate(360deg)}}
 .ctl.hide::before{display:none}
 #room.typing .ctl::before,#room.typing .fab::before{display:none}
 #room.typing #sb::before{animation:none}
 .quo{border-inline-start:2px solid #6cc4ff;padding-inline-start:6px;margin-bottom:3px;font-size:11px;color:#aaa;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .quo b{color:#6cc4ff;margin-inline-end:5px}
-#rp{position:absolute;z-index:7;inset-inline:10px;bottom:calc(56px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:8px;background:#121212;border:1px solid #2c2c2c;border-radius:12px;padding:6px 10px;font-size:12px}
+#rp{position:absolute;z-index:7;inset-inline:10px;bottom:56px;display:flex;align-items:center;gap:8px;background:#121212;border:1px solid #2c2c2c;border-radius:12px;padding:6px 10px;font-size:12px}
 #rp .rt{flex:1;min-width:0;border-inline-start:2px solid #6cc4ff;padding-inline-start:8px;overflow:hidden}
 #rp .rt b{display:block;color:#6cc4ff;font-weight:600}
 #rp .rt span{display:block;color:#aaa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -329,6 +315,7 @@ html[data-th=white] .mask .lkn{color:#0f1b33}
 html[data-th=white] main{padding-bottom:134px}
 html[data-th=white] #app .fab{bottom:128px;background:linear-gradient(135deg,#2f6bff,#7b5cff);color:#fff;box-shadow:0 10px 24px -6px #2f6bffaa}
 html[data-th=white] #app .fab svg{stroke:#fff}
+/* نوار پایین تم سفید: کارت سفید، آیکون‌های دوبعدی گرادیانتی، نئون ظریف دور آیکون */
 
 /* ---- v4: آیکون‌های سه‌بعدی، آواتار جدید، زبان ---- */
 .i2{display:contents}.i3{display:none}
@@ -356,7 +343,7 @@ html[dir=ltr] #lki:placeholder-shown{direction:ltr;text-align:left}
 html[lang=ja] body{font-family:Vazirmatn,"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif}
 
 /* ---- v5: نت‌های موسیقی پشت آیکون صدا، ناوبری سینمایی ---- */
-.nt{position:absolute;left:50%;bottom:calc(44px + env(safe-area-inset-bottom,0px));z-index:6;font-style:normal;font-size:var(--s,20px);line-height:1;color:#2ee66b;text-shadow:0 0 6px #2ee66b99;pointer-events:none;opacity:0;margin-left:-6px;animation:ntup 1.7s ease-out forwards}
+.nt{position:absolute;left:50%;bottom:44px;z-index:6;font-style:normal;font-size:var(--s,20px);line-height:1;color:#2ee66b;text-shadow:0 0 6px #2ee66b99;pointer-events:none;opacity:0;margin-left:-6px;animation:ntup 1.7s ease-out forwards}
 @keyframes ntup{0%{opacity:0;transform:translate(0,0) scale(.6) rotate(0deg)}16%{opacity:.95}100%{opacity:0;transform:translate(var(--dx,0px),-110px) scale(1.05) rotate(var(--r,0deg))}}
 #room.day .nt{color:#fff;text-shadow:none}
 html[data-th=white] .i3{transform:perspective(260px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transform-style:preserve-3d;transition:transform .12s linear}
@@ -533,71 +520,85 @@ nav button.tap .ni .sw{animation:navsweep 1.5s cubic-bezier(.35,.5,.35,1) 1 both
 /* آیکون ایجاد اتاق */
 .fab svg,html[data-th=white] #app .fab svg{width:26px;height:26px;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 
-/* ===== ROYAL COSMOS (سبک و بهینه برای گوشی‌های موبایل) ===== */
+/* ===== ROYAL COSMOS ===== */
 #cosmos,#cfx,#cintro{display:none}
 html[data-th=cosmos]{background:#04040f}
 html[data-th=cosmos] body{background:transparent}
-html[data-th=cosmos] #cosmos{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;contain:strict;background-color:#030612;background-image:radial-gradient(ellipse at 18% 18%,#4b226666 0%,transparent 42%),radial-gradient(ellipse at 82% 16%,#13487855 0%,transparent 44%),radial-gradient(ellipse at 55% 84%,#2e185955 0%,transparent 48%),linear-gradient(155deg,#02040b 0%,#080d22 52%,#03050e 100%)}
-html[data-th=cosmos] #cfx{display:block;position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;contain:layout style}
+html[data-th=cosmos] #cosmos{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 18% 8%,#3a1480cc,transparent 55%),radial-gradient(ellipse at 88% 28%,#0b4aa0cc,transparent 55%),radial-gradient(ellipse at 50% 105%,#07606acc,transparent 60%),#04040f}
+html[data-th=cosmos] #cfx{display:block;position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
 #cosmos i{position:absolute;display:block}
-#cosmos .neb{inset:-8%;opacity:.42;background:radial-gradient(ellipse at 30% 35%,#9b459438 0%,transparent 52%),radial-gradient(ellipse at 72% 65%,#2588b833 0%,transparent 55%)}
-#cosmos .n2,#cosmos .n3,#cosmos .dust{display:none}
-#cosmos .st{inset:0;background-image:radial-gradient(circle,#fff 1px,transparent 1.5px),radial-gradient(circle,#b9dfff .8px,transparent 1.3px),radial-gradient(circle,#e2caff .7px,transparent 1.2px);background-size:113px 97px,173px 149px,227px 191px;background-position:0 0,31px 47px,73px 19px;opacity:.75}
-#cosmos .s2{opacity:.42;background-size:89px 83px,137px 127px;background-position:19px 13px,43px 29px}
-#cosmos .pl{width:clamp(170px,42vmin,360px);height:clamp(170px,42vmin,360px);left:-15vmin;bottom:9vh;border-radius:50%;background:radial-gradient(ellipse at 30% 27%,#b9c9db 0%,#647b9c 15%,#344b70 35%,#172744 62%,#070e1d 84%,#01030a 100%);box-shadow:inset -4vmin -2vmin 6vmin #000d,0 0 28px #416caa2e;opacity:.88}
-#cosmos .pl::after{content:"";position:absolute;inset:-6% -34%;border-radius:50%;border:1px solid #a7c9e74d;transform:rotate(-24deg) scaleY(.26)}
-#cosmos .pl.pu{animation:cpu 2.2s ease-in-out 1}
-#cosmos .mn{width:clamp(40px,8.5vmin,84px);height:clamp(40px,8.5vmin,84px);right:8vw;top:12vh;border-radius:50%;background:radial-gradient(circle at 32% 27%,#fff 0%,#d5e2f2 20%,#8398b8 48%,#394d70 78%,#101a2b 100%);box-shadow:inset -11px -7px 15px #000c,0 0 18px #8bbaff28;opacity:.78}
-@keyframes cpu{50%{filter:brightness(1.45)}}
-html.cl #cosmos .pl{animation:none!important}
-html.cz #cosmos *,html.cz #cfx *{animation-play-state:paused!important}
-html[data-th=cosmos] #room{background:radial-gradient(ellipse at 50% 18%,#111e4a 0%,#06091c 58%,#03040e 100%)}
-html[data-th=cosmos] #room #mem,html[data-th=cosmos] #room #sb,html[data-th=cosmos] #room #msgs{position:relative;z-index:2}
-html[data-th=cosmos] #room .ctl{z-index:9}
-.cship{z-index:2;will-change:transform;transform-origin:50% 50%}
-.cship svg{overflow:visible;filter:drop-shadow(0 2px 6px #000b)}
-.cholo{top:calc(100% + 7px);left:50%;width:min(290px,78vw);margin-left:0;transform:translateX(-50%);padding:10px 14px 9px;text-align:center;font-size:12.5px;line-height:1.75;color:#eaf7ff;background:linear-gradient(145deg,#111d31f2,#081321f7 65%,#10182cf5);border:1px solid #9edcff66;border-radius:13px;box-shadow:0 8px 20px #0009,inset 0 1px 0 #fff2;clip-path:none;overflow:hidden}
+#cosmos .st{inset:0;background-image:radial-gradient(circle,#fff .8px,transparent 1.3px),radial-gradient(circle,#9defff .7px,transparent 1.2px),radial-gradient(circle,#c9a7ff .7px,transparent 1.2px);background-size:97px 89px,131px 113px,167px 149px;background-position:0 0,31px 47px,73px 19px;animation:cstw 5s ease-in-out infinite alternate}
+#cosmos .s2{background-size:61px 67px,83px 79px,113px 107px;background-position:17px 9px,5px 41px,59px 23px;opacity:.55;animation-duration:3.4s;animation-delay:-1.7s}
+#cosmos .pl{width:46vmin;height:46vmin;left:-15vmin;bottom:10vh;border-radius:50%;background:radial-gradient(circle at 32% 28%,#a4efff,#3a7bff 36%,#2a1a7a 66%,#05051a 100%);box-shadow:inset -3vmin -2vmin 6vmin #000c,0 0 8vmin #35e0ff33;opacity:.8;animation:cdr 70s ease-in-out infinite alternate}
+#cosmos .pl::after{content:"";position:absolute;inset:-6% -34%;border-radius:50%;border:1.1vmin solid #c9a7ff55;border-left-color:#35e0ff44;transform:rotate(-24deg) scaleY(.26)}
+#cosmos .pl.pu{animation:cdr 70s ease-in-out infinite alternate,cpu 2.6s ease-in-out 1}
+#cosmos .mn{width:9vmin;height:9vmin;right:9vw;top:13vh;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#b8c4ff 40%,#4a4f8a 80%);box-shadow:inset -1.4vmin -1vmin 2vmin #000a,0 0 3vmin #9defff44;opacity:.75}
+@keyframes cstw{from{opacity:.45}to{opacity:1}}
+@keyframes cdr{to{transform:translate(4vmin,-3vmin)}}
+@keyframes cpu{50%{filter:brightness(1.7) saturate(1.3)}}
+html.cl #cosmos .st,html.cl #cosmos .pl{animation:none!important}
+html.cz #cosmos *{animation-play-state:paused!important}
+html[data-th=cosmos] #room{background:#04040fe0}
+
+/* ROYAL COSMOS — cinematic deep-space rendering */
+html[data-th=cosmos] #cosmos{background-color:#02040b;background-image:radial-gradient(ellipse at 17% 24%,#5a276b55 0%,transparent 34%),radial-gradient(ellipse at 78% 12%,#164c7950 0%,transparent 38%),radial-gradient(ellipse at 62% 76%,#3b1d6650 0%,transparent 42%),radial-gradient(ellipse at 12% 88%,#0b536044 0%,transparent 36%),linear-gradient(145deg,#02040b 0%,#080b1c 48%,#03050d 100%)}
+#cosmos .neb{inset:-18%;filter:blur(34px);opacity:.5;mix-blend-mode:screen;transform:rotate(-18deg);animation:nebulaDrift 95s ease-in-out infinite alternate}
+#cosmos .n1{background:radial-gradient(ellipse at 28% 38%,#b34b9b55 0%,#693c9b32 18%,transparent 48%)}
+#cosmos .n2{background:radial-gradient(ellipse at 72% 30%,#2c9bc655 0%,#235e9d35 22%,transparent 52%);animation-duration:125s;animation-direction:alternate-reverse}
+#cosmos .n3{background:radial-gradient(ellipse at 54% 75%,#6840a944 0%,#185c7840 22%,transparent 54%);animation-duration:145s}
+#cosmos .dust{inset:0;opacity:.17;background-image:radial-gradient(ellipse at 50% 50%,transparent 30%,#000 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");background-size:100% 100%,180px 180px;mix-blend-mode:soft-light}
+#cosmos .st{background-image:radial-gradient(circle,#fff 1px,transparent 1.6px),radial-gradient(circle,#b9dfff .75px,transparent 1.3px),radial-gradient(circle,#e2caff .65px,transparent 1.2px),radial-gradient(circle,#fff .45px,transparent 1px);background-size:113px 97px,173px 149px,227px 191px,61px 67px;background-position:0 0,31px 47px,73px 19px,12px 29px;opacity:.78;animation:cstw 8s ease-in-out infinite alternate}
+#cosmos .s2{opacity:.38;filter:blur(.25px);animation-duration:11s}
+#cosmos .pl{width:clamp(190px,46vmin,460px);height:clamp(190px,46vmin,460px);left:-17vmin;bottom:8vh;background:radial-gradient(ellipse at 30% 27%,#b9c9db 0%,#647b9c 13%,#344b70 31%,#172744 57%,#070e1d 76%,#01030a 100%);box-shadow:inset -5vmin -2vmin 7vmin #000e,inset 1vmin 1vmin 2vmin #d9edff55,0 0 45px #416caa35;opacity:.9;animation:planetDrift 110s ease-in-out infinite alternate}
+#cosmos .pl::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(168deg,transparent 0 8px,#d9e7f51c 9px,#101d351f 13px,transparent 17px),radial-gradient(ellipse at 28% 28%,#fff2 0%,transparent 43%);mix-blend-mode:screen;opacity:.72}
+#cosmos .pl::after{inset:-6% -34%;border:1px solid #a7c9e755;border-left-color:#d4e6ff33;box-shadow:0 0 14px #75baff22;transform:rotate(-24deg) scaleY(.26)}
+#cosmos .mn{width:clamp(42px,9vmin,94px);height:clamp(42px,9vmin,94px);right:8vw;top:12vh;background:radial-gradient(circle at 32% 27%,#fff 0%,#d5e2f2 18%,#8398b8 43%,#394d70 73%,#101a2b 100%);box-shadow:inset -13px -8px 18px #000c,0 0 24px #8bbaff30}
+@keyframes nebulaDrift{from{transform:translate3d(-2%,1%,0) rotate(-18deg) scale(1)}to{transform:translate3d(2%,-1%,0) rotate(-12deg) scale(1.08)}}
+@keyframes planetDrift{from{transform:translate3d(0,0,0) rotate(-2deg)}to{transform:translate3d(2vmin,-1vmin,0) rotate(2deg)}}
+.cship{z-index:2;filter:drop-shadow(0 8px 8px #000b);will-change:transform;transform-origin:50% 50%}
+.cship svg{overflow:visible;filter:drop-shadow(0 0 5px #7bdfff66) drop-shadow(0 2px 5px #000b)}
+.cholo{top:calc(100% + 7px);left:50%;width:min(290px,78vw);margin-left:0;transform:translateX(-50%);padding:10px 14px 9px;text-align:center;font-size:12.5px;line-height:1.75;color:#eaf7ff;background:linear-gradient(145deg,#111d31ed,#081321f2 65%,#10182ceF);border:1px solid #9edcff66;border-radius:13px;box-shadow:0 10px 28px #0009,0 0 18px #4bbde52a,inset 0 1px 0 #fff2;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);clip-path:none;overflow:hidden}
 .cholo::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#8deaff,#c4a4ff,transparent);opacity:.9}
 .cholo-kicker{display:flex;align-items:center;justify-content:center;gap:7px;color:#9ebbd4;font-size:9px;letter-spacing:.25px;margin-bottom:4px}
-.cholo-kicker i{width:5px;height:5px;border-radius:50%;background:#70f0c8}
-.cholo b{display:block;font-size:10px;letter-spacing:3px;color:#9cecff;margin:0 0 3px}
+.cholo-kicker i{width:5px;height:5px;border-radius:50%;background:#70f0c8;box-shadow:0 0 8px #70f0c8}
+.cholo b{display:block;font-size:10px;letter-spacing:3px;color:#9cecff;margin:0 0 3px;text-shadow:0 0 10px #58cfff66}
 .cholo-text{display:block;color:#f1f7ff;font-size:12px}
 .cholo-foot{display:block;margin-top:5px;padding-top:5px;border-top:1px solid #a9d6ef22;color:#6f91ab;font:8px/1.2 monospace;letter-spacing:1.1px}
 .cholo-foot i{font-style:normal;color:#9cecff;margin-inline-start:4px}
 @media (max-width:380px){.cholo{width:min(260px,76vw);padding:8px 10px}.cship{width:138px!important}}
 @media (prefers-reduced-motion:reduce){#cosmos .neb,#cosmos .st,#cosmos .pl{animation:none!important}}
 
-html[data-th=cosmos] :is(.card,.chip,.sheet,.li,.pkc,.gn-card,.csh,.thb,.tile){background:linear-gradient(145deg,#0f1a4ae6,#1a0f3ae6)!important;border:1px solid #35e0ff33!important;box-shadow:0 4px 14px -8px #000c,inset 0 1px 0 #ffffff12}
+html[data-th=cosmos] :is(.card,.chip,.sheet,.li,.pkc,.gn-card,.csh,.thb,.tile){background:linear-gradient(145deg,#0f1a4ad9,#1a0f3ad9)!important;border:1px solid #35e0ff33!important;box-shadow:0 0 18px -8px #35e0ff66,inset 0 1px 0 #ffffff12}
 /* پروفایل: کلاس ph روی آواتار یعنی تصویر؛ پس نباید background آن با گرادیان جایگزین شود. */
-html[data-th=cosmos] .av.ph{border:1px solid #35e0ff55;box-shadow:0 0 8px #35e0ff28}
-html[data-th=cosmos] #room .ph:not(.av){background:linear-gradient(145deg,#0f1a4ae6,#1a0f3ae6)!important;border:1px solid #35e0ff33!important;box-shadow:0 4px 14px -8px #000c,inset 0 1px 0 #ffffff12}
+html[data-th=cosmos] .av.ph{border:1px solid #35e0ff55;box-shadow:0 0 12px #35e0ff33}
+html[data-th=cosmos] #room .ph:not(.av){background:linear-gradient(145deg,#0f1a4ad9,#1a0f3ad9)!important;border:1px solid #35e0ff33!important;box-shadow:0 0 18px -8px #35e0ff66,inset 0 1px 0 #ffffff12}
 /* افکت‌های فضایی پشت رابط قرار می‌گیرند؛ پنجره‌های ویرایش همیشه در دسترس می‌مانند. */
 html[data-th=cosmos] #cfx{z-index:1}
 html[data-th=cosmos] #app{position:relative;z-index:2}
 html[data-th=cosmos] .mask{z-index:100000}
 html[data-th=cosmos] input{background:#0b1240cc;border-color:#35e0ff44;color:#e8f4ff}
 html[data-th=cosmos] .tg.on{background:linear-gradient(90deg,#35e0ff,#7b5cff)}
-html[data-th=cosmos] #hd{color:#9defff;text-shadow:0 0 8px #35e0ff66}
-html[data-th=cosmos] nav{background:linear-gradient(180deg,#0b1240f2,#070a24f7);border:1px solid #35e0ff44;box-shadow:0 10px 24px -12px #000c,inset 0 0 14px #7b5cff22}
-html[data-th=cosmos] nav::before{background:linear-gradient(90deg,transparent,#35e0ff 40%,#8b5cff 60%,transparent);box-shadow:0 0 8px #35e0ff88;opacity:.85}
-html[data-th=cosmos] nav::after{background:radial-gradient(ellipse at 50% 50%,#35e0ff26,transparent 70%)}
+html[data-th=cosmos] #hd{color:#9defff;text-shadow:0 0 12px #35e0ff88}
+html[data-th=cosmos] nav{background:linear-gradient(180deg,#0b1240e6,#070a24ee);border:1px solid #35e0ff44;box-shadow:0 0 24px -6px #35e0ff55,0 12px 28px -14px #000c,inset 0 0 18px #7b5cff22}
+html[data-th=cosmos] nav::before{background:linear-gradient(90deg,transparent,#35e0ff 40%,#8b5cff 60%,transparent);box-shadow:0 0 10px #35e0ffaa;opacity:.9}
+html[data-th=cosmos] nav::after{background:radial-gradient(ellipse at 50% 50%,#35e0ff30,transparent 70%)}
 html[data-th=cosmos] nav button{color:#7f90c8}
 html[data-th=cosmos] nav button.on{color:#8ff3ff}
-html[data-th=cosmos] nav button.on .ni{background:#35e0ff1f;box-shadow:0 0 10px #35e0ff44,inset 0 0 6px #35e0ff29}
-html[data-th=cosmos] nav button.on .ni svg{filter:none}
-html[data-th=cosmos] .fab,html[data-th=cosmos] #app .fab{background:linear-gradient(135deg,#35e0ff,#7b5cff);color:#050520;box-shadow:0 6px 18px #35e0ff55}
+html[data-th=cosmos] nav button.on .ni{background:#35e0ff1f;box-shadow:0 0 14px #35e0ff55,inset 0 0 8px #35e0ff33}
+html[data-th=cosmos] nav button.on .ni svg{filter:drop-shadow(0 0 4px #35e0ff)}
+html[data-th=cosmos] .fab,html[data-th=cosmos] #app .fab{background:linear-gradient(135deg,#35e0ff,#7b5cff);color:#050520;box-shadow:0 0 22px #35e0ff66}
 html[data-th=cosmos] .fab svg{stroke:#050520}
 .cship{position:absolute;left:50%;width:92px;margin-left:-46px;will-change:transform}
-.cship svg{display:block;width:100%}
-.cholo{position:absolute;top:100%;left:50%;width:230px;margin-left:-115px;margin-top:4px;padding:10px 12px;text-align:center;font-size:12.5px;line-height:1.7;color:#d9f8ff;background:linear-gradient(180deg,#162752f2,#0b1240f7);border:1px solid #35e0ff77;border-radius:12px;box-shadow:0 6px 16px #0009;opacity:0;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.cship svg{display:block;width:100%;filter:drop-shadow(0 0 8px #35e0ff88)}
+.cholo{position:absolute;top:100%;left:50%;width:230px;margin-left:-115px;margin-top:4px;padding:10px 12px;text-align:center;font-size:12.5px;line-height:1.7;color:#d9f8ff;background:linear-gradient(180deg,#35e0ff30,#0b124099);border:1px solid #35e0ff77;border-radius:12px;box-shadow:0 0 18px #35e0ff55;opacity:0;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
 .cholo b{display:block;font-size:9.5px;letter-spacing:3px;color:#35e0ff;margin-bottom:2px}
-.cmet{position:absolute;width:130px;height:2px;background:linear-gradient(90deg,transparent,#fff);border-radius:2px;opacity:0}
+.cmet{position:absolute;width:130px;height:2px;background:linear-gradient(90deg,transparent,#fff);border-radius:2px;opacity:0;box-shadow:0 0 8px #9defff}
 .cal{position:absolute;right:0;bottom:calc(112px + env(safe-area-inset-bottom,0px));width:58px}
-.cal svg{display:block;width:100%}
+.cal svg{display:block;width:100%;filter:drop-shadow(0 0 6px #5cf0c8aa)}
 .cal em{position:absolute;right:62px;top:4px;white-space:nowrap;font-style:normal;font-size:11.5px;padding:5px 9px;border-radius:10px;background:#0b1240ee;border:1px solid #35e0ff66;color:#d9f8ff}
-.cwv{position:absolute;left:50%;top:46%;width:60vmin;height:60vmin;margin:-30vmin 0 0 -30vmin;border-radius:50%;border:2px solid #35e0ff;opacity:0}
-.csg{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);padding:7px 14px;border-radius:14px;font-size:12px;color:#d9f8ff;background:#0b1240ee;border:1px solid #35e0ff77;white-space:nowrap;opacity:0}
-.csg::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#35e0ff;margin-inline-end:8px}
+.cwv{position:absolute;left:50%;top:46%;width:60vmin;height:60vmin;margin:-30vmin 0 0 -30vmin;border-radius:50%;border:2px solid #35e0ff;box-shadow:0 0 24px #35e0ff,inset 0 0 24px #7b5cff88;opacity:0}
+.csg{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);padding:7px 14px;border-radius:14px;font-size:12px;color:#d9f8ff;background:#0b1240ee;border:1px solid #35e0ff77;box-shadow:0 0 16px #35e0ff55;white-space:nowrap;opacity:0}
+.csg::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#35e0ff;box-shadow:0 0 8px #35e0ff;margin-inline-end:8px}
 .cfl{position:absolute;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle,#fff,#9defff 25%,transparent 65%);opacity:0}
 html[data-th=cosmos] #cintro{display:block;position:fixed;inset:0;z-index:99999;background:#02020a;overflow:hidden;touch-action:manipulation}
 #cintro .ci-s{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at 30% 20%,#3a1480aa,transparent 55%),radial-gradient(ellipse at 80% 70%,#0b4aa0aa,transparent 55%),radial-gradient(circle,#fff .8px,transparent 1.3px) 0 0/71px 67px,radial-gradient(circle,#9defff .8px,transparent 1.3px) 20px 30px/113px 97px}
@@ -624,33 +625,26 @@ html[data-th=cosmos] #cintro{display:block;position:fixed;inset:0;z-index:99999;
 #bh.on{--c:#f0c24d!important;background:#33250b!important;border-color:#f0c24d!important;box-shadow:0 0 7px #e9b83d66!important}
 #bh.on svg{stroke:#ffd45a!important}
 
-/* میکروفون مرکزی: ثابت، بدون لرزش و هماهنگ در هر دو حالت و در نمایشگر عمودی موبایل */
-#bm{left:50%!important;right:auto!important;margin-left:-42px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;transform:none!important;isolation:isolate;overflow:visible;width:84px;height:84px;background:linear-gradient(145deg,#2196ff 0%,#0878f5 100%)!important;border:0!important;outline:0!important;color:#fff!important;box-shadow:0 4px 16px #168bff77!important;transition:background .2s ease,box-shadow .2s ease!important}
-#bm svg{position:relative;z-index:2;width:38px!important;height:38px!important;stroke:#fff!important;stroke-width:2.2!important;stroke-linecap:round!important;stroke-linejoin:round!important;filter:none!important;transform:none!important;animation:none!important}
+/* Telegram-like microphone: clean button, soft neon in both states, live pulse while speaking. */
+#bm{left:50%!important;right:auto!important;margin-left:-44px!important;bottom:8px!important;transform:none!important;isolation:isolate;overflow:visible;width:88px;height:88px;background:linear-gradient(145deg,#2196ff 0%,#0878f5 100%)!important;border:0!important;outline:0!important;color:#fff!important;box-shadow:0 0 9px #168bff99,0 0 22px #168bff55!important;transition:background .22s ease,box-shadow .22s ease!important}
+#bm svg{position:relative;z-index:2;width:40px!important;height:40px!important;stroke:#fff!important;stroke-width:2.2!important;stroke-linecap:round!important;stroke-linejoin:round!important;filter:drop-shadow(0 0 2px #ffffff55);transform:none!important;animation:none!important}
 #bm .slash{display:none;stroke:#fff!important;stroke-width:2.7!important;stroke-linecap:round!important}
 #bm.off .slash{display:block}
-#bm.on{background:linear-gradient(135deg,#2ddd68 0%,#12c6a5 54%,#168cff 100%)!important;border:0!important;outline:0!important;color:#fff!important;box-shadow:0 4px 18px #22e98788!important}
+#bm.on{background:linear-gradient(135deg,#2ddd68 0%,#12c6a5 54%,#168cff 100%)!important;border:0!important;outline:0!important;color:#fff!important;box-shadow:0 0 10px #22e987aa,0 0 24px #16dba477,0 0 38px #168cff44!important}
 #bm.on svg{stroke:#fff!important}
 #bm.on .slash{display:none!important}
-#bm::before,#bm::after{content:""!important;position:absolute!important;inset:-5px!important;z-index:0!important;display:block!important;border-radius:50%!important;pointer-events:none!important;opacity:.55!important;transform:scale(1)!important;mask:none!important;-webkit-mask:none!important;background:transparent!important;will-change:transform,opacity}
-#bm::before{border:1.5px solid #45aaff!important;box-shadow:none!important;animation:royalMicHalo 2.8s ease-out infinite!important}
-#bm::after{inset:-10px!important;border:1px solid #45aaff66!important;box-shadow:none!important;animation:none!important;opacity:.35!important}
-#bm.on::before{border-color:#35f09a!important}
-#bm.on::after{border-color:#40d9d988!important}
-/* آیکون و بدنه دکمه کاملاً ثابت؛ فقط حلقه‌های بیرونی سبک حرکت می‌کنند */
-#bm.talk{animation:none!important;transform:none!important;box-shadow:0 4px 22px #22e987aa!important}
+#bm::before,#bm::after{content:""!important;position:absolute!important;inset:-5px!important;z-index:0!important;display:block!important;border-radius:50%!important;pointer-events:none!important;opacity:.62!important;transform:scale(1)!important;mask:none!important;-webkit-mask:none!important;background:transparent!important;}
+#bm::before{border:2px solid #45aaff!important;box-shadow:0 0 9px #168bff99,inset 0 0 8px #168bff33!important;animation:royalMicHalo 2.5s ease-out infinite!important}
+#bm::after{inset:-10px!important;border:1px solid #45aaff88!important;box-shadow:0 0 13px #168bff55!important;animation:royalMicHalo 2.5s ease-out infinite .8s!important}
+#bm.on::before{border-color:#35f09a!important;box-shadow:0 0 10px #22e987bb,inset 0 0 9px #22e98744!important}
+#bm.on::after{border-color:#40d9d9aa!important;box-shadow:0 0 15px #12c6a577!important}
+/* The microphone and glyph stay perfectly still; only the outer water-like neon rings move. */
+#bm.talk{animation:none!important;transform:none!important;box-shadow:0 0 13px #22e987cc,0 0 30px #12c6a599,0 0 46px #168cff66!important}
 #bm.talk svg{transform:none!important;animation:none!important}
-#bm.talk::before{animation:royalMicWave 1.7s cubic-bezier(.2,.6,.35,1) infinite!important;opacity:.85!important}
-#bm.talk::after{animation:royalMicWave 1.7s cubic-bezier(.2,.6,.35,1) infinite .85s!important;opacity:.7!important}
-@keyframes royalMicHalo{0%,100%{opacity:.35}50%{opacity:.72}}
-@keyframes royalMicWave{0%{transform:scale(1);opacity:.8}70%{opacity:.28}100%{transform:scale(1.42);opacity:0}}
-@media(max-width:360px){
- #bm{width:76px;height:76px;margin-left:-38px!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important}
- #bm svg{width:34px!important;height:34px!important}
- #bx{left:16px;width:42px;height:42px}
- #bh{right:16px;width:42px;height:42px}
- #bs,#bc,#bk,#bd{bottom:calc(70px + env(safe-area-inset-bottom,0px))}
-}
+#bm.talk::before{animation:royalMicWave 1.8s cubic-bezier(.18,.55,.35,1) infinite!important;opacity:.9!important}
+#bm.talk::after{animation:royalMicWave 1.8s cubic-bezier(.18,.55,.35,1) infinite .9s!important;opacity:.8!important}
+@keyframes royalMicHalo{0%,100%{opacity:.35}50%{opacity:.8}}
+@keyframes royalMicWave{0%{transform:scale(1);opacity:.85;filter:blur(0)}65%{opacity:.34}100%{transform:scale(1.48);opacity:0;filter:blur(1.5px)}}
 @media(prefers-reduced-motion:reduce){#bm,#bm::before,#bm::after{animation:none!important;transition:none!important}}
 
 /* Composer: one button toggles between close-chat and send; preserve the existing field style */
@@ -879,7 +873,7 @@ const CK='<svg viewBox="0 0 12 12"><path d="M2.5 6.5l2.4 2.4 4.6-5"/></svg>';
 const colOf=s=>COL[[...s].reduce((a,c)=>a+c.charCodeAt(0),0)%COL.length];
 let R=null;
 async function enterRoom(o){
- R={...o,M:new Map(),mic:false,hand:false,chatOff:false,mem:false,ns:true,hp:false,cam:false,cur:null,yt:null,msgs:[],msgSending:false,kind:"m",lk:null,tr:null,life:7000,pq:[],reply:null,mt:0,srList:[],srBusy:false};
+ R={...o,M:new Map(),mic:false,hand:false,chatOff:false,mem:false,ns:true,hp:false,cam:false,cur:null,yt:null,msgs:[],msgSending:false,kind:"",lk:null,tr:null,life:7000,pq:[],reply:null,mt:0};
  R.M.set(S.id,{id:S.id,name:S.name,photo:S.photo,role:o.role,hand:false,muted:true,me:1,q:"unknown"});
  if(!o.priv){log((o.role=="owner"?"ایجاد":"ورود به")+" اتاق "+o.id);S.rooms.history=[{id:o.id,name:"اتاق "+o.id,date:new Date().toLocaleString(LOC()),ts:Date.now()},...S.rooms.history.filter(x=>x.id!=o.id)].slice(0,20);save()}
  drawRoom();keepAlive(1);R.mt=setInterval(purge,500);if(curTh()=="white")$("#room").classList.add("day");
@@ -888,7 +882,7 @@ async function enterRoom(o){
 function drawRoom(){
  const r=$("#room");r.hidden=false;
  r.innerHTML=`<div id="mem"></div>
- <div id="sb"><div id="gb" hidden></div><div class="top"><button id="sbtn" class="mg" onclick="doSearch()" aria-label="جستجو"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><input id="q" placeholder="جستجو یا لینک یوتیوب..." onkeydown="if(event.key=='Enter'){event.preventDefault();doSearch()}"><div class="mt"><button id="k1" class="on" onclick="kind('m')">موسیقی</button><button id="k2" class="on" onclick="kind('f')">فیلم</button></div><button class="lkb" onclick="linkDlg()" aria-label="افزودن لینک">${LKI}</button></div><div id="sr"></div><div id="mx"></div><div id="pq"></div></div>
+ <div id="sb"><div id="gb" hidden></div><div class="top"><button class="mg" onclick="doSearch()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><input id="q" placeholder="جستجو..." onkeydown="if(event.key=='Enter')doSearch()"><div class="mt"><button id="k1" onclick="kind('m')">موسیقی</button><button id="k2" onclick="kind('f')">فیلم</button></div><button class="lkb" onclick="linkDlg()" aria-label="افزودن لینک">${LKI}</button></div><div id="mx"></div><div id="pq"></div></div>
  <div id="cams"></div>
  <div id="msgs"></div>
  <button class="ctl" id="bs" onclick="sheet()">${I.menu}</button>
@@ -899,7 +893,7 @@ function drawRoom(){
  <button class="ctl off" id="bm" onclick="mic()">${I.mic}</button>
  <button class="ctl" id="bh" onclick="hand()">${I.hand}</button>
  <div id="rp" hidden></div><div id="cb" hidden><button id="cbtn" type="button" class="dn" aria-label="بستن چت" onpointerdown="event.preventDefault()" onclick="cbtn()">${I.chatClose}</button><input id="ci" maxlength="500" placeholder="پیام..." oninput="cbi()" onkeydown="if(event.key=='Enter'){event.preventDefault();sendMsg()}"></div>`;
- mk();drawMem();paintQ();
+ drawMem();paintQ();
 }
 function me(){return R.M.get(S.id)}
 const isAdm=()=>["owner","admin"].includes(me().role);
@@ -914,81 +908,11 @@ function leave(){
  else dlg("<p>از اتاق خارج می‌شوید؟</p>",[["خروج","r",()=>exit()],["لغو","g"]]);
 }
 function exit(){RY.stop();keepAlive(0);clearInterval(R.tm);clearInterval(R.mt);clearInterval(R.nt);try{R.yt&&R.yt.destroy()}catch(e){}
- releaseMicStream();
+ if(R.stream)R.stream.getTracks().forEach(t=>t.stop());
  if(R.lk)R.lk.disconnect();
  const r=$("#room");r.hidden=true;r.innerHTML="";r.className="";R=null;pubView();
 }
-/* ---- مدیریت متمرکز مجوز و جریان میکروفون ---- */
-const MIC_MGR={
- state:"unknown",
- permPromise:null,
- toggleLock:false
-};
-function releaseMicStream(){
- if(!R)return;
- if(R.stream){try{R.stream.getTracks().forEach(t=>t.stop())}catch(e){}R.stream=null}
-}
-async function checkMicPermState(){
- if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){MIC_MGR.state="unsupported";return"unsupported"}
- try{
-  if(navigator.permissions&&navigator.permissions.query){
-   const st=await navigator.permissions.query({name:"microphone"});
-   MIC_MGR.state=st.state;
-   st.onchange=()=>{MIC_MGR.state=st.state};
-   return st.state;
-  }
- }catch(e){}
- if(R&&R.stream&&R.stream.getAudioTracks().some(t=>t.readyState==="live")){MIC_MGR.state="granted";return"granted"}
- return MIC_MGR.state;
-}
-function showMicDeniedGuide(){
- const isAndroid=/android/i.test(navigator.userAgent);
- const msg=isAndroid
-  ?"مجوز میکروفون توسط مرورگر یا سیستم‌عامل اندروید رد شده است. برای فعال‌سازی، از تنظیمات گوشی > برنامه‌ها > مرورگر (یا تلگرام) > مجوزها، دسترسی میکروفون را مجاز کنید و دوباره تلاش نمایید."
-  :"دسترسی به میکروفون مسدود است. از تنظیمات مجوز سایت در مرورگر، دسترسی میکروفون را فعال کنید.";
- dlg(`<p><b>دسترسی میکروفون مسدود است</b></p><p class="sub">${msg}</p>`,[["متوجه شدم",""]]);
-}
-async function ensureMicPermission(){
- if(MIC_MGR.permPromise)return MIC_MGR.permPromise;
- MIC_MGR.permPromise=(async()=>{
-  const st=await checkMicPermState();
-  if(st==="unsupported"){toast("این دستگاه یا مرورگر از میکروفون پشتیبانی نمی‌کند");return false}
-  if(st==="denied"){showMicDeniedGuide();return false}
-  if(R&&R.stream&&R.stream.getAudioTracks().some(t=>t.readyState==="live")){MIC_MGR.state="granted";return true}
-  try{
-   const s=await navigator.mediaDevices.getUserMedia({audio:{noiseSuppression:R?R.ns:true,echoCancellation:R?!R.hp:true,autoGainControl:false}});
-   MIC_MGR.state="granted";
-   if(R){
-    if(R.stream&&R.stream!==s)releaseMicStream();
-    R.stream=s;
-   }else{
-    s.getTracks().forEach(t=>t.stop());
-   }
-   return true;
-  }catch(err){
-   const nm=err&&err.name||"";
-   if(nm==="NotAllowedError"||nm==="PermissionDeniedError"||nm==="SecurityError"){
-    MIC_MGR.state="denied";
-    showMicDeniedGuide();
-   }else if(nm==="NotFoundError"||nm==="DevicesNotFoundError"){
-    toast("میکروفونی روی دستگاه پیدا نشد");
-   }else if(nm==="NotReadableError"||nm==="TrackStartError"){
-    toast("میکروفون توسط برنامه دیگری در حال استفاده است");
-   }else{
-    toast("دسترسی به میکروفون ممکن نشد");
-   }
-   return false;
-  }
- })();
- try{return await MIC_MGR.permPromise}finally{MIC_MGR.permPromise=null}
-}
-function paintMicUI(on){
- if(!R)return;
- R.mic=!!on;
- const m=me();if(m)m.muted=!on;
- const b=$("#bm");if(b){b.classList.toggle("on",!!on);b.classList.toggle("off",!on)}
- drawMem();
-}
+/* ---- صدا ---- */
 async function setLKMicOnce(room,on){
  if(!room||!room.localParticipant)return;
  if(R.lkMicPromise)return R.lkMicPromise;
@@ -999,47 +923,35 @@ async function setLKMicOnce(room,on){
    if(on){if(pub.track.unmute)await pub.track.unmute();else if(pub.unmute)await pub.unmute()}
    else {if(pub.track.mute)await pub.track.mute();else if(pub.mute)await pub.mute()}
   }else if(on){
-   const liveTrack=R.stream&&R.stream.getAudioTracks().find(t=>t.readyState==="live");
-   if(liveTrack&&typeof lp.publishTrack==="function"){
-    await lp.publishTrack(liveTrack,{name:"microphone",source:window.LivekitClient?.Track?.Source?.Microphone||"microphone"});
-   }else{
-    await lp.setMicrophoneEnabled(true,{noiseSuppression:R.ns,echoCancellation:!R.hp,autoGainControl:false});
-   }
+   // The only permission-acquiring call: subsequent toggles reuse the published track.
+   await lp.setMicrophoneEnabled(true,{noiseSuppression:R.ns,echoCancellation:!R.hp,autoGainControl:false});
   }
   R.lkMicEnabled=!!on;
  })();
  try{return await R.lkMicPromise}finally{R.lkMicPromise=null}
 }
 async function mic(on){
- if(!R)return;
- on=on===undefined?!R.mic:!!on;
+ on=on===undefined?!R.mic:on;
  if(on&&R.blocked)return toast("مدیر شما را ساکت کرده است");
- if(MIC_MGR.toggleLock)return;
- MIC_MGR.toggleLock=true;
+ if(R.micBusy)return;
+ R.micBusy=1;
  try{
-  if(on){
-   const allowed=await ensureMicPermission();
-   if(!allowed||!R){paintMicUI(false);return}
-   if(R.stream)R.stream.getAudioTracks().forEach(t=>t.enabled=true);
-   if(R.lk){
-    if(!R.lkMicEnabled)await setLKMicOnce(R.lk,true);
-   }else if(CONFIG.LIVEKIT_URL){
-    paintMicUI(true);
-    toast("میکروفون آماده شد؛ پس از اتصال صدا فعال می‌شود");
-    return;
-   }
-  }else{
-   if(R.lk&&R.lkMicEnabled)await setLKMicOnce(R.lk,false);
-   if(R.stream)R.stream.getAudioTracks().forEach(t=>t.enabled=false);
-  }
-  if(on&&me()&&me().forceMute){paintMicUI(false);return}
-  paintMicUI(on);
- }catch(e){
-  paintMicUI(false);
-  toast("خطا در تغییر وضعیت میکروفون");
- }finally{
-  MIC_MGR.toggleLock=false;
- }
+  if(R.lk){
+   if(on!==!!R.lkMicEnabled)await setLKMicOnce(R.lk,on);
+  }else if(CONFIG.LIVEKIT_URL){
+   // Store intent while connecting; connectLK performs the single initial permission request.
+   R.mic=on;me().muted=!on;$("#bm").classList.toggle("on",on);$("#bm").classList.toggle("off",!on);drawMem();
+   if(on)toast("میکروفون پس از اتصال صدا فعال می‌شود");
+   return;
+  }else if(on){
+   const tracks=R.stream&&R.stream.getAudioTracks?R.stream.getAudioTracks():[];
+   if(!tracks.length||tracks.every(t=>t.readyState==="ended"))R.stream=await navigator.mediaDevices.getUserMedia({audio:{noiseSuppression:R.ns,echoCancellation:!R.hp,autoGainControl:false}});
+   R.stream.getAudioTracks().forEach(t=>t.enabled=true);
+  }else if(R.stream){R.stream.getAudioTracks().forEach(t=>t.enabled=false)}
+  if(on&&me().forceMute)return;
+  R.mic=on;me().muted=!on;$("#bm").classList.toggle("on",on);$("#bm").classList.toggle("off",!on);drawMem();
+ }catch(e){toast("دسترسی به میکروفون ممکن نشد")}
+ finally{R.micBusy=0}
 }
 function hand(){R.hand=!R.hand;me().hand=R.hand;$("#bh").classList.toggle("on",R.hand);$("#bh").style.setProperty("--c",R.hand?"var(--y)":"");bc({t:"hand",v:R.hand});drawMem()}
 /* ---- چت ---- */
@@ -1083,6 +995,7 @@ async function sendMsg(){
 }
 function addMsg(n,v,id,mid,rp){
  const messageId=String(mid||rid()).slice(0,24);
+ /* LiveKit may deliver the same reliable data packet more than once (or echo a local send). */
  const existing=R.msgs.find(x=>x.mid===messageId);if(existing)return existing;
  const life=R.life,e={n:String(n||"").slice(0,30),v:String(v).slice(0,500),id,mid:messageId,life,exp:life?Date.now()+life:0,rp:rp||null};
  R.msgs.push(e);while(R.msgs.length>300)R.msgs.shift();paintMsgs();return e;
@@ -1102,117 +1015,22 @@ const canCtl=()=>isAdm()||R.mem;
 function loadYT(){return new Promise(ok=>{if(window.YT&&YT.Player)return ok();window.onYouTubeIframeAPIReady=ok;const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";document.head.append(s)})}
 function mk(){$("#k1").className=R.kind=="m"?"on":"";$("#k2").className=R.kind=="f"?"on":""}
 function kind(k){R.kind=k;mk()}
-function extractYTId(raw){
- const s=String(raw||"").trim();
- if(/^[\w-]{11}$/.test(s))return s;
- try{
-  const u=new URL(/^https?:\/\//i.test(s)?s:"https://"+s);
-  const h=u.hostname.toLowerCase();
-  if(YTH.includes(h)){
-   if(h==="youtu.be"){
-    const seg=u.pathname.replace(/^\/+/,"").split("/")[0]||"";
-    return /^[\w-]{11}$/.test(seg)?seg:"";
-   }
-   const v=u.searchParams.get("v");
-   if(v&&/^[\w-]{11}$/.test(v))return v;
-   const m=u.pathname.match(/^\/(?:embed|shorts|live|v)\/([\w-]{11})/);
-   if(m)return m[1];
-  }
- }catch(e){}
- const rx=s.match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/)([\w-]{11})/);
- return rx?rx[1]:"";
-}
-function clearSearchUI(){if(!R)return;R.srList=[];const sr=$("#sr");if(sr)sr.innerHTML=""}
-function paintSearchResults(items,errMsg){
- const sr=$("#sr");if(!sr||!R)return;
- if(errMsg){
-  sr.innerHTML=`<div class="sr-msg">${esc(errMsg)}</div>`;
-  return;
- }
- if(!items||!items.length){sr.innerHTML="";return}
- sr.innerHTML=`<div class="srh"><span>نتایج جستجو (${items.length})</span><button type="button" onclick="clearSearchUI()">بستن</button></div>`+
-  items.map((it,idx)=>`<button type="button" class="sri" onclick="pickSearch(${idx})">${it.thumb?`<img src="${esc(it.thumb)}" alt="" loading="lazy">`:""}<span class="srt"><b>${esc(it.title)}</b><span>${esc(it.channel||"YouTube")}</span></span><span class="srp">${R.cur?"+ صف":"پخش"}</span></button>`).join("");
-}
-function pickSearch(idx){
- if(!R||!R.srList||!R.srList[idx])return;
- const it=R.srList[idx],k=R.kind||"m";
- if(k==="f"&&R.cam)return toast("ابتدا دوربین را ببندید");
- clearSearchUI();
- if(R.cur){
-  if(R.pq.length>=3)return toast("صف پر است؛ حداکثر ۳ مورد");
-  R.pq.push({id:it.id,u:"",k,title:it.title.slice(0,80)});
-  bc({t:"pq",q:R.pq});paintQ();toast("به صف پخش اضافه شد");
-  return;
- }
- play(it.id,k,0,"",S.id);bc({t:"media",id:it.id,k,by:S.id});
-}
 function stopMedia(b){R.eqNA="";clearInterval(R.tm);try{R.yt&&R.yt.destroy()}catch(e){}R.yt=null;R.cur=null;R.pl=false;$("#mx").innerHTML="";drawMem();paintMsgs();if(b&&canCtl())bc({t:"stop"})}
 async function doSearch(){
- if(!R)return;
- const inp=$("#q");if(!inp)return;
- const q=inp.value.trim();if(!q)return;
- if(!canCtl())return toast("جستجو برای شما فعال نیست");
+ const q=$("#q").value.trim();if(!q)return;if(!canCtl())return toast("جستجو برای شما فعال نیست");
  if(!R.kind){R.kind="m";mk()}
  if(R.kind=="f"&&R.cam)return toast("ابتدا دوربین را ببندید");
- if(R.srBusy)return;
- const directId=extractYTId(q);
- if(directId){
-  clearSearchUI();
-  if(R.cur){
-   if(R.pq.length>=3)return toast("صف پر است؛ حداکثر ۳ مورد");
-   R.pq.push({id:directId,u:"",k:R.kind,title:"ویدیوی یوتیوب"});
-   bc({t:"pq",q:R.pq});paintQ();inp.value="";toast("به صف پخش اضافه شد");
-   return;
-  }
-  inp.value="";
-  play(directId,R.kind,0,"",S.id);bc({t:"media",id:directId,k:R.kind,by:S.id});
-  return;
+ let id=(q.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/)||[])[1];
+ if(!id&&CONFIG.YT_KEY){
+  try{
+   const res=await fetch("https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=1&videoEmbeddable=true&q="+encodeURIComponent(q)+"&key="+CONFIG.YT_KEY);
+   const d=await res.json();
+   if(!res.ok||d.error)throw new Error(d.error&&d.error.message?d.error.message:"HTTP "+res.status);
+   id=d.items&&d.items[0]&&d.items[0].id?d.items[0].id.videoId:"";
+  }catch(e){return toast("جستجوی یوتیوب ناموفق بود؛ خطای API یا محدودیت شبکه")}
  }
- if(/^https?:\/\//i.test(q)||q.includes("youtu")){
-  return paintSearchResults([],"لینک یوتیوب معتبر نیست یا شناسه ۱۱ رقمی ویدیو در آن وجود ندارد.");
- }
- if(!CONFIG.YT_KEY){
-  return paintSearchResults([],"کلید YouTube Data API در تنظیمات (CONFIG.YT_KEY) ثبت نشده است؛ فعلاً می‌توانید لینک مستقیم یوتیوب را وارد کنید.");
- }
- R.srBusy=true;const sb=$("#sbtn");if(sb)sb.classList.add("ld");
- const ac=new AbortController(),to=setTimeout(()=>ac.abort(),10000);
- try{
-  const queryText=R.kind==="f"?(q+" فیلم کامل"):q;
-  const url="https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=6&videoEmbeddable=true&q="+encodeURIComponent(queryText)+"&key="+encodeURIComponent(CONFIG.YT_KEY);
-  const res=await fetch(url,{signal:ac.signal});
-  let d={};try{d=await res.json()}catch(e){}
-  if(!res.ok||d.error){
-   const reason=(d.error&&d.error.errors&&d.error.errors[0]&&d.error.errors[0].reason)||"";
-   const apiMsg=(d.error&&d.error.message)||("HTTP "+res.status);
-   if(reason==="quotaExceeded"||reason==="dailyLimitExceeded"){
-    paintSearchResults([],"سهمیه روزانه YouTube API تمام شده است. می‌توانید لینک مستقیم یوتیوب را وارد کنید.");
-   }else if(res.status===403||reason==="accessNotConfigured"||reason==="ipRefererBlocked"||reason==="keyInvalid"){
-    paintSearchResults([],"کلید YouTube API روی این دامنه مجاز نیست یا غیرفعال است ("+reason+"). لینک مستقیم یوتیوب بدون کلید کار می‌کند.");
-   }else{
-    paintSearchResults([],"خطا در جستجوی یوتیوب: "+apiMsg);
-   }
-   return;
-  }
-  const items=(d.items||[]).map(it=>({
-   id:it.id&&it.id.videoId||"",
-   title:(it.snippet&&it.snippet.title)||"ویدیوی یوتیوب",
-   channel:(it.snippet&&it.snippet.channelTitle)||"",
-   thumb:(it.snippet&&it.snippet.thumbnails&&it.snippet.thumbnails.default&&it.snippet.thumbnails.default.url)||""
-  })).filter(x=>/^[\w-]{11}$/.test(x.id));
-  if(!items.length){
-   paintSearchResults([],"نتیجه‌ای برای این عبارت پیدا نشد؛ عبارت دیگری بنویسید یا لینک یوتیوب وارد کنید.");
-   return;
-  }
-  R.srList=items;
-  paintSearchResults(items,"");
- }catch(e){
-  const isAbort=e&&e.name==="AbortError";
-  paintSearchResults([],isAbort?"زمان پاسخ سرور یوتیوب تمام شد؛ اینترنت را بررسی کنید.":"خطای شبکه در اتصال به یوتیوب؛ لینک مستقیم را امتحان کنید.");
- }finally{
-  clearTimeout(to);
-  if(R)R.srBusy=false;
-  const b=$("#sbtn");if(b)b.classList.remove("ld");
- }
+ if(!id)return toast("نتیجه‌ای پیدا نشد؛ لینک یوتیوب را امتحان کنید");
+ play(id,R.kind,0,"",S.id);bc({t:"media",id,k:R.kind,by:S.id});
 }
 function h5(el){return{el,playVideo(){el.play().catch(()=>{})},pauseVideo(){el.pause()},seekTo(t){try{el.currentTime=t}catch(e){}},getCurrentTime(){return el.currentTime||0},getDuration(){return isFinite(el.duration)?el.duration:0},setPlaybackQuality(){},destroy(){el.onplay=el.onpause=el.onended=el.onerror=null;try{el.pause();el.removeAttribute("src");el.load()}catch(e){}}}}
 function mstate(s){if(!R)return;R.pl=s==1;const b=$("#ppb");if(b)b.textContent=R.pl?"❚❚":"▶";if((s==1||s==2)&&canCtl()&&!R.rem)bc({t:"ctl",a:s==1?"play":"pause"});if(s==0)onEnded()}
@@ -1220,7 +1038,7 @@ function onEnded(){if(R&&R.cur&&R.cur.by==S.id&&R.pq.length)nextQ()}
 function mediaErr(){if(!R||!R.cur)return;toast("این رسانه قابل پخش نیست");const mine=R.cur.by==S.id;stopMedia();if(mine){if(R.pq.length)nextQ();else bc({t:"stop"})}}
 async function play(id,k,t0,u,by){
  if(!R)return;if(!u){await loadYT();if(!R)return}
- stopMedia();clearSearchUI();R.kind=k;mk();R.cur={id:id||"",k,u:u||"",by:by||""};
+ stopMedia();R.kind=k;mk();R.cur={id:id||"",k,u:u||"",by:by||""};
  const c=canCtl()?`<button ${k=="f"?"":'class="pp" '}onclick="closeMedia()">${k=="f"?"بستن":"✕"}</button>`:"";
  $("#mx").innerHTML=k=="f"?`<div id="fw"><div id="ytp"></div><div class="ov"><button id="fsb" onclick="fs()">تمام صفحه</button><button id="lnd" onclick="land()">افقی</button>${c}${RY.eqBtn(k)}</div></div>`
  :`<div id="mp"><div id="ytm"><div id="ytp"></div></div><button class="pp" id="ppb" onclick="pp()">▶</button><input type="range" id="sk" min="0" max="100" step="0.1" value="0" oninput="R.drag=1" onchange="seek(this.value)">${c}${RY.eqBtn(k)}</div>`;
@@ -1359,7 +1177,7 @@ async function connectLK(){
    else if(mdOf(p).role=="owner"&&d.t=="admin"){const m=R.M.get(d.id);if(m){m.role="admin";drawMem()}}
    else if(adm&&d.t=="end")exit();
   });
-  R.thumb=await thumb();await room.connect(CONFIG.LIVEKIT_URL,t.token);R.lk=room;bc({t:"prof",p:R.thumb});room.startAudio().catch(()=>{});if(R.mic&&!R.lkMicEnabled){setLKMicOnce(room,true).catch(()=>{if(R)paintMicUI(false)})}room.remoteParticipants.forEach(add);{const mm=me();if(mm)mm.q=room.localParticipant.connectionQuality||"unknown";drawMem()}
+  R.thumb=await thumb();await room.connect(CONFIG.LIVEKIT_URL,t.token);R.lk=room;bc({t:"prof",p:R.thumb});room.startAudio().catch(()=>{});if(R.mic&&!R.lkMicEnabled){setLKMicOnce(room,true).catch(()=>{if(R){R.mic=false;const b=$("#bm");if(b){b.classList.remove("on");b.classList.add("off")}}})}room.remoteParticipants.forEach(add);{const mm=me();if(mm)mm.q=room.localParticipant.connectionQuality||"unknown";drawMem()}
  }catch(e){toast("اتصال LiveKit برقرار نشد: "+(e.message||""))}
 }
 /* ---- نام برنامه، تم‌ها، صف ---- */
@@ -1655,7 +1473,7 @@ const DICT=new Map();
 ["تغییر نام","Change name","Name ändern","تغيير الاسم","名前を変更"],
 ["نام جدید","New name","Neuer Name","الاسم الجديد","新しい名前"],
 ["تایید","Confirm","Bestätigen","تأكيد","確認"],
-["لغو","Cancel","Abbrechen","إغلاق","キャンセル"],
+["لغو","Cancel","Abbrechen","إلغاء","キャンセル"],
 ["بستن","Close","Schließen","إغلاق","閉じる"],
 ["لینک پشتیبانی هنوز تنظیم نشده","Support link isn't set yet","Support-Link ist noch nicht eingerichtet","لم يتم ضبط رابط الدعم بعد","サポートリンクが未設定です"],
 ["فعالیتی ثبت نشده.","No activity recorded.","Keine Aktivität aufgezeichnet.","لا يوجد نشاط مسجّل.","アクティビティはありません。"],
@@ -1758,435 +1576,574 @@ const DICT=new Map();
 ["۱۰ دقیقه","10 minutes","10 Minuten","10 دقائق","10分"],
 ["هیچ‌وقت پاک نشود","Never delete","Nie löschen","عدم الحذف أبدًا","削除しない"],
 ["پیام‌ها پاک نمی‌شوند.","Messages are not deleted.","Nachrichten werden nicht gelöscht.","لا يتم حذف الرسائل.","メッセージは削除されません。"],
-[" با دوبار لمس روی هر پیام می‌توانید به آن پاسخ بدهید."," Double-tap any message to reply to it."," Tippe doppelt auf eine Nachricht, um darauf zu antworten."," انقر مرتين على أي رسالة للرد عليها."," メッセージをダブルタップすると返信できます。"],
-[" پاسخ دادن به پیام‌ها فقط در حالت‌های بالاتر از ۱۵ ثانیه فعال است."," Replying to messages is only active in modes longer than 15 seconds."," Antworten auf Nachrichten ist nur bei Modi über 15 Sekunden aktiv."," الرد على الرسائل متاح فقط في الأوضاع الأطول من 15 ثانية."," 返信機能は15秒より長い設定でのみ有効です。"],
-["ماندگاری پیام‌ها","Message lifetime","Nachrichtendauer","مدة بقاء الرسائل","メッセージの表示時間"],
+["با دوبار لمس روی هر پیام می‌توانید به آن پاسخ بدهید.","Double-tap any message to reply to it.","Tippe doppelt auf eine Nachricht, um zu antworten.","اضغط مرتين على أي رسالة للرد عليها.","メッセージをダブルタップすると返信できます。"],
+["پاسخ دادن به پیام‌ها فقط در حالت‌های بالاتر از ۱۵ ثانیه فعال است.","Replying is only available for settings above 15 seconds.","Antworten ist nur bei Einstellungen über 15 Sekunden möglich.","الرد متاح فقط عند الإعدادات التي تزيد عن 15 ثانية.","返信は15秒より長い設定でのみ利用できます。"],
+["ماندگاری پیام‌ها","Message lifetime","Nachrichtendauer","مدة بقاء الرسائل","メッセージの保持時間"],
 ["چت فعال باشد","Chat enabled","Chat aktiviert","تفعيل الدردشة","チャットを有効にする"],
-["فقط مدیران می‌توانند این تنظیمات را تغییر دهند.","Only admins can change these settings.","Nur Admins können diese Einstellungen ändern.","يمكن للمشرفين فقط تغيير هذه الإعدادات.","管理者のみがこれらの設定を変更できます。"],
-["در صف پخش","In playback queue","In der Wiedergabeliste","في قائمة التشغيل","再生キュー"],
-["رسانه","Media","Medien","وسائط","メディア"],
-["صف پر است؛ حداکثر ۳ مورد","Queue is full; maximum 3 items","Warteschlange ist voll; maximal 3 Einträge","القائمة ممتلئة؛ الحد الأقصى 3 عناصر","キューがいっぱいです（最大3件）"],
-["صاحب این ویدیو اجازه پخش در برنامه‌های دیگر را نداده است","The video owner doesn't allow playback in other apps","Der Videoinhaber erlaubt keine Wiedergabe in anderen Apps","لم يسمح مالك الفيديو بالتشغيل في تطبيقات أخرى","動画の所有者が他のアプリでの再生を許可していません"],
-["این ویدیو پیدا نشد یا خصوصی است","Video not found or is private","Video nicht gefunden oder privat","لم يتم العثور على الفيديو أو أنه خاص","動画が見つからないか非公開です"],
+["فقط مدیران می‌توانند این تنظیمات را تغییر دهند.","Only admins can change these settings.","Nur Admins können diese Einstellungen ändern.","يمكن للمشرفين فقط تغيير هذه الإعدادات.","この設定は管理者のみ変更できます。"],
+["در صف پخش","Up next","Als Nächstes","في قائمة التشغيل","再生キュー"],
+["رسانه","Media","Medium","وسائط","メディア"],
+["ویدیوی یوتیوب","YouTube video","YouTube-Video","فيديو يوتيوب","YouTube動画"],
+["صاحب این ویدیو اجازه پخش در برنامه‌های دیگر را نداده است","The owner doesn't allow this video to play in other apps","Der Besitzer erlaubt die Wiedergabe in anderen Apps nicht","صاحب الفيديو لا يسمح بتشغيله في تطبيقات أخرى","この動画は他のアプリでの再生が許可されていません"],
+["این ویدیو پیدا نشد یا خصوصی است","This video wasn't found or is private","Dieses Video wurde nicht gefunden oder ist privat","لم يتم العثور على الفيديو أو أنه خاص","この動画は見つからないか非公開です"],
 ["پخش زنده پشتیبانی نمی‌شود","Live streams aren't supported","Livestreams werden nicht unterstützt","البث المباشر غير مدعوم","ライブ配信には対応していません"],
-["بررسی لینک ممکن نشد؛ اینترنت را بررسی کنید","Couldn't verify the link; check your internet","Link konnte nicht geprüft werden; Internet prüfen","تعذّر التحقق من الرابط؛ تحقق من الإنترنت","リンクを確認できませんでした。通信状況を確認してください"],
-["از این لینک پاسخی نیامد؛ قابل پخش نیست","No response from this link; can't play","Keine Antwort von diesem Link; nicht abspielbar","لا توجد استجابة من هذا الرابط؛ غير قابل للتشغيل","リンクから応答がありません。再生できません"],
-["این لینک فایل صوتی یا تصویری قابل پخش نیست","This link isn't a playable audio or video file","Dieser Link ist keine abspielbare Audio- oder Videodatei","هذا الرابط ليس ملف صوت أو فيديو قابل للتشغيل","再生可能な音声または動画ファイルではありません"],
+["بررسی لینک ممکن نشد؛ اینترنت را بررسی کنید","Couldn't check the link; check your internet","Link konnte nicht geprüft werden; prüfe dein Internet","تعذّر فحص الرابط؛ تحقق من الإنترنت","リンクを確認できません。ネット接続をご確認ください"],
+["از این لینک پاسخی نیامد؛ قابل پخش نیست","No response from this link; it can't be played","Keine Antwort von diesem Link; nicht abspielbar","لا استجابة من هذا الرابط؛ لا يمكن تشغيله","このリンクから応答がなく、再生できません"],
+["این لینک فایل صوتی یا تصویری قابل پخش نیست","This link isn't a playable audio or video file","Dieser Link ist keine abspielbare Audio- oder Videodatei","هذا الرابط ليس ملفًا صوتيًا أو مرئيًا قابلًا للتشغيل","このリンクは再生可能な音声・動画ファイルではありません"],
 ["این یک لینک معتبر نیست","This isn't a valid link","Das ist kein gültiger Link","هذا ليس رابطًا صالحًا","有効なリンクではありません"],
-["فقط لینک https پشتیبانی می‌شود","Only https links are supported","Nur https-Links werden unterstützt","يتم دعم روابط https فقط","httpsのリンクのみ対応しています"],
-["لینک ویدیوی یوتیوب کامل نیست","The YouTube video link is incomplete","Der YouTube-Videolink ist unvollständig","رابط فيديو يوتيوب غير مكتمل","YouTubeの動画リンクが不完全です"],
-["لینک خیلی طولانی است","The link is too long","Der Link ist zu طولانی","الرابط طويل جدًا","リンクが長すぎます"],
+["فقط لینک https پشتیبانی می‌شود","Only https links are supported","Nur https-Links werden unterstützt","روابط https فقط هي المدعومة","httpsリンクのみ対応しています"],
+["لینک ویدیوی یوتیوب کامل نیست","The YouTube video link is incomplete","Der YouTube-Link ist unvollständig","رابط فيديو يوتيوب غير مكتمل","YouTube動画のリンクが不完全です"],
+["لینک خیلی طولانی است","The link is too long","Der Link ist zu lang","الرابط طويل جدًا","リンクが長すぎます"],
 ["افزودن لینک برای شما فعال نیست","Adding links isn't enabled for you","Links hinzufügen ist für dich nicht aktiviert","إضافة الروابط غير مفعّلة لك","リンクの追加は利用できません"],
-["پخش از لینک","Play from link","Über Link abspielen","التشغيل من رابط","リンクから再生"],
-["لینک یوتیوب یا لینک مستقیم https رسانه را بچسبانید","Paste a YouTube link or direct https media link","YouTube-Link oder direkten https-Medienlink einfügen","الصق رابط يوتيوب أو رابط وسائط https مباشر","YouTubeのリンクまたは直接のhttpsメディアリンクを貼り付け"],
-["فقط لینک یوتیوب و لینک مستقیم https فایل صوتی یا تصویری؛ پخش زنده پشتیبانی نمی‌شود.","Only YouTube links and direct https audio/video file links; live streams aren't supported.","Nur YouTube-Links und direkte https-Audio-/Videolinks; Livestreams werden nicht unterstützt.","فقط روابط يوتيوب وروابط ملفات الصوت أو الفيديو المباشرة https؛ البث المباشر غير مدعوم.","YouTubeリンクと直接のhttps音声・動画リンクのみ対応（ライブ配信不可）。"],
-["در حال بررسی لینک…","Checking link…","Link wird geprüft…","جارٍ التحقق من الرابط…","リンクを確認中…"],
-["قابل پخش است","Playable","Abspielbar","قابل للتشغيل","再生可能"],
-["افزودن به صف","Add to queue","Zur Warteschlange","إضافة إلى القائمة","キューに追加"],
+["پخش از لینک","Play from link","Von Link abspielen","تشغيل من رابط","リンクから再生"],
+["لینک یوتیوب یا لینک مستقیم https رسانه را بچسبانید","Paste a YouTube link or a direct https media link","YouTube-Link oder direkten https-Medienlink einfügen","الصق رابط يوتيوب أو رابطًا مباشرًا https للوسائط","YouTubeリンクまたはhttpsのメディア直リンクを貼り付け"],
+["فقط لینک یوتیوب و لینک مستقیم https فایل صوتی یا تصویری؛ پخش زنده پشتیبانی نمی‌شود.","Only YouTube links and direct https audio or video file links; live streams aren't supported.","Nur YouTube-Links und direkte https-Links zu Audio- oder Videodateien; Livestreams werden nicht unterstützt.","روابط يوتيوب وروابط https المباشرة لملفات الصوت أو الفيديو فقط؛ البث المباشر غير مدعوم.","YouTubeリンクと、音声・動画ファイルのhttps直リンクのみ。ライブ配信は非対応です。"],
+["در حال بررسی لینک…","Checking the link…","Link wird geprüft…","جارٍ فحص الرابط…","リンクを確認中…"],
+["قابل پخش است","Playable","Abspielbar","قابل للتشغيل","再生できます"],
+["افزودن به صف","Add to queue","Zur Warteschlange hinzufügen","إضافة إلى القائمة","キューに追加"],
 ["پخش","Play","Abspielen","تشغيل","再生"],
-["به صف پخش اضافه شد","Added to playback queue","Zur Wiedergabeliste hinzugefügt","تمت الإضافة إلى قائمة التشغيل","再生キューに追加しました"],
+["صف پر است؛ حداکثر ۳ مورد","Queue is full; maximum 3 items","Warteschlange voll; maximal 3 Einträge","القائمة ممتلئة؛ الحد الأقصى 3","キューがいっぱいです（最大3件）"],
+["به صف پخش اضافه شد","Added to the play queue","Zur Wiedergabeliste hinzugefügt","تمت الإضافة إلى قائمة التشغيل","再生キューに追加しました"],
+["قطع","Hang up","Auflegen","إنهاء","切る"],
+["جواب","Answer","Annehmen","رد","応答"],
+["تماس ورودی","Incoming call","Eingehender Anruf","مكالمة واردة","着信"],
+["تماس صوتی ویسکال…","VisCall voice call…","VisCall-Sprachanruf…","مكالمة صوتية فيسكال…","ビスコール音声通話…"],
+["تماس را قطع کرد","Hung up the call","Hat aufgelegt","أنهى المكالمة","通話を切りました"],
+["در حال بازی مافیا رویال است","Is playing Mafia Royale","Spielt Mafia Royale","يلعب مافيا رويال","マフィア・ロイヤルをプレイ中"],
+["در ویسکال است","Is in VisCall","Ist in VisCall","في فيسكال","ビスコールにいます"],
+["وضعیت اینترنت ROYAL","ROYAL internet status","ROYAL-Internetstatus","حالة إنترنت ROYAL","ROYALのネット状態"],
+["در حال بررسی…","Checking…","Wird geprüft…","جارٍ الفحص…","確認中…"],
+["وضعیت اینترنت شما","Your internet status","Dein Internetstatus","حالة إنترنتك","あなたのネット状態"],
+["اینترنت قطع است","Offline","Offline","لا يوجد اتصال بالإنترنت","オフライン"],
+["اتصال برقرار نشد","Couldn't connect","Verbindung fehlgeschlagen","تعذّر الاتصال","接続できません"],
+["خوب","Good","Gut","جيد","良好"],
+["ضعیف","Weak","Schwach","ضعيف","弱い"],
+["افتضاح","Terrible","Schlecht","سيئ جدًا","非常に悪い"],
 ["زبان","Language","Sprache","اللغة","言語"],
-["در حال بررسی…","Checking…","Wird geprüft…","جارٍ التحقق…","確認中…"],
-["وضعیت اینترنت ROYAL","ROYAL connection status","ROYAL-Verbindungsstatus","حالة اتصال ROYAL","ROYALの接続状態"],
-["وضعیت اینترنت شما","Your connection status","Dein Verbindungsstatus","حالة اتصالك","あなたの接続状態"],
-["دریافت دعوت‌ها ناموفق: ","Failed to load invitations: ","Einladungen konnten nicht geladen werden: ","فشل تحميل الدعوات: ","招待の読み込みに失敗しました："],
-["اتصال LiveKit برقرار نشد: ","Couldn't connect to LiveKit: ","Verbindung zu LiveKit fehlgeschlagen: ","تعذّر الاتصال بـ LiveKit: ","LiveKitに接続できませんでした："],
-["پخش‌کننده بازی","Game player","Spieler","مشغّل اللعبة","ゲームプレイヤー"],
-["بستن بازی","Close game","Spiel schließen","إغلاق اللعبة","ゲームを閉じる"],
-["چرخش صفحه","Rotate screen","Bildschirm drehen","تدوير الشاشة","画面を回転"],
-["اطلاعات بازی","Game info","Spielinfos","معلومات اللعبة","ゲーム情報"],
-["آماده‌سازی بازی…","Preparing game…","Spiel wird vorbereitet…","جارٍ تجهيز اللعبة…","ゲームを準備中…"],
-["باز کردن در پنجره جدید ↗","Open in new window ↗","In neuem Fenster öffnen ↗","فتح في نافذة جديدة ↗","新しいウィンドウで開く ↗"],
-["نمایش همه","Show all","Alle anzeigen","عرض الكل","すべて表示"],
-["صفحه قبل","Previous page","Vorherige Seite","الصفحة السابقة","前のページ"],
-["صفحه بعد","Next page","Nächste Seite","الصفحة التالية","次のページ"],
-["درباره بازی","About the game","Über das Spiel","حول اللعبة","ゲームについて"],
-["روش بازی","How to play","Spielanleitung","طريقة اللعب","遊び方"],
-["برچسب‌ها","Tags","Tags","الوسوم","タグ"],
-["اطلاعات بیشتر ثبت نشده است.","No more info available.","Keine weiteren Infos verfügbar.","لا تتوفر معلومات إضافية.","追加情報はありません。"],
-["دریافت فهرست بازی‌ها ناموفق بود","Failed to load the game list","Spielliste konnte nicht geladen werden","تعذّر تحميل قائمة الألعاب","ゲーム一覧の取得に失敗しました"],
-["ممکن است اینترنت ضعیف باشد یا سرور در دسترس نباشد.","Your connection may be weak or the server unavailable.","Deine Verbindung ist möglicherweise schwach oder der Server nicht erreichbar.","قد يكون الاتصال ضعيفًا أو الخادم غير متاح.","通信が不安定か、サーバーに接続できません。"],
-["تلاش دوباره","Try again","Erneut versuchen","إعادة المحاولة","再試行"],
-["بازی‌های آنلاین","Online games","Online-Spiele","ألعاب أونلاين","オンラインゲーム"],
-["جستجوی بازی…","Search games…","Spiele suchen…","ابحث عن لعبة…","ゲームを検索…"],
-["بارگذاری بیشتر","Load more","Mehr laden","تحميل المزيد","もっと読み込む"],
-["در حال دریافت بازی‌ها…","Loading games…","Spiele werden geladen…","جارٍ تحميل الألعاب…","ゲームを読み込み中…"],
-["بازی‌ای با این فیلتر پیدا نشد.","No games found with this filter.","Keine Spiele mit diesem Filter gefunden.","لم يتم العثور على ألعاب بهذا الفلتر.","この条件に一致するゲームはありません。"],
+["ویسکال","VisCall","VisCall","فيسكال","ビスコール"],
+["کاتالوگ بازی‌ها","Game catalog","Spielkatalog","كتالوج الألعاب","ゲームカタログ"],
+["جستجوی بازی...","Search games...","Spiele suchen...","ابحث عن لعبة...","ゲームを検索..."],
 ["همه","All","Alle","الكل","すべて"],
-["اکشن","Action","Action","أكشن","アクション"],
-["معمایی","Puzzle","Rätsel","ألغاز","パズル"],
-["ورزشی","Sports","Sport","رياضة","スポーツ"],
-["مسابقه‌ای","Racing","Rennen","سباقات","レース"],
-["فکری","Brain","Denkspiele","ذكاء","脳トレ"],
-["ماجراجویی","Adventure","Abenteuer","مغامرات","アドベンチャー"],
 ["آرکید","Arcade","Arcade","أركيد","アーケード"],
-["تیراندازی","Shooting","Shooter","تصويب","シューティング"],
-["استراتژیک","Strategy","Strategie","استراتيجية","ストラテジー"],
-["تخته‌ای","Board","Brettspiele","ألعاب لوحية","ボードゲーム"],
-["کارتی","Card","Kartenspiele","ألعاب ورق","カード"],
-["کودکان","Kids","Kinder","أطفال","キッズ"],
-["پلتفرمر","Platformer","Platformer","منصات","プラットフォーマー"],
-["دخترانه","Girls","Mädchen","بنات","ガールズ"],
-["سه‌بعدی","3D","3D","ثلاثي الأبعاد","3D"],
-["دونفره","2 Player","2 Spieler","لاعبان","2人用"],
-["آشپزی","Cooking","Kochen","طبخ","料理"],
-["فوتبال","Football","Fußball","كرة القدم","サッカー"],
-["بسکتبال","Basketball","Basketball","كرة السلة","バスケットボール"],
-["کلمات","Word","Wortspiele","كلمات","ワード"],
-["کلاسیک","Classic","Klassiker","كلاسيكي","クラシック"],
-["موبایل","Mobile","Mobil","موبايل","モバイル"],
-["تاچ","Touch","Touch","لمس","タッチ"],
-["تک‌نفره","Single Player","Einzelspieler","لاعب واحد","1人用"],
-["چندنفره","Multiplayer","Mehrspieler","متعدد اللاعبين","マルチプレイ"],
-["گرافیک فضایی","Cosmos graphics","Kosmos-Grafik","رسومات الفضاء","コスモス描画"],
-["کم‌مصرف (بدون انیمیشن سنگین)","Low-power (no heavy animation)","Energiesparend (ohne schwere Animationen)","توفير الطاقة (بدون رسوم متحركة ثقيلة)","省電力（重いアニメーションなし）"],
-["پخش دوباره فیلم ورود","Replay intro film","Intro-Film erneut abspielen","إعادة تشغيل فيلم البداية","イントロ映像を再生"],
-["رد شدن","Skip","Überspringen","تخطي","スキップ"],
-["کیهان بیدار می‌شود…","The cosmos awakens…","Der Kosmos erwacht…","الكون يستيقظ…","宇宙が目覚める…"],
-["سفینه‌ها از راه می‌رسند","Ships are arriving","Schiffe treffen ein","السفن تصل","宇宙船が到着"],
-["همه سیاره‌ها فعال شدند","All planets activated","Alle Planeten aktiviert","تم تفعيل كل الكواكب","すべての惑星が起動"]
-].forEach(r=>DICT.set(NRM(r[0]),r));
-function tr(s){
- const l=S.lang||"fa";if(l=="fa"||!s)return s;const i=LCI[l];
- let m,n=NRM(s),r=DICT.get(n);if(r)return r[i];
- if(m=s.match(/^خوش آمدی، (.+)$/))return({en:"Welcome, $",de:"Willkommen, $",ar:"مرحبًا، $",ja:"ようこそ、$"})[l].replace("$",m[1]);
- if(m=s.match(/^کاربر (\S+)$/))return({en:"User $",de:"Nutzer $",ar:"مستخدم $",ja:"ユーザー $"})[l].replace("$",m[1]);
- if(m=s.match(/^اتاق (\S+)$/))return({en:"Room $",de:"Raum $",ar:"غرفة $",ja:"ルーム $"})[l].replace("$",m[1]);
- if(m=s.match(/^دعوت از (.+)$/))return({en:"Invite from $",de:"Einladung von $",ar:"دعوة من $",ja:"$ からの招待"})[l].replace("$",m[1]);
- if(m=s.match(/^پاسخ به (.+)$/))return({en:"Reply to $",de:"Antwort an $",ar:"رد على $",ja:"$ への返信"})[l].replace("$",m[1]);
- if(m=s.match(/^درخواست مخاطب برای (.+)$/))return({en:"Contact request to $",de:"Kontaktanfrage an $",ar:"طلب صداقة إلى $",ja:"$ への連絡先リクエスト"})[l].replace("$",m[1]);
- if(m=s.match(/^(قبول|رد) درخواست (.+)$/)){const a=m[1]=="قبول";return({en:a?"Accepted request from $":"Declined request from $",de:a?"Anfrage von $ angenommen":"Anfrage von $ abgelehnt",ar:a?"تم قبول طلب $":"تم رفض طلب $",ja:a?"$ のリクエストを承認":"$ のリクエストを拒否"})[l].replace("$",m[2])}
- if(m=s.match(/^(ایجاد|ورود به) اتاق (\S+)$/)){const a=m[1]=="ایجاد";return({en:a?"Created room $":"Joined room $",de:a?"Raum $ erstellt":"Raum $ beigetreten",ar:a?"تم إنشاء الغرفة $":"تم دخول الغرفة $",ja:a?"ルーム $ を作成":"ルーム $ に参加"})[l].replace("$",m[2])}
- if(m=s.match(/^پیام‌ها پس از (.+) از صفحه پاک می‌شوند\.$/))return({en:"Messages are deleted after $.",de:"Nachrichten werden nach $ gelöscht.",ar:"تُحذف الرسائل بعد $.",ja:"メッセージは $ 後に削除されます。"})[l].replace("$",tr(m[1]));
- if(m=s.match(/^(\d+) نفر$/))return({en:"$ people",de:"$ Personen",ar:"$ أشخاص",ja:"$人"})[l].replace("$",m[1]);
- if(m=s.match(/^خطای سرور \((\d+)\)$/))return({en:"Server error ($)",de:"Serverfehler ($)",ar:"خطأ في الخادم ($)",ja:"サーバーエラー ($)"})[l].replace("$",m[1]);
- if(m=s.match(/^(.+) \(قفل\)$/))return tr(m[1])+({en:" (Locked)",de:" (Gesperrt)",ar:" (مقفل)",ja:"（ロック中）"})[l];
- if(m=s.match(/^(دریافت دعوت‌ها ناموفق: |اتصال LiveKit برقرار نشد: )(.*)$/))return tr(m[1])+tr(m[2]);
- const sp=s.split("، ");if(sp.length>1)return sp.map(tr).join(l=="ja"?"、":l=="ar"?"، ":", ");
- const sp2=s.split("؛ ");if(sp2.length>1)return sp2.map(tr).join(l=="ja"?"。":l=="ar"?"؛ ":"; ");
- return s;
+["فکری","Puzzle","Denkspiele","ألغاز","パズル"],
+["مسابقه‌ای","Competitive","Wettbewerb","تنافسي","対戦"],
+["اکشن","Action","Action","أكشن","アクション"],
+["استراتژی","Strategy","Strategie","استراتيجية","ストラテジー"],
+["ماجراجویی","Adventure","Abenteuer","مغامرات","アドベンチャー"],
+["ورزشی","Sports","Sport","رياضة","スポーツ"],
+["سرگرمی","Casual","Unterhaltung","ترفيه","カジュアル"],
+["سایر","Other","Sonstige","أخرى","その他"],
+["اورجینال","Original","Original","أصلي","オリジナル"],
+["دسکتاپ","Desktop","Desktop","سطح المكتب","デスクトップ"],
+["نمایش بیشتر","Show more","Mehr anzeigen","عرض المزيد","もっと見る"],
+["بازی‌ای پیدا نشد","No games found","Keine Spiele gefunden","لم يتم العثور على ألعاب","ゲームが見つかりません"],
+["اتصال به کاتالوگ بازی‌ها برقرار نشد","Couldn't connect to the game catalog","Verbindung zum Spielekatalog fehlgeschlagen","تعذّر الاتصال بكتالوج الألعاب","ゲームカタログに接続できません"],
+["اینترنت را بررسی کنید و دوباره تلاش کنید.","Check your internet and try again.","Prüfe dein Internet und versuche es erneut.","تحقق من الإنترنت وحاول مرة أخرى.","ネット接続を確認して、もう一度お試しください。"],
+["تلاش دوباره","Try again","Erneut versuchen","حاول مرة أخرى","再試行"],
+["بارگذاری دوباره","Reload","Neu laden","إعادة التحميل","再読み込み"],
+["توضیحات","Details","Details","التفاصيل","詳細"],
+["در حال بارگذاری بازی…","Loading the game…","Spiel wird geladen…","جارٍ تحميل اللعبة…","ゲームを読み込み中…"],
+["اگر بازی باز نشد، بارگذاری دوباره را بزنید یا آن را در PlayKovo باز کنید.","If the game doesn't open, press reload or open it on PlayKovo.","Wenn das Spiel nicht startet, lade neu oder öffne es auf PlayKovo.","إذا لم تفتح اللعبة، اضغط إعادة التحميل أو افتحها على PlayKovo.","ゲームが開かない場合は、再読み込みするかPlayKovoで開いてください。"],
+["ادامه در سایت PlayKovo","Continue on PlayKovo","Auf PlayKovo fortfahren","المتابعة على PlayKovo","PlayKovoで続ける"],
+["این بازی فقط برای کامپیوتر است","This game is for computers only","Dieses Spiel ist nur für Computer","هذه اللعبة للكمبيوتر فقط","このゲームはパソコン専用です"]
+
+].forEach(r=>DICT.set(NRM(r[0]),r.slice(1)));
+const PATS=[
+["^اتاق (\\S+)$","Room {1}","Raum {1}","الغرفة {1}","ルーム {1}"],
+["^ایجاد اتاق (\\S+)$","Created room {1}","Raum {1} erstellt","تم إنشاء الغرفة {1}","ルーム {1} を作成"],
+["^ورود به اتاق (\\S+)$","Joined room {1}","Raum {1} beigetreten","دخول الغرفة {1}","ルーム {1} に入室"],
+["^دعوت از (.+)$","Invitation from {1}","Einladung von {1}","دعوة من {1}","{1} からの招待"],
+["^دریافت دعوت‌ها ناموفق: (.+)$","Couldn't load invitations: {t1}","Einladungen konnten nicht geladen werden: {t1}","تعذّر تحميل الدعوات: {t1}","招待を読み込めません: {t1}"],
+["^درخواست مخاطب برای (.+)$","Contact request for {1}","Kontaktanfrage für {1}","طلب جهة اتصال لـ {1}","{1} への連絡先リクエスト"],
+["^قبول درخواست (.+)$","Accepted request {1}","Anfrage {1} angenommen","تم قبول طلب {1}","{1} のリクエストを承認"],
+["^رد درخواست (.+)$","Declined request {1}","Anfrage {1} abgelehnt","تم رفض طلب {1}","{1} のリクエストを拒否"],
+["^(\\d+) نفر$","{1} people","{1} Personen","{1} أشخاص","{1}人"],
+["^پاسخ به (.+)$","Reply to {1}","Antwort an {1}","الرد على {1}","{1} に返信"],
+["^تماس بی‌پاسخ از (.*)$","Missed call from {1}","Verpasster Anruf von {1}","مكالمة فائتة من {1}","{1} からの不在着信"],
+["^در حال زنگ زدن به (.+)…$","Calling {1}…","Rufe {1} an…","جارٍ الاتصال بـ {1}…","{1} を呼び出し中…"],
+["^(.+) آنلاین نیست$","{1} isn't online","{1} ist nicht online","{1} غير متصل","{1} はオンラインではありません"],
+["^خطای سرور \\((\\d+)\\)$","Server error ({1})","Serverfehler ({1})","خطأ في الخادم ({1})","サーバーエラー ({1})"],
+["^سرور توکن (\\d+)$","Token server {1}","Token-Server {1}","خادم الرمز {1}","トークンサーバー {1}"],
+["^اتصال LiveKit برقرار نشد: ?(.*)$","LiveKit connection failed: {1}","LiveKit-Verbindung fehlgeschlagen: {1}","تعذّر اتصال LiveKit: {1}","LiveKit接続に失敗: {1}"],
+["^(.+) \\(پیش‌فرض\\)$","{t1} (default)","{t1} (Standard)","{t1} (الافتراضي)","{t1}（デフォルト）"],
+["^(.+) \\(قفل\\)$","{t1} (locked)","{t1} (gesperrt)","{t1} (مقفل)","{t1}（ロック中）"],
+["^پیام‌ها پس از (.+) از صفحه پاک می‌شوند\\.$","Messages disappear after {t1}.","Nachrichten verschwinden nach {t1}.","تختفي الرسائل بعد {t1}.","メッセージは{t1}後に消えます。"],
+["^خوش آمدی، (.+)$","Welcome, {1}","Willkommen, {1}","أهلاً بك، {1}","ようこそ、{1}"],
+["^(\\d+) بازی$","{1} games","{1} Spiele","{1} لعبة","{1}ゲーム"]
+].map(p=>[new RegExp(NRM(p[0])),...p.slice(1)]);
+function trStr(s){
+ const L=LCI[S.lang];if(!L)return null;
+ const n=NRM(s);if(!n)return null;
+ const d=DICT.get(n);if(d)return d[L-1];
+ for(const p of PATS){const m=n.match(p[0]);if(m)return p[L].replace(/\{(t?)(\d)\}/g,(x,t,i)=>t?(trStr(m[i])||m[i]):m[i])}
+ if(n.includes(". ")){let hit=0;const out=n.split(/(?<=\.)\s+/).map(x=>{const r=trStr(x);if(r!==null){hit=1;return r}return x});if(hit)return out.join(" ")}
+ return null;
 }
-let TRQ=0;
-function trSub(root){
- if((S.lang||"fa")=="fa"||!root)return;
- const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
- while(n=w.nextNode()){const p=n.parentElement;if(!p||p.closest("script,style,code,textarea")||!n.nodeValue.trim())continue;
-  const[,a,b,c]=n.nodeValue.match(/^(\s*)([\s\S]*?)(\s*)$/);const t=tr(b);if(t!==b)n.nodeValue=a+t+c}
- root.querySelectorAll("[placeholder],[aria-label]").forEach(el=>{
-  ["placeholder","aria-label"].forEach(k=>{const v=el.getAttribute(k);if(v){const t=tr(v);if(t!==v)el.setAttribute(k,t)}})
- });
-}
-const MO=new MutationObserver(()=>{if(TRQ||(S.lang||"fa")=="fa")return;TRQ=1;queueMicrotask(()=>{TRQ=0;trSub(document.body)})});
-function setLang(l){
- if(!LANGS[l])l="fa";S.lang=l;save();const[,dir]=LANGS[l];
- document.documentElement.lang=l;document.documentElement.dir=dir;mafiaTheme();
- if(R){drawRoom();qRender();paintMsgs();paintRP();paintQ();if($(".sheet"))reSheet();if($("#cs"))chatSet();if($("#lkm")){closeLK();linkDlg()}}
- else render();
-}
-(function(){const l=S.lang||"fa",[,dir]=LANGS[l]||LANGS.fa;document.documentElement.lang=l;document.documentElement.dir=dir;MO.observe(document.body,{childList:true,subtree:true,characterData:true})})();
 //I18N-CORE-END
-
-/* ---- v5: نت‌های موسیقی پشت آیکون صدا + حسگر شیب برای نوار پایین ---- */
-const NOTES=["♪","♫","♩","♬"];let NTM=0;
-function noteBurst(){
- const r=$("#room");if(!r||r.hidden||!$("#bm.on"))return;
- const e=document.createElement("i");e.className="nt";
- e.textContent=NOTES[Math.random()*NOTES.length|0];
- e.style.setProperty("--dx",((Math.random()-.5)*96).toFixed(0)+"px");
- e.style.setProperty("--r",((Math.random()-.5)*46).toFixed(0)+"deg");
- e.style.setProperty("--s",(16+Math.random()*9).toFixed(0)+"px");
- r.append(e);e.addEventListener("animationend",()=>e.remove());
+const ST=new WeakMap(),FAR=/[\u0600-\u06FF]/,AT=["placeholder","aria-label","title","alt"];
+function trNode(n){
+ const v=n.nodeValue,s=ST.get(n);let base=v;
+ if(s&&v===s.t){if(s.l===S.lang)return;base=s.o}
+ let out=base;
+ if(S.lang!="fa"&&FAR.test(base)){const r=trStr(base);if(r!==null){const m=base.match(/^(\s*)[\s\S]*?(\s*)$/);out=m[1]+r+m[2]}}
+ ST.set(n,{o:base,t:out,l:S.lang});
+ if(out!==v)n.nodeValue=out;
 }
-function noteLoop(on){clearInterval(NTM);NTM=0;if(on&&!matchMedia("(prefers-reduced-motion:reduce)").matches){noteBurst();NTM=setInterval(noteBurst,420)}}
-/* وقتی برنامه به پس‌زمینه می‌رود یا برمی‌گردد؛ بدون درخواست مجدد مجوز میکروفون */
-document.addEventListener("visibilitychange",()=>{if(document.hidden)noteLoop(0);else if(R&&R.lk){try{R.lk.startAudio().catch(()=>{})}catch(e){}}});
-
-/* ---- v7: اتصال کامل کاتالوگ بازی‌های آنلاین PlayKovo ---- */
-const PK_API="https://www.playkovo.com/api/v1/games",PK_STEP=24;
-const PK={all:null,cat:"all",q:"",shown:PK_STEP,loading:false,err:null,byId:new Map(),tm:0};
-const PK_CATS=[["all","همه"],["Action","اکشن"],["Puzzle","معمایی"],["Sports","ورزشی"],["Racing","مسابقه‌ای"],["Brain","فکری"],["Adventure","ماجراجویی"],["Arcade","آرکید"],["Shooting","تیراندازی"],["Strategy","استراتژیک"],["Board","تخته‌ای"],["Card","کارتی"],["Kids","کودکان"],["Platformer","پلتفرمر"],["Girls","دخترانه"],["3D","سه‌بعدی"],["2 Player","دونفره"],["Cooking","آشپزی"],["Football","فوتبال"],["Basketball","بسکتبال"],["Word","کلمات"],["Classic","کلاسیک"]];
-const PK_TAG=new Map([...PK_CATS,["Mobile","موبایل"],["Touch","تاچ"],["Single Player","تک‌نفره"],["Multiplayer","چندنفره"]]);
-const pkLbl=k=>tr(PK_TAG.get(k)||k);
-const pkSafe=u=>typeof u=="string"&&/^https:\/\//i.test(u)?u:"";
-const pkIsGame=g=>g&&typeof g=="object"&&g.id!=null&&pkSafe(g.embedUrl);
-const pkTxt=v=>Array.isArray(v)?v.filter(Boolean).join("\n"):typeof v=="string"?v:"";
-function pkSection(){
- return `<section class="pk" aria-label="بازی‌های آنلاین"><div class="pk-h"><h2>بازی‌های آنلاین</h2><span class="pk-by">PlayKovo</span></div>
- <div class="pk-s"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="pkq" type="search" value="${esc(PK.q)}" placeholder="جستجوی بازی…" oninput="pkSearch(this.value)"></div>
- <div class="pk-chips" id="pkc"></div><div class="pk-st" id="pks"></div>
- <div class="pk-grid" id="pkg"></div><button class="pk-more" id="pkm" hidden onclick="pkMore()">بارگذاری بیشتر</button></section>`;
+function trAttrs(el){
+ if(!el.hasAttribute)return;
+ for(const a of AT){if(!el.hasAttribute(a))continue;
+  const v=el.getAttribute(a),k="__o_"+a,o=el[k];let base=v;
+  if(o&&v===o.t){if(o.l===S.lang)continue;base=o.o}
+  let out=base;if(S.lang!="fa"&&FAR.test(base)){const r=trStr(base);if(r!==null)out=r}
+  el[k]={o:base,t:out,l:S.lang};if(out!==v)el.setAttribute(a,out);
+ }
 }
-function pkInit(){pkPaint();if(!PK.all&&!PK.loading)pkLoad(0)}
+const SKIP=/^(SCRIPT|STYLE|TEXTAREA)$/;
+function trTree(root){
+ if(root.nodeType==3){if(!SKIP.test(root.parentNode?root.parentNode.nodeName:""))trNode(root);return}
+ if(root.nodeType!=1||SKIP.test(root.nodeName))return;
+ trAttrs(root);
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);let n;
+ while(n=w.nextNode()){if(n.nodeType==3){if(!SKIP.test(n.parentNode.nodeName))trNode(n)}else if(!SKIP.test(n.nodeName))trAttrs(n)}
+}
+let I18O=null;
+function i18nOn(){if(I18O)return;I18O=new MutationObserver(ms=>{for(const m of ms){if(m.type=="characterData")trTree(m.target);else m.addedNodes.forEach(trTree)}});I18O.observe(document.body,{childList:true,subtree:true,characterData:true})}
+function applyLangAttrs(){const c=LANGS[S.lang]?S.lang:"fa";document.documentElement.lang=c;document.documentElement.dir=LANGS[c][1]}
+function setLang(c){
+ if(!LANGS[c])c="fa";S.lang=c;save();applyLangAttrs();
+ if(c!="fa")i18nOn();
+ if(!R)render();
+ trTree(document.body);
+ if(c=="fa"&&I18O){I18O.disconnect();I18O=null}
+ mafiaTheme();
+}
+function initI18n(){applyLangAttrs();if(S.lang&&S.lang!="fa"&&LANGS[S.lang]){i18nOn();trTree(document.body)}}
+/* ---- v5: نت‌های موسیقی و کج‌شدن ناوبری ---- */
+function noteLoop(on){
+ if(!R)return;
+ if(on&&!R.nt){R.nt=setInterval(spawnNote,380);spawnNote()}
+ else if(!on&&R.nt){clearInterval(R.nt);R.nt=0}
+}
+function spawnNote(){
+ const r=$("#room"),b=$("#bm");if(!r||!b||b.classList.contains("hide")||document.hidden)return;
+ const n=document.createElement("i"),dur=1500+(Math.random()*600|0),dx=(Math.random()*64-32)|0;
+ n.className="nt";n.textContent=["♪","♫","♬"][Math.random()*3|0];
+ n.style.cssText=`--dx:${dx}px;--r:${(dx*.6)|0}deg;--s:${16+(Math.random()*10|0)}px;animation-duration:${dur}ms`;
+ r.append(n);setTimeout(()=>n.remove(),dur+80);
+}
+function initTilt(){return;
+ const nav=document.getElementById("nav");if(!nav||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ let raf=0,tx=0,ty=0,cx=0,cy=0,sx=0,sy=0,jx=0,jy=0,got=0,gx=0,gy=0,init=0,asked=0;
+ const cl=(v,a)=>Math.max(-a,Math.min(a,v));
+ const on=()=>document.documentElement.dataset.th=="white"&&!R&&!document.hidden;
+ const paint=()=>{raf=0;
+  cx+=(tx+sx-cx)*.3;cy+=(ty+sy-cy)*.3;sx*=.86;sy*=.86;jx*=.86;jy*=.86;
+  nav.style.setProperty("--rx",cx.toFixed(1)+"deg");nav.style.setProperty("--ry",cy.toFixed(1)+"deg");
+  nav.style.setProperty("--jx",jx.toFixed(1)+"px");nav.style.setProperty("--jy",jy.toFixed(1)+"px");
+  if(Math.abs(tx+sx-cx)>.15||Math.abs(ty+sy-cy)>.15||Math.abs(sx)>.1||Math.abs(sy)>.1||Math.abs(jx)>.1||Math.abs(jy)>.1)raf=requestAnimationFrame(paint)};
+ const kick=()=>{if(!raf)raf=requestAnimationFrame(paint)};
+ const orient=(beta,gamma)=>{got=1;tx=cl((50-beta)*.45,16);ty=cl(gamma*.6,22);kick()};
+ const motion=(x,y,z)=>{got=got||1;if(!init){gx=x;gy=y;init=1;return}
+  gx+=(x-gx)*.06;gy+=(y-gy)*.06;const dx=x-gx,dy=y-gy;if(Math.abs(dx)+Math.abs(dy)<.04)return;
+  sy=cl(sy+dx*2.2,14);sx=cl(sx-dy*2.2,12);jx=cl(jx-dx*3,8);jy=cl(jy+dy*3,8);kick()};
+ window.addEventListener("deviceorientation",e=>{if(!on()||e.beta==null)return;orient(e.beta,e.gamma)},{passive:true});
+ window.addEventListener("devicemotion",e=>{if(!on())return;const a=e.accelerationIncludingGravity;if(a&&a.x!=null)motion(a.x,a.y,a.z)},{passive:true});
+ const ask=()=>{if(asked)return;asked=1;[window.DeviceOrientationEvent,window.DeviceMotionEvent].forEach(C=>{try{if(C&&typeof C.requestPermission=="function")C.requestPermission().catch(()=>{})}catch(e){}})};
+ document.addEventListener("click",ask,{passive:true});
+ setTimeout(()=>{if(got)return;const tg=window.Telegram&&Telegram.WebApp;if(!tg||!tg.isVersionAtLeast||!tg.isVersionAtLeast("8.0"))return;
+  try{if(tg.DeviceOrientation){tg.onEvent("deviceOrientationChanged",()=>{if(!on())return;const d=tg.DeviceOrientation;if(d.beta!=null)orient(d.beta*57.3,d.gamma*57.3)});tg.DeviceOrientation.start({refresh_rate:60})}}catch(e){}
+  try{if(tg.Accelerometer){tg.onEvent("accelerometerChanged",()=>{if(!on())return;const a=tg.Accelerometer;if(a.x!=null)motion(a.x,a.y,a.z)});tg.Accelerometer.start({refresh_rate:60})}}catch(e){}
+ },2500);
+ const touch=e=>{if(!on())return;const t=e.touches[0],r=nav.getBoundingClientRect();tx=cl(-((t.clientY-r.top)/r.height-.5)*30,16);ty=cl(((t.clientX-r.left)/r.width-.5)*40,20);kick()};
+ nav.addEventListener("touchstart",touch,{passive:true});nav.addEventListener("touchmove",touch,{passive:true});
+ nav.addEventListener("touchend",()=>{if(!got){tx=0;ty=0;kick()}},{passive:true});
+}
+/* ---- Game Net: کاتالوگ رسمی PlayKovo ---- */
+const PK_FEED="https://playkovo.com/api/embed-games?format=json";
+const PK_SNAP="./playkovo-games.json";
+const PK_CK="pk_cache_v1";
+const PK_ALLOW="fullscreen; autoplay; gamepad; pointer-lock";
+const PK_SANDBOX="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-pointer-lock allow-modals allow-orientation-lock allow-presentation";
+const PK_MAP={arcade:"arcade",hypercasual:"arcade",skill:"arcade",puzzle:"puzzle","block-puzzle":"puzzle",logic:"puzzle",brain:"puzzle",io:"comp",racing:"comp",driving:"comp",multiplayer:"comp",shooting:"action",action:"action",fighting:"action",strategy:"strategy",simulation:"strategy",adventure:"adv",sports:"sport",sport:"sport",football:"sport",soccer:"sport",basketball:"sport",casual:"fun","idle-clicker":"fun",clicker:"fun",tycoon:"fun"};
+const PK_GL={arcade:"آرکید",puzzle:"فکری",comp:"مسابقه‌ای",action:"اکشن",strategy:"استراتژی",adv:"ماجراجویی",sport:"ورزشی",fun:"سرگرمی"};
+const PK_ORDER=["arcade","puzzle","comp","action","strategy","adv","sport","fun"];
+const PK={games:[],by:new Map(),q:"",cat:"all",shown:24,loading:0,err:"",errLive:"",errSnap:"",src:"",updated:"",t:0,open:""};
+const pkLabel=k=>PK_GL[k]||(k=="x-other"?"سایر":k.replace(/^x-/,"").replace(/-/g," "));
+const pkTouch=()=>{try{return matchMedia("(pointer:coarse)").matches||/android|iphone|ipad|ipod/i.test(navigator.userAgent)}catch(e){return false}};
+function pkNorm(g){
+ if(!g||typeof g!="object")return null;
+ const slug=String(g.slug||""),embed=String(g.embedUrl||"");
+ if(!/^[a-z0-9][a-z0-9-]{0,90}$/.test(slug)||!/^https:\/\/playkovo\.com\/embed\/[A-Za-z0-9._~-]+$/.test(embed))return null;
+ const img=u=>typeof u=="string"&&/^https:\/\/assets\.playkovo\.com\/[^\s"'<>\\]+$/.test(u)?u:"";
+ const list=a=>(Array.isArray(a)?a:[]).map(String).filter(x=>/^[a-z0-9][a-z0-9-]{0,30}$/.test(x)).slice(0,8);
+ const gu=typeof g.gameUrl=="string"&&/^https:\/\/playkovo\.com\/games\/[A-Za-z0-9._~-]+$/.test(g.gameUrl)?g.gameUrl:"";
+ const dev=["all","desktop","mobile"].includes(g.deviceSupport)?g.deviceSupport:"all",or=["landscape","portrait","any"].includes(g.screenOrientation)?g.screenOrientation:"any";
+ return {slug,embed,gameUrl:gu,title:String(g.title||g.gameName||slug).slice(0,80),desc:String(g.shortDescription||"").slice(0,240),ins:String(g.instructions||"").slice(0,700),ctl:String(g.controls||"").slice(0,700),thumb:img(g.thumbnailUrl||g.thumbnail||g.iconUrl),cats:list(g.categories),tags:list(g.tags),device:dev,orient:or,orig:!!g.playkovoOriginal,created:String(g.createdAt||"").slice(0,32)};
+}
+function pkPrep(g){
+ const gs=[...new Set(g.cats.map(c=>PK_MAP[c]||"x-"+c))];if(!gs.length)gs.push("x-other");
+ g.groups=gs;g.hay=(g.title+" "+g.desc+" "+g.cats.join(" ")+" "+g.tags.join(" ")+" "+gs.map(pkLabel).join(" ")).toLowerCase();return g;
+}
+function pkSet(list,src,updated){
+ const seen=new Set(),out=[];
+ for(const r of list){const g=pkNorm(r);if(g&&!seen.has(g.slug)){seen.add(g.slug);out.push(pkPrep(g))}}
+ if(!out.length)throw new Error("empty catalog");
+ PK.games=out;PK.by=new Map(out.map(g=>[g.slug,g]));PK.src=src;PK.updated=String(updated||"").slice(0,32);PK.t=Date.now();
+}
+function pkCache(){try{const c=JSON.parse(localStorage.getItem(PK_CK)||"null");if(c&&Array.isArray(c.games)&&Date.now()-c.at<7*864e5)return c}catch(e){}return null}
+function pkSave(){try{localStorage.setItem(PK_CK,JSON.stringify({at:Date.now(),updated:PK.updated,games:PK.games.map(g=>({slug:g.slug,embedUrl:g.embed,gameUrl:g.gameUrl,title:g.title,shortDescription:g.desc,instructions:g.ins,controls:g.ctl,thumbnailUrl:g.thumb,categories:g.cats,tags:g.tags,deviceSupport:g.device,screenOrientation:g.orient,playkovoOriginal:g.orig,createdAt:g.created}))}))}catch(e){}}
+async function pkJson(url,ms){const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms);try{const r=await fetch(url,{signal:ac.signal,cache:"no-store",credentials:"omit"});if(!r.ok)throw new Error("HTTP "+r.status);return await r.json()}finally{clearTimeout(t)}}
 async function pkLoad(force){
- if(PK.loading)return;PK.loading=true;PK.err=null;if(force)PK.all=null;pkPaint();
- const ac=new AbortController(),to=setTimeout(()=>ac.abort(),15000);
- try{
-  const res=await fetch(PK_API,{signal:ac.signal,headers:{Accept:"application/json"}});
-  if(!res.ok)throw new Error("HTTP "+res.status);
-  const raw=await res.json();
-  const list=Array.isArray(raw)?raw:Array.isArray(raw?.games)?raw.games:Array.isArray(raw?.data)?raw.data:null;
-  if(!list)throw new Error("پاسخ سرور ساختار غیرمنتظره داشت");
-  PK.all=list.filter(pkIsGame);
-  PK.byId=new Map(PK.all.map(g=>[String(g.id),g]));
- }catch(e){PK.err=e?.name=="AbortError"?"زمان انتظار پاسخ سرور تمام شد (Timeout)":(e?.message||"خطای شبکه")}
- finally{clearTimeout(to);PK.loading=false;pkPaint()}
+ if(PK.loading)return;PK.loading=1;PK.err="";PK.errLive="";PK.errSnap="";
+ if(!PK.games.length){const c=pkCache();if(c){try{pkSet(c.games,"cache",c.updated)}catch(e){}}}
+ pkDraw();
+ let ok=false;
+ try{const d=await pkJson(PK_FEED,10000);pkSet(d.games,"live",d.updatedAt);ok=true}
+ catch(e){PK.errLive=String(e&&e.message||e).slice(0,120)}
+ if(!ok){try{const d=await pkJson(PK_SNAP+"?h="+Math.floor(Date.now()/36e5),10000);pkSet(d.games,"snapshot",d.updatedAt);ok=true}catch(e){PK.errSnap=String(e&&e.message||e).slice(0,120)}}
+ PK.loading=0;
+ if(ok)pkSave();else if(!PK.games.length)PK.err="x";
+ pkDraw();
 }
-function pkFiltered(){
- if(!PK.all)return[];
- const q=PK.q.trim().toLowerCase(),c=PK.cat;
- return PK.all.filter(g=>{
-  if(c!="all"){const gs=Array.isArray(g.genres)?g.genres:[];const ts=Array.isArray(g.tags)?g.tags:[];if(!gs.includes(c)&&!ts.includes(c))return false}
-  if(!q)return true;
-  const hay=[g.title,g.description,g.instructions,g.developer,...(g.genres||[]),...(g.tags||[])].filter(Boolean).join(" ").toLowerCase();
-  return hay.includes(q);
- });
+function pkSection(){
+ return `<section class="pk"><div class="pk-h"><h2>کاتالوگ بازی‌ها</h2></div><div class="pk-s"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="pkq" type="search" autocomplete="off" placeholder="جستجوی بازی..." value="${esc(PK.q)}"></div><div class="pk-chips" id="pkc"></div><div class="pk-st" id="pkst"></div><div class="pk-grid" id="pkg"></div><div id="pkmore"></div></section>`;
 }
-function pkPaint(){
- const chips=$("#pkc"),st=$("#pks"),grid=$("#pkg"),more=$("#pkm");if(!grid)return;
- const cnt=new Map();
- (PK.all||[]).forEach(g=>new Set([...(g.genres||[]),...(g.tags||[])]).forEach(k=>cnt.set(k,(cnt.get(k)||0)+1)));
- if(chips)chips.innerHTML=PK_CATS.filter(([k])=>k=="all"||!PK.all||cnt.has(k)).map(([k,l])=>`<button type="button" class="pk-chip${PK.cat==k?" on":""}" onclick="pkCat('${k}')">${tr(l)}${PK.all?`<small>${(k=="all"?PK.all.length:cnt.get(k)||0).toLocaleString(LOC())}</small>`:""}</button>`).join("");
- if(PK.loading){
-  if(st)st.innerHTML=`<span>در حال دریافت بازی‌ها…</span>`;
-  grid.innerHTML=Array.from({length:6},()=>'<div class="pks"></div>').join("");
-  if(more)more.hidden=true;return;
+let PKT=0,PKIO=null;
+function pkInit(){
+ const q=$("#pkq"),c=$("#pkc"),g=$("#pkg");if(!g)return;
+ q.oninput=()=>{clearTimeout(PKT);PKT=setTimeout(()=>{PK.q=q.value;PK.shown=24;pkDraw()},180)};
+ c.onclick=e=>{const b=e.target.closest("[data-c]");if(!b)return;PK.cat=b.dataset.c;PK.shown=24;pkDraw()};
+ g.onclick=e=>{const b=e.target.closest("[data-s]");if(b)pkPlay(b.dataset.s)};
+ if(!PK.games.length){const k=pkCache();if(k){try{pkSet(k.games,"cache",k.updated)}catch(e){}}}
+ pkDraw();
+ if(!PK.games.length||Date.now()-PK.t>6e5)pkLoad();
+}
+function pkList(){const q=PK.q.trim().toLowerCase();return PK.games.filter(g=>(PK.cat=="all"||g.groups.includes(PK.cat))&&(!q||g.hay.includes(q)))}
+const pkCard=g=>`<button class="pkc" data-s="${esc(g.slug)}"><span class="im">${g.thumb?`<img src="${esc(g.thumb)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:""}<span class="bd">${g.orig?"<span>اورجینال</span>":""}${g.device=="desktop"?"<span>دسکتاپ</span>":""}${g.orient=="portrait"?"<span>عمودی</span>":g.orient=="landscape"?"<span>افقی</span>":""}</span><span class="pl"></span></span><span class="pt"><b>${esc(g.title)}</b><em>${g.groups.slice(0,2).map(k=>`<span>${esc(pkLabel(k))}</span>`).join(" · ")}</em></span></button>`;
+function pkDraw(){
+ const c=$("#pkc"),g=$("#pkg"),st=$("#pkst"),mo=$("#pkmore");if(!g)return;
+ const cnt=new Map();PK.games.forEach(x=>x.groups.forEach(k=>cnt.set(k,(cnt.get(k)||0)+1)));
+ const keys=[...cnt.keys()].sort((a,b)=>{const ia=PK_ORDER.indexOf(a),ib=PK_ORDER.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)||cnt.get(b)-cnt.get(a)});
+ if(PK.cat!="all"&&!cnt.has(PK.cat))PK.cat="all";
+ c.innerHTML=PK.games.length?[["all","همه",PK.games.length],...keys.map(k=>[k,pkLabel(k),cnt.get(k)])].map(([k,l,n])=>`<button class="pk-chip${PK.cat==k?" on":""}" data-c="${esc(k)}">${esc(l)}<small>${n}</small></button>`).join(""):"";
+ const sk='<div class="pks"></div>'.repeat(6);
+ if(!PK.games.length){
+  st.innerHTML="";mo.innerHTML="";
+  g.innerHTML=PK.loading?sk:(PK.err?`<div class="pk-err"><b>اتصال به کاتالوگ بازی‌ها برقرار نشد</b>اینترنت را بررسی کنید و دوباره تلاش کنید.<code>${esc([PK.errLive&&"live: "+PK.errLive,PK.errSnap&&"snapshot: "+PK.errSnap].filter(Boolean).join(" | "))}</code><button class="btn" onclick="pkLoad(1)">تلاش دوباره</button></div>`:sk);
+  return;
  }
- if(PK.err){
-  if(st)st.innerHTML="";
-  grid.innerHTML=`<div class="pk-err"><b>دریافت فهرست بازی‌ها ناموفق بود</b><p>ممکن است اینترنت ضعیف باشد یا سرور در دسترس نباشد.</p><code>${esc(PK.err)}</code><button type="button" class="btn" onclick="pkLoad(1)">تلاش دوباره</button></div>`;
-  if(more)more.hidden=true;return;
- }
- const list=pkFiltered(),vis=list.slice(0,PK.shown);
- if(st)st.innerHTML=`<span>${list.length.toLocaleString(LOC())} بازی</span><button type="button" onclick="pkLoad(1)" title="به‌روزرسانی">↻</button>`;
- grid.innerHTML=vis.length?vis.map(g=>{
-  const im=pkSafe(g.thumbnailUrl),tags=[...(g.genres||[]),...(g.tags||[])].slice(0,2);
-  return `<button type="button" class="pkc" onclick="pkOpen('${esc(String(g.id))}')"><span class="im">${im?`<img src="${esc(im)}" alt="${esc(g.title||"")}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`:""}<span class="bd">${tags.map(t=>`<span>${esc(pkLbl(t))}</span>`).join("")}</span><span class="pl"></span></span><span class="pt"><b>${esc(g.title||"بازی")}</b><em>${esc(g.developer||"PlayKovo")}</em></span></button>`;
- }).join(""):'<div class="pk-none">بازی‌ای با این فیلتر پیدا نشد.</div>';
- if(more)more.hidden=vis.length>=list.length;
+ const all=pkList(),vis=all.slice(0,PK.shown);
+ st.innerHTML=`<span>${all.length} بازی</span><span style="display:flex;align-items:center;gap:8px">${PK.loading?'<i class="spn"></i>':""}<button onclick="pkLoad(1)" aria-label="بارگذاری دوباره">↻</button></span>`;
+ g.innerHTML=vis.length?vis.map(pkCard).join(""):'<div class="pk-none">بازی‌ای پیدا نشد</div>';
+ mo.innerHTML=all.length>vis.length?'<button class="pk-more" onclick="pkMore()">نمایش بیشتر</button>':"";
+ if(PKIO){PKIO.disconnect();PKIO=null}
+ const b=mo.firstElementChild;
+ if(b&&"IntersectionObserver"in window){PKIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))pkMore()},{rootMargin:"300px"});PKIO.observe(b)}
 }
-function pkCat(c){PK.cat=c;PK.shown=PK_STEP;pkPaint()}
-function pkSearch(v){clearTimeout(PK.tm);PK.tm=setTimeout(()=>{PK.q=v;PK.shown=PK_STEP;pkPaint()},180)}
-function pkMore(){PK.shown+=PK_STEP;pkPaint()}
-let PKP=null;
-function pkOpen(id){
- const g=PK.byId.get(String(id));if(!g)return;
- const u=pkSafe(g.embedUrl);if(!u)return toast("لینک بازی نامعتبر است");
+function pkMore(){PK.shown+=24;pkDraw()}
+/* ---- پنجره اجرای بازی (iframe داخل ویسکال) ---- */
+function pkBack(){pkClose()}
+function pkTgBack(on){try{const tg=window.Telegram&&Telegram.WebApp;if(!tg||!tg.BackButton)return;if(on){tg.BackButton.onClick(pkBack);tg.BackButton.show()}else{tg.BackButton.offClick(pkBack);tg.BackButton.hide()}}catch(e){}}
+function pkPlay(slug){
+ const g=PK.by.get(slug);if(!g)return;
+ if(g.device=="desktop"&&pkTouch())return toast("این بازی فقط برای کامپیوتر است");
  pkClose();
- const d=document.createElement("section");d.className="pkp";d.id="pkp";d.setAttribute("role","dialog");d.setAttribute("aria-label",g.title||"پخش‌کننده بازی");
- const info=pkTxt(g.description),how=pkTxt(g.instructions),tags=[...(g.genres||[]),...(g.tags||[])],ext=pkSafe(g.gameUrl);
- d.innerHTML=`<div class="pkp-bar"><button type="button" onclick="pkClose()" aria-label="بستن بازی">✕</button><b class="pkp-t">${esc(g.title||"بازی")}</b><div class="pkp-a"><button type="button" onclick="pkRot()" aria-label="چرخش صفحه">⟳</button><button type="button" onclick="pkInfo()" aria-label="اطلاعات بازی">ⓘ</button></div></div>
- <div class="pkp-box"><div class="pkp-ld"><i class="spn"></i><span>آماده‌سازی بازی…</span><div class="pkp-slow">اگر بارگذاری طول کشید، بازی را مستقیم باز کنید:<br><a class="pkp-lnk" href="${esc(u)}" target="_blank" rel="noopener noreferrer">باز کردن در پنجره جدید ↗</a></div></div><iframe title="${esc(g.title||"بازی")}" allow="fullscreen; gamepad; accelerometer; gyroscope; autoplay" allowfullscreen referrerpolicy="no-referrer"></iframe></div>
- <div class="pkp-info" id="pkpi" hidden>${info?`<h4>درباره بازی</h4><p>${esc(info)}</p>`:""}${how?`<h4>روش بازی</h4><p>${esc(how)}</p>`:""}${tags.length?`<h4>برچسب‌ها</h4><p>${esc(tags.map(pkLbl).join(" · "))}</p>`:""}${!info&&!how&&!tags.length?`<p>اطلاعات بیشتر ثبت نشده است.</p>`:""}${ext?`<a href="${esc(ext)}" target="_blank" rel="noopener noreferrer">باز کردن در پنجره جدید ↗</a>`:""}</div>`;
- document.body.append(d);
- const f=d.querySelector("iframe"),tm=setTimeout(()=>d.classList.add("slow"),9000);
- f.addEventListener("load",()=>{clearTimeout(tm);d.classList.add("ready")},{once:true});
- f.src=u;PKP={d,tm};
+ const d=document.createElement("div");d.id="pkp";d.className="pkp";
+ d.innerHTML=`<div class="pkp-bar"><button class="pkp-x" aria-label="بستن">×</button><b class="pkp-t">${esc(g.title)}</b><div class="pkp-a"><button class="pkp-i" aria-label="توضیحات">i</button><button class="pkp-r" aria-label="بارگذاری دوباره">↻</button>${g.orient=="landscape"&&pkTouch()?'<button class="pkp-o" aria-label="افقی">⤾</button>':""}<button class="pkp-fb" aria-label="تمام صفحه">⛶</button></div></div><div class="pkp-box"><div class="pkp-ld"><i class="spn"></i><span>در حال بارگذاری بازی…</span><div class="pkp-slow">اگر بازی باز نشد، بارگذاری دوباره را بزنید یا آن را در PlayKovo باز کنید.${g.gameUrl?`<br><a class="pkp-lnk" href="${esc(g.gameUrl)}" target="_blank" rel="noopener">ادامه در سایت PlayKovo</a>`:""}</div></div></div><div class="pkp-info" hidden><h4>Description</h4><p dir="auto">${esc(g.desc)}</p>${g.ins?`<h4>How to play</h4><p dir="auto">${esc(g.ins)}</p>`:""}${g.ctl?`<h4>Controls</h4><p dir="auto">${esc(g.ctl)}</p>`:""}${g.gameUrl?`<a href="${esc(g.gameUrl)}" target="_blank" rel="noopener">ادامه در سایت PlayKovo</a>`:""}</div>`;
+ document.body.append(d);PK.open=slug;
+ d.querySelector(".pkp-x").onclick=()=>pkClose();
+ d.querySelector(".pkp-i").onclick=()=>{const i=d.querySelector(".pkp-info");i.hidden=!i.hidden};
+ d.querySelector(".pkp-r").onclick=()=>pkMount(g);
+ const o=d.querySelector(".pkp-o");if(o)o.onclick=pkRot;
+ d.querySelector(".pkp-fb").onclick=pkFs;
+ pkMount(g);pkTgBack(true);
 }
-function pkInfo(){const e=$("#pkpi");if(e)e.hidden=!e.hidden}
-function pkRot(){const e=$("#pkp");if(e)e.classList.toggle("rot")}
-function pkClose(){if(!PKP)return;clearTimeout(PKP.tm);try{PKP.d.querySelector("iframe").src="about:blank"}catch(e){}PKP.d.remove();PKP=null}
-
-/* ===== ROYAL COSMOS ENGINE (بهینه‌شده برای سرعت و روان بودن در موبایل) ===== */
-let COS_LOW=localStorage.getItem("vc_cl")=="1";
-function cosMode(on){COS_LOW=!on;localStorage.setItem("vc_cl",COS_LOW?"1":"0");document.documentElement.classList.toggle("cl",COS_LOW);const w=$("#thw");if(w)w.innerHTML=thHtml();if(COS_LOW){const c=$("#cfx");if(c)c.innerHTML=""}}
-function cosUI(){return `<div class="li" style="margin-top:8px"><span>${tr("گرافیک فضایی")}</span><div class="tg ${COS_LOW?"":"on"}" onclick="cosMode(${COS_LOW})"></div></div><div class="sub" style="margin-bottom:6px">${COS_LOW?tr("کم‌مصرف (بدون انیمیشن سنگین)"):tr("فعال (سفینه‌ها و افکت‌های آرام کیهانی)")}</div>${COS_LOW?"":`<button class="btn g" style="width:100%;margin-top:4px" onclick="cosIntro(1)">${tr("پخش دوباره فیلم ورود")}</button>`}`}
-document.documentElement.classList.toggle("cl",COS_LOW);
-(function(){
- if(matchMedia("(prefers-reduced-motion:reduce)").matches)COS_LOW=true,document.documentElement.classList.add("cl");
- const bg=document.createElement("div");bg.id="cosmos";bg.setAttribute("aria-hidden","true");
- bg.innerHTML='<i class="neb n1"></i><i class="st"></i><i class="st s2"></i><i class="pl"></i><i class="mn"></i>';
- const fx=document.createElement("div");fx.id="cfx";fx.setAttribute("aria-hidden","true");
- document.body.prepend(fx);document.body.prepend(bg);
- let last=0,busy=0;const isCos=()=>document.documentElement.dataset.th=="cosmos"&&!COS_LOW&&!document.hidden;
- const run=(el,kf,op)=>el.animate(kf,{fill:"forwards",...op}).finished.catch(()=>{});
- const el=(c,h)=>{const d=document.createElement("div");d.className=c;if(h)d.innerHTML=h;fx.append(d);return d};
- function shipSvg(i){
-  const u="cs"+Math.random().toString(36).slice(2,7);
-  if(i===0)return `<svg viewBox="0 0 260 116" width="166" style="overflow:visible" aria-hidden="true"><defs><linearGradient id="${u}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f4f8fc"/><stop offset="32%" stop-color="#bac7d5"/><stop offset="72%" stop-color="#5d6e82"/><stop offset="100%" stop-color="#222d3b"/></linearGradient><linearGradient id="${u}w" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#92a4b8"/><stop offset="100%" stop-color="#2f3b4a"/></linearGradient><radialGradient id="${u}c" cx="38%" cy="32%" r="72%"><stop offset="0%" stop-color="#e5f7ff"/><stop offset="40%" stop-color="#4893c8"/><stop offset="100%" stop-color="#0b1f33"/></radialGradient><radialGradient id="${u}e" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff"/><stop offset="40%" stop-color="#7fe2ff"/><stop offset="100%" stop-color="#2673d9" stop-opacity="0"/></radialGradient></defs><polygon points="34,62 6,84 14,90 54,73" fill="url(#${u}w)" stroke="#95aec6" stroke-width=".7"/><polygon points="226,62 254,84 246,90 206,73" fill="url(#${u}w)" stroke="#95aec6" stroke-width=".7"/><ellipse cx="130" cy="61" rx="84" ry="20" fill="url(#${u}h)" stroke="#d9e7f5" stroke-width=".9"/><ellipse cx="130" cy="54" rx="56" ry="12" fill="url(#${u}c)" stroke="#a8d8f8" stroke-width=".8"/><circle cx="72" cy="61" r="2.2" fill="#8eeaff"/><circle cx="130" cy="63" r="2.4" fill="#9cf2ff"/><circle cx="188" cy="61" r="2.2" fill="#8eeaff"/><ellipse cx="94" cy="79" rx="18" ry="6" fill="url(#${u}e)"/><ellipse cx="166" cy="79" rx="18" ry="6" fill="url(#${u}e)"/></svg>`;
-  if(i===1)return `<svg viewBox="0 0 260 116" width="166" style="overflow:visible" aria-hidden="true"><defs><linearGradient id="${u}h" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#eef5fc"/><stop offset="45%" stop-color="#8b9db2"/><stop offset="100%" stop-color="#2a3545"/></linearGradient><radialGradient id="${u}c" cx="40%" cy="30%" r="70%"><stop offset="0%" stop-color="#fff"/><stop offset="45%" stop-color="#6cb6eb"/><stop offset="100%" stop-color="#102944"/></radialGradient><radialGradient id="${u}e" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff"/><stop offset="45%" stop-color="#89e3ff"/><stop offset="100%" stop-color="#1d6fd6" stop-opacity="0"/></radialGradient></defs><polygon points="130,12 162,48 242,72 228,84 156,74 130,86 104,74 32,84 18,72 98,48" fill="url(#${u}h)" stroke="#d3e3f4" stroke-width=".95"/><ellipse cx="130" cy="46" rx="16" ry="18" fill="url(#${u}c)" stroke="#b3e1ff" stroke-width=".9"/><circle cx="102" cy="83" r="10" fill="url(#${u}e)"/><circle cx="158" cy="83" r="10" fill="url(#${u}e)"/></svg>`;
-  return `<svg viewBox="0 0 260 116" width="166" style="overflow:visible" aria-hidden="true"><defs><linearGradient id="${u}h" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f1f6fc"/><stop offset="45%" stop-color="#8b9db0"/><stop offset="100%" stop-color="#263140"/></linearGradient><radialGradient id="${u}e" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff"/><stop offset="42%" stop-color="#8fe8ff"/><stop offset="100%" stop-color="#2268c8" stop-opacity="0"/></radialGradient></defs><ellipse cx="130" cy="59" rx="112" ry="17" fill="url(#${u}h)" stroke="#d7e6f5" stroke-width=".9"/><rect x="86" y="45" width="88" height="14" rx="7" fill="#516276" stroke="#bfd3e8" stroke-width=".8"/><circle cx="70" cy="59" r="2.2" fill="#8ce8ff"/><circle cx="130" cy="60" r="2.4" fill="#fff"/><circle cx="190" cy="59" r="2.2" fill="#8ce8ff"/><ellipse cx="130" cy="79" rx="22" ry="6" fill="url(#${u}e)"/></svg>`;
- }
- const MSG=[["مرکز فرماندهی","مسیر ارتباطی در مدار ROYAL برقرار و پایدار است."],["ناوبری کیهانی","سیگنال این اتاق با سرعت نور در کهکشان در حرکت است."],["واحد اکتشاف","فاصله تا افق تازه بسیار کوتاه است؛ گفتگو را ادامه دهید."],["ناوگان ROYAL","هر صدا در این مدار به یک ستاره ماندگار تبدیل می‌شود."]];
- async function evShip(){
-  const [h,b]=MSG[Math.random()*MSG.length|0],idx=Math.random()*3|0;
-  const s=el("cship",shipSvg(idx)+`<div class="cholo"><div class="cholo-kicker"><i></i><span>پیام از فضا</span></div><b>${tr(h)}</b><span class="cholo-text">${tr(b)}</span><span class="cholo-foot">ORBITAL RELAY<i>ROYAL-0${idx+1}</i></span></div>`),hl=s.querySelector(".cholo");
-  const fl=el("cfl");fl.style.cssText="left:50%;top:12%;margin-left:-35px";
-  run(fl,[{opacity:0,transform:"scale(.2)"},{opacity:1,transform:"scale(1.6)",offset:.35},{opacity:0,transform:"scale(.1)"}],{duration:700});
-  await run(s,[{opacity:0,transform:"translate3d(0,-70px,0) scale(.35)"},{opacity:1,transform:"translate3d(0,11vh,0) scale(1)"}],{duration:1100,easing:"cubic-bezier(.16,.9,.24,1)"});
-  await run(hl,[{opacity:0,transform:"translateX(-50%) scale(.94)"},{opacity:1,transform:"translateX(-50%) scale(1)"}],{duration:500});
-  await run(s,[{transform:"translate3d(0,11vh,0)"},{transform:"translate3d(5px,10.2vh,0)"},{transform:"translate3d(-4px,11.4vh,0)"},{transform:"translate3d(0,11vh,0)"}],{duration:3600});
-  await run(hl,[{opacity:1},{opacity:0}],{duration:380});
-  await run(s,[{opacity:1,transform:"translate3d(0,11vh,0) scale(1)"},{opacity:0,transform:"translate3d(130vw,-14vh,0) scale(.2)"}],{duration:850,easing:"cubic-bezier(.5,0,.9,.5)"});
-  s.remove();fl.remove();
- }
- async function evMeteor(){
-  for(let i=0;i<2;i++){
-   const m=el("cmet"),y=8+Math.random()*38;m.style.top=y+"vh";m.style.left="-150px";
-   run(m,[{opacity:0,transform:"translate3d(0,0,0) rotate(18deg)"},{opacity:1,offset:.15},{opacity:0,transform:"translate3d(calc(100vw + 300px),26vh,0) rotate(18deg)"}],{duration:1300+i*250,delay:i*450,easing:"ease-in"});
-   setTimeout(()=>m.remove(),2600);
-  }
-  await new Promise(r=>setTimeout(r,2000));
- }
- async function evAlien(){
-  const a=el("cal",'<svg viewBox="0 0 60 70"><path d="M18 34c0-11 6-18 12-18s12 7 12 18v22H18z" fill="#2b3570" stroke="#35e0ff" stroke-width="1.3"/><circle cx="30" cy="24" r="11" fill="#5cf0c8"/><ellipse cx="26" cy="23" rx="2.6" ry="4" fill="#05051a"/><ellipse cx="34" cy="23" rx="2.6" ry="4" fill="#05051a"/><path d="M18 42l-9-8" stroke="#5cf0c8" stroke-width="4" stroke-linecap="round"/></svg><em>سلام! 👋</em>');
-  await run(a,[{transform:"translateX(72px)"},{transform:"translateX(8px)"}],{duration:750,easing:"cubic-bezier(.2,.9,.3,1)"});
-  await new Promise(r=>setTimeout(r,2400));
-  await run(a,[{transform:"translateX(8px)"},{transform:"translateX(72px)"}],{duration:650});
-  a.remove();
- }
- async function evPlanet(){
-  const p=bg.querySelector(".pl"),w=el("cwv");if(p){p.classList.remove("pu");void p.offsetWidth;p.classList.add("pu")}
-  await run(w,[{opacity:.75,transform:"scale(.25)"},{opacity:0,transform:"scale(2.1)"}],{duration:2000,easing:"ease-out"});w.remove();
- }
- async function evSignal(){
-  const s=el("csg",tr("پیام فضایی: ارتباط برقرار است"));
-  await run(s,[{opacity:0,transform:"translate(-50%,-16px)"},{opacity:1,transform:"translate(-50%,0)"}],{duration:500});
-  await new Promise(r=>setTimeout(r,2600));
-  await run(s,[{opacity:1},{opacity:0,transform:"translate(-50%,-12px)"}],{duration:450});s.remove();
- }
- const EV=[evShip,evMeteor,evAlien,evPlanet,evSignal];let ei=0;
- async function fire(fn){if(busy||!isCos())return;busy=1;last=Date.now();try{await fn()}finally{busy=0}}
- setInterval(()=>{if(!isCos())return;if(Date.now()-last>=30000)fire(EV[ei++%EV.length])},4000);
- document.addEventListener("visibilitychange",()=>{document.documentElement.classList.toggle("cz",document.hidden);if(!document.hidden&&isCos()&&Date.now()-last>30000)setTimeout(()=>fire(EV[ei++%EV.length]),2000)});
- window.cosIntro=function(force){
-  if(document.documentElement.dataset.th!="cosmos"||COS_LOW)return;
-  if(!force&&localStorage.getItem("vc_ci")=="1")return;
-  localStorage.setItem("vc_ci","1");
-  const ov=document.createElement("div");ov.id="cintro";
-  ov.innerHTML=`<div class="ci-s"></div><div class="ci-l"><b>ROYAL</b><span>COSMOS</span></div><div class="ci-k">${tr("رد شدن")}</div>`;
-  document.body.append(ov);
-  let dead=0;const end=()=>{if(dead)return;dead=1;ov.animate([{opacity:1},{opacity:0}],{duration:550,fill:"forwards"}).finished.finally(()=>ov.remove())};
-  ov.onclick=end;setTimeout(end,9500);
-  const st=ov.querySelector(".ci-s"),lg=ov.querySelector(".ci-l");
-  run(st,[{opacity:0,transform:"scale(1.15)"},{opacity:1,transform:"scale(1)"}],{duration:2000});
-  setTimeout(()=>{if(!dead){const l=el("csg",tr("کیهان بیدار می‌شود…"));run(l,[{opacity:0},{opacity:1}],{duration:450});setTimeout(()=>l.remove(),2200)}},1400);
-  setTimeout(()=>{if(!dead)evShip()},2600);
-  setTimeout(()=>{if(!dead)run(lg,[{opacity:0,transform:"scale(.72)"},{opacity:1,transform:"scale(1)"}],{duration:1600,easing:"cubic-bezier(.16,.9,.24,1)"})},6200);
- };
- const _ap=applyTh;applyTh=function(){_ap();if(document.documentElement.dataset.th=="cosmos")cosIntro(0)};
- setTimeout(()=>{if(document.documentElement.dataset.th=="cosmos")cosIntro(0)},400);
-})();
-
-/* ---- ROYAL: ورود/خروج خودکار اتاق و همگام‌سازی رسانه ---- */
+function pkMount(g){
+ const d=$("#pkp");if(!d)return;
+ const box=d.querySelector(".pkp-box");box.querySelectorAll("iframe").forEach(f=>{f.src="about:blank";f.remove()});
+ d.classList.remove("ready","slow");clearTimeout(PK.slowT);
+ const f=document.createElement("iframe");
+ f.title=g.title;f.setAttribute("allow",PK_ALLOW);f.setAttribute("sandbox",PK_SANDBOX);f.allowFullscreen=true;
+ f.onload=()=>{if(f.src&&f.src!="about:blank")d.classList.add("ready")};
+ box.append(f);f.src=g.embed;
+ PK.slowT=setTimeout(()=>{if(!d.classList.contains("ready"))d.classList.add("slow")},12000);
+}
+function pkFs(){
+ const d=$("#pkp");if(!d)return;
+ if(document.fullscreenElement){document.exitFullscreen&&document.exitFullscreen();return}
+ try{const q=(d.requestFullscreen||d.webkitRequestFullscreen).call(d);if(q&&q.catch)q.catch(()=>{try{Telegram.WebApp.requestFullscreen()}catch(e){}})}catch(e){try{Telegram.WebApp.requestFullscreen()}catch(x){}}
+}
+function pkRot(){
+ const d=$("#pkp");if(!d)return;
+ if(d.classList.contains("rot")){d.classList.remove("rot");return}
+ try{if(document.fullscreenElement&&screen.orientation&&screen.orientation.lock){screen.orientation.lock("landscape").catch(()=>d.classList.add("rot"));return}}catch(e){}
+ d.classList.add("rot");
+}
+function pkClose(){
+ const d=$("#pkp");
+ if(d){clearTimeout(PK.slowT);d.querySelectorAll("iframe").forEach(f=>{f.src="about:blank";f.remove()});d.remove();pkTgBack(false)}
+ PK.open="";
+ try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
+ try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}
+}
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&PK.open)pkClose()});
+/* ---- ادامه تماس در پس‌زمینه ---- */
+let WL=null;
+async function keepAlive(on){
+ try{
+  if(on){
+   if("wakeLock" in navigator&&!WL){WL=await navigator.wakeLock.request("screen");WL.addEventListener("release",()=>WL=null)}
+   if(!window.SA){const a=new Audio("data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==");a.loop=true;a.volume=.02;window.SA=a}
+   window.SA.play().catch(()=>{});
+   if("mediaSession" in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:CONFIG.APP_NAME,artist:"در تماس"});
+  }else{WL&&WL.release();WL=null;window.SA&&window.SA.pause()}
+ }catch(e){}
+}
+document.addEventListener("visibilitychange",async()=>{
+ if(document.hidden||!R)return;keepAlive(1);
+ if(R.lk&&R.lk.state=="disconnected")await connectLK();
+ else if(R.lk){R.lk.startAudio().catch(()=>{});if(R.mic&&!R.lk.localParticipant.isMicrophoneEnabled)R.lk.localParticipant.setMicrophoneEnabled(true).catch(()=>{})}
+});
+/* ---- شروع برنامه پس از آماده‌شدن هویت مشترک ---- */
+async function bootstrapVoicecall(){
+ /* رابط فوراً نمایش داده می‌شود؛ ورود مشترک Supabase مانع باز شدن برنامه نیست */
+ if(/^#room-[\w-]+$/.test(location.hash))joinPrompt(location.hash.slice(6));
+ document.title=appName();applyTh();prune();render();
+ try{await Promise.race([initSharedIdentity(),new Promise(r=>setTimeout(r,8000))])}catch(e){}
+ syncProfile();loadThemes();initRT();
+ if(!sharedIdentityReady)console.warn("برای فعال‌شدن ورود مشترک، Anonymous Sign-ins را در Supabase پروژه مافیا فعال کنید.");
+ if(!R&&S.tab==="pub")pubView();
+ setInterval(()=>{prune();if(S.tab==="pub"&&!R)pubView()},30000);
+}
+/* ---- حضور آنلاین و زنگ تماس ---- */
+let RT=null,PRES=null,ONL=new Map(),RING=null,RINGT=null,ACX=null,ringStop=0,lastWhere="";
+const myWhere=()=>document.getElementById("gnFrame")?.classList.contains("open")?"mafia":(R?"room":"vc");
+const whereText=w=>w=="mafia"?"در حال بازی مافیا رویال است":w=="room"||w=="vc"?"در ویسکال است":"";
+function audioCtx(){try{ACX=ACX||new(window.AudioContext||window.webkitAudioContext)();if(ACX.state=="suspended")ACX.resume();return ACX}catch(e){return null}}
+document.addEventListener("pointerdown",()=>audioCtx(),{once:true});
+/* ملودی کلاسیک «گراند والس» (ترگا، دامنه عمومی) با صدای ساخته‌شده در خود برنامه */
+const MEL=[[659.25,.17],[587.33,.17],[369.99,.34],[415.3,.34],[554.37,.17],[493.88,.17],[293.66,.34],[329.63,.34],[493.88,.17],[440,.17],[277.18,.34],[329.63,.34],[440,.8]];
+function playMelody(){const c=audioCtx();if(!c)return;let t=c.currentTime+.05;
+ for(const [f,d] of MEL){const o=c.createOscillator(),g=c.createGain();o.type="triangle";o.frequency.value=f;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.32,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d*.95);
+  o.connect(g).connect(c.destination);o.start(t);o.stop(t+d);t+=d}}
+function ringStart(){ringEnd();playMelody();RINGT=setInterval(()=>{playMelody();try{navigator.vibrate&&navigator.vibrate([300,200,300])}catch(e){}},3600);
+ ringStop=setTimeout(()=>ringMissed(),35000)}
+function ringEnd(){clearInterval(RINGT);clearTimeout(ringStop);RINGT=null}
+function ringBar(){let b=document.getElementById("ringBar");if(b)return b;
+ const st=document.createElement("style");st.textContent=`#ringBar{position:fixed;top:14px;right:0;z-index:99999;display:flex;align-items:center;gap:10px;max-width:92vw;padding:10px 12px 10px 14px;background:#17171c;border:1px solid #2c2c36;border-right:0;border-radius:18px 0 0 18px;box-shadow:0 8px 28px #000a;transform:translateX(110%);transition:transform .35s cubic-bezier(.2,.9,.3,1)}#ringBar.show{transform:none}#ringBar .rb-t{flex:1;min-width:0;color:#fff}#ringBar .rb-t b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ringBar .rb-t span{font-size:12px;opacity:.7}#ringBar button{width:46px;height:46px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;flex:none}#ringBar .ok{background:#22c55e}#ringBar .no{background:#ef4444}#ringBar svg{width:22px;height:22px;fill:#fff}#ringBar .rb-av{width:42px;height:42px;border-radius:50%;background:#2c2c36 center/cover;display:grid;place-items:center;color:#fff;font-weight:700;flex:none}.onl{position:relative;display:inline-block}.onl::after{content:"";position:absolute;top:1px;right:1px;width:12px;height:12px;border-radius:50%;background:#2ee66b;border:2px solid #111}`;
+ document.head.append(st);
+ b=document.createElement("div");b.id="ringBar";b.innerHTML=`<div class="rb-av"></div><div class="rb-t"><b></b><span></span></div><button class="no" aria-label="قطع"><svg viewBox="0 0 24 24"><path d="M12 9c-3.2 0-6.2 1-8.4 2.9-.5.5-.6 1.3-.1 1.9l1.4 1.8c.4.5 1 .6 1.6.4l2.6-1c.4-.2.7-.6.7-1v-1.7c1.3-.4 2.7-.4 4.4 0v1.7c0 .4.3.8.7 1l2.6 1c.6.2 1.2.1 1.6-.4l1.4-1.8c.5-.6.4-1.4-.1-1.9C18.200 10 15.200 9 12 9z"/></svg></button><button class="ok" aria-label="جواب"><svg viewBox="0 0 24 24"><path d="M6.600 10.800c1.400 2.800 3.800 5.100 6.600 6.600l2.200-2.200c.3-.3.7-.4 1-.2 1.100.4 2.300.6 3.600.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.600 21 3 13.400 3 4c0-.6.4-1 1-1h3.500c.6 0 1 .4 1 1 0 1.300.2 2.500.6 3.600.1.3 0 .7-.2 1l-2.300 2.200z"/></svg></button>`;
+ document.body.append(b);b.querySelector(".no").onclick=ringDecline;b.querySelector(".ok").onclick=ringAccept;return b}
+function ringShow(c){RING=c;const b=ringBar(),av=b.querySelector(".rb-av");av.textContent="";av.style.backgroundImage="";
+ if(/^(https:|data:image\/)/.test(c.photo||""))av.style.backgroundImage=`url("${String(c.photo).replace(/"/g,"%22")}")`;else av.textContent=(c.name||"?")[0];
+ b.querySelector("b").textContent=c.name||"تماس ورودی";b.querySelector("span").textContent="تماس صوتی ویسکال…";
+ requestAnimationFrame(()=>b.classList.add("show"));ringStart()}
+function ringHide(){ringEnd();RING=null;document.getElementById("ringBar")?.classList.remove("show")}
+function ringMissed(){const c=RING;ringHide();if(c)toast("تماس بی‌پاسخ از "+(c.name||""))}
+function ringAccept(){const c=RING;if(!c)return;ringHide();sendTo(c.from,"answer",{});
+ closeMafia();if(R)exit();setTimeout(()=>enterRoom({id:c.room,role:"member",priv:1}),0)}
+function ringDecline(){const c=RING;if(!c)return;const w=myWhere();ringHide();sendTo(c.from,"decline",{reason:whereText(w)||"تماس را قطع کرد"})}
+function sendTo(peer,event,payload){if(!RT)return;const ch=RT.channel("u-"+peer);
+ ch.subscribe(s=>{if(s=="SUBSCRIBED"){ch.send({type:"broadcast",event,payload}).finally(()=>setTimeout(()=>RT.removeChannel(ch),800))}})}
+async function callContact(id){const c=S.contacts.find(x=>x.id==id);if(!c)return;const room="dm-"+[S.id,c.id].sort().join("-");
+ if(!await RY.gate())return;
+ if(ONL.has(c.id)){sendTo(c.id,"ring",{from:S.id,name:S.name,photo:S.photo,room});toast("در حال زنگ زدن به "+c.name+"…")}else toast(c.name+" آنلاین نیست");
+ enterRoom({id:room,role:"member",priv:1,host:1})}
+function initRT(){
+ try{if(!window.supabase?.createClient||!S.id)return;
+  RT=window.supabase.createClient(CONFIG.SB_URL,CONFIG.SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
+  const mine=RT.channel("u-"+S.id);
+  mine.on("broadcast",{event:"ring"},({payload:p})=>{if(!p||!p.from||p.from==S.id||!/^dm-[\w-]+$/.test(p.room||""))return;if(RING)return;ringShow(p)})
+      .on("broadcast",{event:"decline"},({payload:p})=>toast((p&&p.reason)||"تماس را قطع کرد"))
+      .on("broadcast",{event:"answer"},()=>{}).subscribe();
+  PRES=RT.channel("vc-online",{config:{presence:{key:S.id}}});
+  PRES.on("presence",{event:"sync"},()=>{const st=PRES.presenceState();ONL=new Map(Object.entries(st).map(([k,v])=>[k,(v[0]||{}).where||"vc"]));
+    if(S.tab==="prv"&&window.draw2)window.draw2()})
+   .subscribe(s=>{if(s=="SUBSCRIBED"){lastWhere=myWhere();PRES.track({where:lastWhere})}});
+  setInterval(()=>{if(!PRES)return;const w=myWhere();if(w!=lastWhere){lastWhere=w;PRES.track({where:w})}},3000);
+ }catch(e){console.warn("حضور آنلاین فعال نشد",e)}
+}
+/* ===== ROYAL فاز ۲: اشتراک، پنل مالک، اکولایزر، همگام‌سازی ===== */
 const RY={
- hb:0,ms:0,last:0,eq:0,eqA:null,eqF:null,eqS:null,eqSrc:null,eqEl:null,
- async api(fn,body){
-  const r=await fetch(CONFIG.SB_URL+"/functions/v1/"+fn,{method:"POST",headers:{apikey:CONFIG.SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(body)});
-  const d=await r.json().catch(()=>({}));
-  if(!r.ok)throw new Error(d.error||"خطای سرور ("+r.status+")");
-  return d;
- },
- gate(){return Promise.resolve(1)},
- drawSettings(){
-  const b=$("#ryBox");if(!b)return;
-  b.innerHTML="";
- },
- beatStart(){
-  this.beatStop();
-  const beat=()=>R&&R.lk&&this.api("room-guard",{action:"heartbeat",room:R.id,identity:S.id,hosting:!!R.hosting}).catch(()=>{});
-  this.hb=setInterval(beat,10000);
-  this.ms=setInterval(()=>{if(R&&R.cur&&R.yt&&R.pl&&canCtl()&&!R.rem)this.snap()},2500);
- },
- beatStop(){clearInterval(this.hb);clearInterval(this.ms);this.hb=this.ms=0},
- stop(){
-  this.beatStop();
-  if(R&&R.lk)this.api("room-guard",{action:"leave",room:R.id,identity:S.id,hosting:!!R.hosting}).catch(()=>{});
-  try{this.eqA&&this.eqA.close()}catch(e){}this.eqA=this.eqF=this.eqS=this.eqSrc=this.eqEl=null;
- },
- fail(e){
-  const m=e&&e.message||"خطا";
-  if(m.includes("فعال نیست")||m.includes("بسته")){toast(m);exit();return}
-  toast("اتصال LiveKit برقرار نشد: "+m);
- },
- async setAdmin(id,op){
-  try{await this.api("room-guard",{action:op=="add"?"admin_add":"admin_remove",room:R.id,identity:S.id,target:id});return 1}
-  catch(e){toast(e.message);return 0}
- },
- snap(d){
-  if(!R)return;
-  if(d){R.lastMedia={id:d.id||"",u:d.u||"",k:d.k=="f"?"f":"m",by:d.by||"",t0:+d.t0||0,pl:d.pl!==0};return}
-  if(!R.cur||!R.yt)return;
-  const t0=R.yt.getCurrentTime?R.yt.getCurrentTime():0;
-  R.lastMedia={id:R.cur.id||"",u:R.cur.u||"",k:R.cur.k,by:R.cur.by||S.id,t0,pl:R.pl?1:0};
-  bc({t:"msync",...R.lastMedia,ts:Date.now()});
- },
- syncTick(y){
-  if(!R||!R.cur||!R.lastMedia||canCtl()||R.rem)return;
-  const lm=R.lastMedia;if(!lm.pl)return;
-  const cur=y.getCurrentTime?y.getCurrentTime():0;
-  if(Math.abs(cur-lm.t0)>3.5&&Date.now()-this.last>4000){this.last=Date.now();rem();y.seekTo(lm.t0,true)}
- },
- syncRecv(d){
-  if(!R)return;
-  const yid=typeof d.id=="string"&&/^[\w-]{11}$/.test(d.id)?d.id:"",uu=okUrl(d.u)?d.u:"",kk=d.k=="f"?"f":"m";
-  if(!yid&&!uu)return;
-  const age=d.ts?Math.max(0,(Date.now()-d.ts)/1000):0,t0=(+d.t0||0)+(d.pl?age:0);
-  R.lastMedia={id:yid,u:uu,k:kk,by:d.by||"",t0,pl:!!d.pl};
-  if(!R.cur||(R.cur.id||"")!==yid||(R.cur.u||"")!==uu||R.cur.k!==kk){
-   if(kk=="f"&&R.cam)return;
-   rem();play(uu?"":yid,kk,t0,uu,d.by||"");
-  }
- },
- eqBtn(k){return isAdm()?`<button ${k=="f"?"":'class="pp" '}onclick="RY.eqToggle()" title="تقویت بیس">BASS</button>`:""},
- eqToggle(){
-  if(!isAdm()||!R||!R.cur)return;
-  if(R.cur.u&&R.eqNA=="cors")return toast("تقویت بیس برای این فایل خارجی در دسترس نیست");
-  this.eq=this.eq?0:1;this.eqApply();bc({t:"eq",v:this.eq});toast(this.eq?"تقویت بیس فعال شد":"تقویت بیس خاموش شد");
- },
- eqSnap(to){if(isAdm()&&this.eq)bc({t:"eq",v:1},to)},
- eqRecv(d){this.eq=d.v?1:0;this.eqApply()},
- eqAttach(el){
+ API:CONFIG.SB_URL+"/functions/v1/royal",me:null,meT:0,bt:0,w60:0,G:null,syncN:0,sv:0,
+ tgData(){try{return Telegram.WebApp.initData||""}catch(e){return ""}},
+ async api(a,b){const r=await fetch(this.API,{method:"POST",headers:{"Content-Type":"application/json","apikey":CONFIG.SB_KEY},body:JSON.stringify({...b,action:a,initData:this.tgData()})});let j={};try{j=await r.json()}catch(e){}if(!r.ok||j.error){const e=new Error(j.error||("HTTP "+r.status));e.code=j.error||("http_"+r.status);e.status=r.status;throw e}return j},
+ async status(f){if(!f&&this.me&&Date.now()-this.meT<15000)return this.me;try{this.me=await this.api("me");this.meT=Date.now();this.err=""}catch(e){this.me=null;this.err=e.code||e.message||"?"}return this.me},
+ fmt(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")},
+ async gate(){
+  if(!this.tgData()){toast("میزبانی فقط داخل تلگرام ممکن است؛ پیوستن به اتاق‌ها آزاد است");return false}
+  const m=await this.status(1);if(!m){toast("اتصال به سرور ROYAL برقرار نشد ("+(this.err||"?")+")");return false}
+  if(!m.tg){const W={bad_hash:"امضای تلگرام معتبر نیست",no_bot_token:"راه‌اندازی سرور کامل نیست",expired:"نشست تلگرام قدیمی شده؛ مینی‌اپ را ببندید و دوباره باز کنید"};toast("هویت تلگرام تأیید نشد: "+(W[m.reason]||m.reason||"?"));return false}
+  if(m.can_host)return true;this.expired(0);return false},
+ expired(inRoom){
+  if(this.dl&&document.body.contains(this.dl))return;
+  this.dl=dlg(`<p><b>فرصت رایگان ۱۰ دقیقه‌ای میزبانی تمام شد</b></p><p class="sub">برای میزبانی اتاق یا تماس باید اشتراک تهیه کنید. پیوستن به اتاق‌های دیگران همیشه رایگان است.</p>`,
+   [["خرید اشتراک","",()=>{RY.buy();return false}],[inRoom?"پایان تماس":"بستن","r",()=>{if(inRoom&&R)exit()}]])},
+ fail(e){const c=e.code;
+  if(c=="trial_over")return this.expired(1);
+  const M={not_room_owner:"این اتاق متعلق به کاربر دیگری است؛ از لینک دعوت او وارد شوید",room_not_found:"اتاق پیدا نشد یا هنوز توسط میزبان ساخته نشده",tg_required:"میزبانی فقط داخل تلگرام ممکن است",identity_taken:"این شناسه در اتاق متعلق به کاربر دیگری است"};
+  toast(M[c]||("اتصال برقرار نشد: "+(e.message||"")));if(R&&M[c])exit()},
+ beatStart(){clearInterval(this.bt);this.w60=0;if(!R||!R.hosting)return;this.bt=setInterval(()=>this.beat(),10000)},
+ async beat(){const r=R;if(!r||!r.lk||!r.hosting)return;try{const j=await this.api("beat",{room:r.id});if(j.expired)return this.expired(1);const e=j.ent;if(e&&!e.sub_active&&!e.owner&&e.trial_left!=null&&e.trial_left<=60&&!this.w60){this.w60=1;toast("کمتر از ۱ دقیقه از فرصت رایگان باقی مانده")}}catch(e){}},
+ stop(){clearInterval(this.bt);if(R&&R.hosting&&R.id)this.api("stop",{room:R.id}).catch(()=>{})},
+ async setAdmin(id,op){try{await this.api("room_admin",{room:R.id,identity:id,op});return true}catch(e){toast(e.code=="target_not_verified"?"این کاربر با تلگرام تأیید نشده است":"تغییر مدیر انجام نشد");return false}},
+ /* ---- تنظیمات / خرید ---- */
+ async drawSettings(){const b=document.getElementById("ryBox");if(!b)return;const m=await this.status(1);
+  if(!m){b.innerHTML=`<div class="list"><div class="li" onclick="RY.drawSettings()"><span>اتصال به سرور ROYAL برقرار نشد</span><span class="sub">${esc(this.err||"?")} · تلاش دوباره</span></div></div>`;return}
+  if(!m.tg){b.innerHTML=`<div class="list"><div class="li"><span>اشتراک ROYAL</span><span class="sub">برای میزبانی، داخل تلگرام باز کنید</span></div></div>`;return}
+  const s=m.sub,t=m.trial;
+  b.innerHTML=`<div class="list"><div class="li"><span>اشتراک ROYAL</span><span class="sub">${m.owner?"مالک (نامحدود)":s.active?"فعال تا "+esc(new Date(s.ends_at).toLocaleDateString(LOC())):"بدون اشتراک"}</span></div>
+  ${m.owner?"":`<div class="li"><span>فرصت رایگان میزبانی</span><span class="sub">${this.fmt(t.left)} از ${this.fmt(t.limit)}</span></div>`}
+  <div class="li" onclick="RY.buy()"><span>درخواست خرید / تمدید اشتراک</span><span class="sub">›</span></div>
+  ${m.owner?`<div class="li" onclick="RY.panel()"><span>مدیریت اشتراک‌ها</span><span class="sub">›</span></div>`:""}</div>`},
+ async buy(){
+  const username=(TGU||"").trim();
+  const telegramId=(TGID||"").trim();
+  const displayName=(S&&S.name?String(S.name):"").trim();
+  const details=[
+   "سلام، برای خرید یا تمدید اشتراک میزبانی ROYAL راهنمایی می‌خواهم.",
+   displayName?"نام نمایشی: "+displayName:"",
+   username?"یوزرنیم تلگرام: @"+username:"",
+   telegramId?"شناسه تلگرام: "+telegramId:"",
+   "لطفاً راهنمایی‌ام کنید."
+  ].filter(Boolean).join("\n");
+  const url="https://t.me/"+CONFIG.OWNER_TG+"?text="+encodeURIComponent(details);
   try{
-   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-   if(!this.eqA)this.eqA=new AC();
-   if(this.eqA.state=="suspended")this.eqA.resume().catch(()=>{});
-   if(this.eqEl!==el){
-    this.eqEl=el;this.eqSrc=this.eqA.createMediaElementSource(el);
-    this.eqF=this.eqA.createBiquadFilter();this.eqF.type="lowshelf";this.eqF.frequency.value=135;
-    this.eqS=this.eqA.createBiquadFilter();this.eqS.type="peaking";this.eqS.frequency.value=75;this.eqS.Q.value=1.1;
-    this.eqSrc.connect(this.eqF);this.eqF.connect(this.eqS);this.eqS.connect(this.eqA.destination);
-   }
-   this.eqApply();
-  }catch(e){if(R)R.eqNA="cors"}
+   const W=window.Telegram&&Telegram.WebApp;
+   if(W&&typeof W.openTelegramLink==="function")W.openTelegramLink(url);
+   else window.open(url,"_blank","noopener,noreferrer");
+  }catch(e){window.location.href=url}
  },
- eqApply(){
-  if(this.eqF&&this.eqS){this.eqF.gain.value=this.eq?9:0;this.eqS.gain.value=this.eq?5:0}
-  document.querySelectorAll('[onclick="RY.eqToggle()"]').forEach(b=>b.style.outline=this.eq?"2px solid #2ee66b":"");
- }
+ async panel(){
+  dlg(`<p><b>مدیریت اشتراک</b></p><input id="ryT" inputmode="numeric" placeholder="شناسه عددی تلگرام کاربر"><div id="ryU" class="sub"></div>
+  <p class="sub">تنظیمات خرید</p><input id="ryP" inputmode="decimal" placeholder="قیمت"><input id="ryD" inputmode="numeric" placeholder="مدت اشتراک (روز)"><input id="ryC" placeholder="واحد پول">
+  <p class="sub">سفارش‌های در انتظار</p><div id="ryO"></div><p class="sub">گزارش تغییرات</p><div id="ryL"></div>`,
+   [["جست‌وجو","",()=>{RY.admFind();return false}],["ذخیره تنظیمات","",()=>{RY.admSave();return false}],["بستن","g"]]);
+  try{const j=await this.api("adm_init");$("#ryP").value=j.settings.price;$("#ryD").value=j.settings.duration_days;$("#ryC").value=j.settings.currency;this.admLists(j)}catch(e){toast("دسترسی مجاز نیست")}},
+ admLists(j){const o=$("#ryO"),l=$("#ryL");if(!o)return;
+  o.innerHTML=(j.orders||[]).map(x=>`<div class="li"><span>${esc(x.tg_id)} · ${esc(x.amount)}</span><button onclick="RY.admConfirm('${esc(x.id)}')">تأیید پرداخت</button></div>`).join("")||'<div class="sub">—</div>';
+  l.innerHTML=(j.log||[]).map(x=>`<div class="sub">${esc(new Date(x.at).toLocaleString(LOC()))} · ${esc(x.action)} · ${esc(x.target_tg??"")}</div>`).join("")||'<div class="sub">—</div>'},
+ async admFind(){const tg=($("#ryT").value||"").trim();try{const j=await this.api("adm_user",{tg});const s=j.sub,d=s.left_sec?Math.ceil(s.left_sec/86400):0;
+   $("#ryU").innerHTML=`<b>${esc(j.tg)}</b> — ${j.owner?"مالک":s.active?"فعال":s.status=="canceled"?"لغو شده":s.ends_at?"منقضی":"بدون اشتراک"}<br>شروع: ${s.starts_at?esc(new Date(s.starts_at).toLocaleDateString(LOC())):"—"} · پایان: ${s.ends_at?esc(new Date(s.ends_at).toLocaleDateString(LOC())):"—"} · باقی‌مانده: ${d} روز<br>آزمایشی: ${this.fmt(j.trial.left)} باقی<br>
+   <button onclick="RY.admGrant(${+j.tg},1)">۱ ماه</button> <button onclick="RY.admGrant(${+j.tg},2)">۲ ماه</button> <button onclick="RY.admGrant(${+j.tg},3)">۳ ماه</button> <button onclick="RY.admCancel(${+j.tg})">لغو اشتراک</button>`}catch(e){toast("شناسه معتبر نیست یا دسترسی ندارید")}},
+ async admGrant(tg,mo){try{await this.api("adm_grant",{tg,months:mo});toast("انجام شد (در صورت فعال بودن، به پایان فعلی اضافه شد)");$("#ryT").value=tg;this.admFind();this.admReload()}catch(e){toast("انجام نشد")}},
+ async admCancel(tg){try{await this.api("adm_cancel",{tg});toast("اشتراک لغو شد");this.admFind();this.admReload()}catch(e){toast("انجام نشد")}},
+ async admSave(){try{await this.api("adm_settings",{price:$("#ryP").value,duration_days:$("#ryD").value,currency:$("#ryC").value});toast("ذخیره شد");this.admReload()}catch(e){toast("مقادیر نامعتبر است")}},
+ async admConfirm(id){try{await this.api("adm_confirm",{order_id:id});toast("پرداخت تأیید و اشتراک فعال شد");this.admReload()}catch(e){toast("انجام نشد")}},
+ async admReload(){try{this.admLists(await this.api("adm_init"))}catch(e){}},
+ /* ---- همگام‌سازی رسانه ---- */
+ syncTick(y){this.syncN=(this.syncN+1)%8;
+  if(this.syncN==0&&R.cur&&R.cur.by==S.id&&canCtl())bc({t:"msync",id:R.cur.id,u:R.cur.u||"",pos:y.getCurrentTime(),pl:R.pl?1:0});
+  if(this.syncN==4)this.eqApply()},
+ syncRecv(d){const y=R&&R.yt;if(!y||!R.cur||R.cur.by==S.id)return;if((d.id||"")!=(R.cur.id||"")||(d.u||"")!=(R.cur.u||""))return;
+  const pos=+d.pos;if(!(pos>=0))return;rem();const cur=y.getCurrentTime?y.getCurrentTime():0;
+  if(d.pl&&!R.pl)y.playVideo();else if(!d.pl&&R.pl)y.pauseVideo();
+  if(Math.abs(cur-pos)>1.5)y.seekTo(pos,true)},
+ snap(d){if(d.pl==null)return;let n=0;const iv=setInterval(()=>{if(!R||++n>25)return clearInterval(iv);const y=R.yt;
+   if(!y||!y.getDuration||!(y.getDuration()>0)||!R.cur||(R.cur.id||"")!=(d.id||"")||(R.cur.u||"")!=(d.u||""))return;clearInterval(iv);rem();if(!d.pl)y.pauseVideo()},300)},
+ /* ---- اکولایزر (فقط صدای موسیقی/ویدئوی اتاق؛ میکروفون از این مسیر رد نمی‌شود) ---- */
+ EQF:[60,230,910,3600,14000],
+ PRE:{normal:{b:0,m:0,t:0,x:[0,0,0,0,0]},bass:{b:8,m:0,t:0,x:[6,4,0,0,0]},vocal:{b:-2,m:4,t:2,x:[-2,-1,3,3,0]},classical:{b:3,m:0,t:3,x:[3,2,-1,2,3]},rock:{b:5,m:-2,t:4,x:[5,3,-2,2,4]},pop:{b:-1,m:3,t:3,x:[-1,2,4,2,-1]}},
+ PN:{normal:"Normal",bass:"Bass Boost",vocal:"Vocal",classical:"Classical",rock:"Rock",pop:"Pop",custom:"Custom"},
+ def(){return{b:0,m:0,t:0,v:100,x:[0,0,0,0,0],pre:"normal"}},
+ mine(){if(!S.eqP)S.eqP=this.def();return S.eqP},
+ eff(){return R&&R.eqRoom&&R.eqRoom.on?R.eqRoom.p:this.mine()},
+ clampP(p){const n=(v,a,b)=>Math.max(a,Math.min(b,+v||0));return{b:n(p.b,-12,12),m:n(p.m,-12,12),t:n(p.t,-12,12),v:n(p.v==null?100:p.v,0,150),x:[0,1,2,3,4].map(i=>n((p.x||[])[i],-12,12)),pre:String(p.pre||"custom").slice(0,12)}},
+ eqBtn(k){return k=="f"?`<button onclick="RY.eqOpen()">اکولایزر</button>`:`<button class="pp" onclick="RY.eqOpen()">🎚</button>`},
+ eqAttach(el){try{const c=audioCtx();if(!c)return;this.eqDetach();const s=c.createMediaElementSource(el);
+   const f=(ty,fr,q)=>{const n=c.createBiquadFilter();n.type=ty;n.frequency.value=fr;if(q)n.Q.value=q;return n};
+   const nodes=[f("lowshelf",120),f("peaking",1000,1),f("highshelf",6000),...this.EQF.map(x=>f("peaking",x,1.1))];
+   const g=c.createGain();let prev=s;nodes.forEach(n=>{prev.connect(n);prev=n});prev.connect(g);g.connect(c.destination);
+   this.G={c,s,nodes,g,el};this.eqApply()}catch(e){if(R)R.eqNA="err"}},
+ eqDetach(){const G=this.G;if(!G)return;try{G.s.disconnect();G.nodes.forEach(n=>n.disconnect());G.g.disconnect()}catch(e){}this.G=null},
+ eqApply(){if(!R)return;const p=this.eff(),G=this.G;
+  if(G&&G.el.isConnected){const n=G.nodes;n[0].gain.value=p.b;n[1].gain.value=p.m;n[2].gain.value=p.t;p.x.forEach((v,i)=>n[3+i].gain.value=v);G.g.gain.value=p.v/100}
+  else if(R.yt&&R.yt.setVolume){try{R.yt.setVolume(Math.min(100,p.v))}catch(e){}}
+  else if(R.yt&&R.yt.el){try{R.yt.el.volume=Math.min(1,p.v/100)}catch(e){}}},
+ cap(){if(!R||!R.cur)return"هنوز موسیقی یا ویدئویی پخش نمی‌شود.";if(!R.cur.u)return"یوتیوب اجازه‌ی دسترسی به صدای خام را نمی‌دهد؛ برای یوتیوب فقط کنترل ولوم کار می‌کند.";if(R.eqNA=="cors")return"سرور این فایل اجازه‌ی پردازش صدا (CORS) نداده؛ فقط ولوم کار می‌کند.";if(!(this.G&&this.G.el.isConnected))return"پردازش صدا هنوز آماده نیست؛ چند ثانیه بعد دوباره باز کنید.";return""},
+ eqOpen(){const old=document.getElementById("ryEq");const pos=old?0:0;if(old)old.remove();
+  const room=!!(R.eqRoom&&R.eqRoom.on),adm=isAdm(),p=this.eff(),dis=room&&!adm,cap=this.cap(),yt=!!(R.cur&&!R.cur.u)||R.eqNA=="cors"||!(this.G&&this.G.el.isConnected);
+  const sl=(l,k,i,mn,mx,v,off)=>`<div class="li"><span>${l}</span><input type="range" min="${mn}" max="${mx}" step="1" value="${v}" ${(dis||off)?"disabled":""} oninput="RY.eqSet('${k}',${i},this.value)"></div>`;
+  const pb=Object.keys(this.PN).map(k=>`<button class="btn ${p.pre==k?"":"g"}" ${dis?"disabled":""} onclick="RY.eqPre('${k}')">${this.PN[k]}</button>`).join(" ");
+  const m=dlg(`<p><b>اکولایزر</b></p>${cap?`<p class="sub">${cap}</p>`:""}
+  <div class="li"><span>حالت سراسری اتاق</span>${adm?`<div class="tg ${room?"on":""}" onclick="RY.eqRoomToggle()"></div>`:`<span class="sub">${room?"روشن":"خاموش"}</span>`}</div>
+  <p class="sub">${room?(adm?"تنظیمات شما برای همه‌ی اعضا اعمال می‌شود":"مدیر اتاق تنظیمات را تعیین کرده است (فقط مشاهده)"):"حالت شخصی: فقط روی صدایی که شما می‌شنوید اثر دارد"}</p>
+  <div style="display:flex;flex-wrap:wrap;gap:6px">${pb}</div>
+  ${sl("Bass","b",0,-12,12,p.b,yt)}${sl("Mid","m",0,-12,12,p.m,yt)}${sl("Treble","t",0,-12,12,p.t,yt)}${sl("Volume","v",0,0,150,p.v,0)}
+  ${this.EQF.map((f,i)=>sl((f>=1000?f/1000+"k":f)+" Hz","x",i,-12,12,p.x[i],yt)).join("")}`,
+  [["بازنشانی","",()=>{RY.eqPre("normal",1);return false}],["ذخیره دلخواه","",()=>{RY.eqSave();return false}],["بستن","g"]]);m.id="ryEq"},
+ eqTarget(){const room=R.eqRoom&&R.eqRoom.on;if(room)return isAdm()?R.eqRoom.p:null;return this.mine()},
+ eqSet(k,i,v){const t=this.eqTarget();if(!t)return;v=+v;if(k=="x")t.x[i]=v;else t[k]=v;t.pre="custom";this.eqApply();this.eqCommit()},
+ eqCommit(){clearTimeout(this.sv);this.sv=setTimeout(()=>{if(R&&R.eqRoom&&R.eqRoom.on&&isAdm())this.eqSend();else save()},200)},
+ eqPre(n,rst){const t=this.eqTarget();if(!t)return;let s=n=="custom"?S.eqSaved:this.PRE[n];if(!s)return toast("هنوز تنظیم دلخواهی ذخیره نکرده‌اید");
+  const v=rst?100:t.v;Object.assign(t,this.clampP({...s,v,pre:n}));this.eqApply();this.eqCommit();this.eqOpen()},
+ eqSave(){const t=this.eqTarget()||this.eff();S.eqSaved=JSON.parse(JSON.stringify(this.clampP(t)));save();toast("تنظیم دلخواه ذخیره شد (گزینه Custom)")},
+ eqRoomToggle(){if(!isAdm())return;if(!R.eqRoom)R.eqRoom={on:false,p:this.clampP(this.mine())};R.eqRoom.on=!R.eqRoom.on;this.eqApply();this.eqSend();this.eqOpen()},
+ eqSend(to){if(R&&R.eqRoom)bc({t:"eq",on:R.eqRoom.on,p:R.eqRoom.p},to)},
+ eqSnap(to){if(R&&R.eqRoom&&R.eqRoom.on)this.eqSend(to)},
+ eqRecv(d){R.eqRoom={on:!!d.on,p:this.clampP(d.p||{})};this.eqApply();if(document.getElementById("ryEq"))this.eqOpen()}
 };
 
-/* ---- شروع ---- */
-initSharedIdentity().finally(()=>{
- document.title=appName();applyTh();syncProfile();render();
- const h=location.hash.match(/^#(room-[\w-]+)$/);if(h)joinPrompt(h[1].slice(5));
-});
-let WL=null;
-async function keepAlive(on){try{if(on&&navigator.wakeLock)WL=await navigator.wakeLock.request("screen");else if(WL){WL.release();WL=null}}catch(e){}}
+initI18n();
+initTilt();
+bootstrapVoicecall();
 </script>
 <script>
-const ONL=new Set(),PRV=new Map();let PSB=null;
-(function(){const s=document.createElement("style");s.textContent='.onl{position:relative;display:inline-flex;flex:none}.onl::after{content:"";position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:var(--g);border:2px solid var(--bg)}';document.head.append(s)})();
-function startPresence(){
- if(PSB||!window.supabase||!CONFIG.SB_URL||!CONFIG.SB_KEY)return;
- PSB=window.supabase.createClient(CONFIG.SB_URL,CONFIG.SB_KEY,{realtime:{params:{eventsPerSecond:2}}});
- const ch=PSB.channel("vc-online",{config:{presence:{key:S.id}}});
- ch.on("presence",{event:"sync"},()=>{ONL.clear();Object.keys(ch.presenceState()).forEach(k=>ONL.add(k));if(!R&&S.tab=="prv"&&window.draw2)draw2()});
- ch.on("broadcast",{event:"call"},({payload:p})=>{
-  if(!p||p.to!==S.id)return;
-  if(p.a==="ring"){if(R)return;const d=dlg(`<p>تماس از طرف <b>${esc(p.name||p.from)}</b></p>`,[["رد","r",()=>ch.send({type:"broadcast",event:"call",payload:{a:"reject",to:p.from,from:S.id}})],["پاسخ","",()=>{PRV.set(p.room,d);enterRoom({id:p.room,role:"member",priv:1})}]]);PRV.set(p.room,d)}
-  else if(p.a==="reject"&&PRV.get(p.room)){PRV.delete(p.room);toast("تماس رد شد");if(R&&R.id===p.room)exit()}
-  else if(p.a==="cancel"&&PRV.get(p.room)){PRV.get(p.room).remove();PRV.delete(p.room)}
- });
- ch.subscribe(st=>{if(st==="SUBSCRIBED")ch.track({name:S.name,ts:Date.now()})});
- window._pch=ch;
+(function(){
+const H=document.documentElement,RM=matchMedia("(prefers-reduced-motion:reduce)");
+let CX={};try{CX=JSON.parse(localStorage.getItem("vcx")||"{}")}catch(e){}
+const sv=()=>{try{localStorage.setItem("vcx",JSON.stringify(CX))}catch(e){}};
+const weak=()=>RM.matches||CX.low===1||(CX.low===undefined&&((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||4)<=2));
+const isC=()=>H.dataset.th=="cosmos";
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const MSG=["سیگنال ناشناخته‌ای از اعماق فضا دریافت شد.","فرمانده، یک ایستگاه جدید شناسایی شد.","به محدوده فضایی ROYAL خوش آمدید.","یک پیام از کهکشان برای شما ارسال شده است.","ارتباط با پایگاه مرکزی برقرار شد.","یک مسافر ناشناس وارد مدار شده است.","مدار پایدار است؛ مسیر امن است.","یک سحابی جدید در برد حسگرها ظاهر شد."];
+const ALM=["سلام زمینی!","فقط عبور می‌کردم.","ارتباط برقرار است."];
+const SHIP='<svg viewBox="0 0 220 104" role="img" aria-label="سفینه حامل پیام"><defs><linearGradient id="hull" x1="0" y1="0" x2="0.15" y2="1"><stop stop-color="#f5f8ff"/><stop offset=".22" stop-color="#aebbd0"/><stop offset=".52" stop-color="#53647c"/><stop offset=".78" stop-color="#26364c"/><stop offset="1" stop-color="#101b2a"/></linearGradient><linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dce7f6"/><stop offset=".45" stop-color="#63758d"/><stop offset="1" stop-color="#17263a"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#f5ffff" stop-opacity=".95"/><stop offset=".3" stop-color="#74d9ee" stop-opacity=".72"/><stop offset="1" stop-color="#142b4b" stop-opacity=".95"/></linearGradient><linearGradient id="engine" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#78eaff" stop-opacity=".85"/><stop offset="1" stop-color="#d9fbff"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="3"/></filter></defs><g opacity=".6" filter="url(#glow)"><path d="M10 54H66" stroke="#5ce6ff" stroke-width="13"/><path d="M10 54H66" stroke="#e9fdff" stroke-width="4"/></g><path d="M64 47 20 27 3 39 53 58 20 80 65 65Z" fill="url(#wing)" stroke="#d9e8f6" stroke-opacity=".45"/><path d="m153 47 47-20 16 12-50 19 33 22-45-15Z" fill="url(#wing)" stroke="#d9e8f6" stroke-opacity=".45"/><path d="m48 52 26-15 86 0 22 17-24 18H73Z" fill="url(#hull)" stroke="#e8f3ff" stroke-opacity=".65" stroke-width="1.4"/><path d="M72 48Q105 13 151 43L165 54 150 63H72Z" fill="url(#glass)" stroke="#d7fbff" stroke-width="1.2"/><path d="M86 45Q111 25 143 43" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="2"/><path d="M62 56H174M78 63h78" stroke="#dce8f7" stroke-opacity=".24"/><path d="m49 53-19-2 12-7 20 4m108 5 19-2-12-7-20 4" fill="none" stroke="#f1f6ff" stroke-opacity=".65"/><g fill="#6beaff"><circle cx="77" cy="67" r="2"/><circle cx="91" cy="69" r="1.5"/><circle cx="151" cy="66" r="2"/></g><g fill="#ffcf8b"><circle cx="58" cy="55" r="2"/><circle cx="164" cy="55" r="2"/></g><path d="M69 72 61 91 81 78m70-6 8 19-20-12" fill="#273a52" stroke="#9db0c8" stroke-width="1"/><path d="M91 72h39l-8 9h-23Z" fill="#15273c"/><path d="M92 81h28" stroke="#8aeaff" stroke-width="2" opacity=".8"/><path d="M8 54H55" stroke="url(#engine)" stroke-width="3"/><path d="M3 54H43" stroke="#dffcff" stroke-width="1" opacity=".9"/></g></svg>';
+const ALN='<svg viewBox="0 0 60 70"><defs><radialGradient id="cag" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#d4ffee"/><stop offset=".6" stop-color="#7fdcc0"/><stop offset="1" stop-color="#2e8f86"/></radialGradient></defs><path d="M30 4C12 4 5 22 10 40c3 12 12 24 20 24s17-12 20-24C55 22 48 4 30 4z" fill="url(#cag)"/><path d="M11 30c6-4 12 0 16 8-4 6-14 4-16-8zM49 30c-6-4-12 0-16 8 4 6 14 4 16-8z" fill="#06101c"/><circle cx="19" cy="34" r="2" fill="#fff" fill-opacity=".8"/><circle cx="41" cy="34" r="2" fill="#fff" fill-opacity=".8"/><path d="M25 52q5 3 10 0" stroke="#145a58" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
+let bg,fx,tm,busy=0,intro=0,last=-1,AC;
+function mk(){if(bg)return;bg=document.createElement("div");bg.id="cosmos";bg.innerHTML='<i class="neb n1"></i><i class="neb n2"></i><i class="neb n3"></i><i class="dust"></i><i class="st"></i><i class="st s2"></i><i class="pl"></i><i class="mn"></i>';document.body.prepend(bg);fx=document.createElement("div");fx.id="cfx";document.body.append(fx)}
+function snd(k){if(!CX.snd||(typeof R!="undefined"&&R))return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const f={ship:[180,520,.5],msg:[660,990,.18],tab:[420,640,.1],pnl:[300,500,.12]}[k],o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;o.type="sine";o.frequency.setValueAtTime(f[0],t);o.frequency.exponentialRampToValueAtTime(f[1],t+f[2]);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.04,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+f[2]+.1);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+f[2]+.15)}catch(e){}}
+function add(cls,html,st){const e=document.createElement("div");e.className=cls;if(html)e.innerHTML=html;if(st)e.style.cssText=st;fx.append(e);return e}
+function fin(e,a,cb){const f=()=>{e.remove();cb&&cb()};a.onfinish=f;a.oncancel=f}
+function ship(msg,cb){
+ const vw=innerWidth,small=weak(),d=msg?(small?8200:11200):(small?6200:8200);
+ const lane=rnd(10,36),shipW=rnd(132,174),e=add("cship",SHIP,"top:"+lane+"vh;width:"+shipW+"px;margin-left:-"+(shipW/2)+"px");
+ const half=vw/2+190,dir=Math.random()<.5?1:-1,tilt=dir>0?2:-2;
+ e.style.opacity=msg?"1":".9";e.style.setProperty("--flight-tilt",tilt+"deg");snd("ship");
+ if(msg){let m;do{m=Math.random()*MSG.length|0}while(m===last);last=m;
+  const h=document.createElement("div");h.className="cholo";
+  h.innerHTML='<span class="cholo-kicker"><i></i> پیام دریافتی · ROYAL NETWORK</span><b>ROYAL</b><span class="cholo-text">'+MSG[m]+'</span><span class="cholo-foot">SECURE TRANSMISSION <i>✦</i></span>';
+  e.append(h);h.animate({opacity:[0,0,1,1,0,0],transform:["translate(-50%,-5px)","translate(-50%,-5px)","translate(-50%,0)","translate(-50%,0)","translate(-50%,4px)","translate(-50%,4px)"]},{duration:d,offsets:[0,.28,.36,.68,.76,1]});
+  setTimeout(()=>snd("msg"),d*.36);
+ }
+ const from=-dir*half,to=dir*half;
+ const a=e.animate({transform:[`translate3d(${from}px,0,0) rotate(${tilt}deg)`,`translate3d(${from*.34}px,-7px,0) rotate(${tilt*.45}deg)`,`translate3d(${to*.34}px,5px,0) rotate(${tilt*.45}deg)`,`translate3d(${to}px,0,0) rotate(${tilt}deg)`]},{duration:d,easing:"cubic-bezier(.42,0,.58,1)"});
+ fin(e,a,cb)
 }
-function callContact(id){
- if(!ONL.has(id))return toast("کاربر آنلاین نیست");
- const room="p_"+[S.id,id].sort().join("_")+"_"+Math.random().toString(36).slice(2,6);
- PRV.set(room,1);
- _pch&&_pch.send({type:"broadcast",event:"call",payload:{a:"ring",to:id,from:S.id,name:S.name,room}});
- enterRoom({id:room,role:"owner",host:1,priv:1});
-}
-setTimeout(startPresence,500);
+function meteors(cb){const n=weak()?1:3;let k=0;for(let i=0;i<n;i++){const e=add("cmet","","left:"+rnd(35,95)+"vw;top:"+rnd(2,35)+"vh");const a=e.animate({transform:["rotate(150deg) translateX(0)","rotate(150deg) translateX(520px)"],opacity:[0,1,0]},{duration:rnd(800,1200),delay:i*rnd(250,500),easing:"ease-in"});fin(e,a,()=>{if(++k==n)cb()})}}
+function alien(cb){const m=Math.random()<.5,e=add("cal",ALN+(m?"<em>"+ALM[Math.random()*3|0]+"</em>":""));const a=e.animate({transform:["translateX(70px) rotate(8deg)","translateX(0) rotate(-4deg)","translateX(0) rotate(-4deg)","translateX(70px) rotate(8deg)"],offset:[0,.2,.8,1]},{duration:3400,easing:"ease-in-out"});fin(e,a,cb)}
+function planet(cb){const p=bg.querySelector(".pl");p.classList.add("pu");setTimeout(()=>{p.classList.remove("pu");cb()},2700)}
+function signal(cb){const e=add("csg","سیگنال ناشناخته دریافت شد");snd("msg");const a=e.animate({opacity:[0,1,1,0]},{duration:3200,offsets:[0,.12,.8,1]});fin(e,a,cb)}
+function flash(cb){const e=add("cfl","","left:"+rnd(10,85)+"vw;top:"+rnd(6,50)+"vh");const a=e.animate({opacity:[0,.8,0],transform:["scale(.2)","scale(1)","scale(1.6)"]},{duration:1300});fin(e,a,cb)}
+function wave(){if(weak())return;const e=add("cwv");snd("tab");const a=e.animate({opacity:[.7,0],transform:["scale(.1)","scale(1.6)"]},{duration:800,easing:"ease-out"});fin(e,a)}
+function evt(){const r=Math.random(),w=weak(),d=()=>{busy=0};busy=1;
+ if(r<.4)ship(1,d);else if(r<.55)ship(0,d);else if(r<.7)meteors(d);else if(r<.8&&!w)alien(d);else if(r<.88)planet(d);else if(r<.95)signal(d);else flash(d)}
+function sched(first){clearTimeout(tm);if(!isC())return;const w=weak();tm=setTimeout(()=>{if(!document.hidden&&!busy&&!intro&&isC())evt();sched()},first?9000:(w?70000:26000)+Math.random()*(w?60000:34000))}
+function playIntro(){if(RM.matches||intro)return;intro=1;const o=document.createElement("div");o.id="cintro";o.innerHTML='<div class="ci-s"></div><div class="ci-l"><b>ROYAL</b><span>COSMOS</span></div><div class="ci-k">برای رد کردن لمس کنید</div>';document.body.append(o);
+ const S=o.querySelector(".ci-s"),Lg=o.querySelector(".ci-l");let done=0;const end=()=>{if(done)return;done=1;intro=0;const a=o.animate({opacity:[1,0]},{duration:350});a.onfinish=()=>o.remove();setTimeout(()=>o.remove(),600);sched(1)};o.onclick=end;
+ S.animate({opacity:[0,1]},{duration:700,delay:300,fill:"forwards"});
+ const sh=document.createElement("div");sh.className="cship";sh.style.cssText="top:38%;opacity:0";sh.innerHTML=SHIP;o.append(sh);sh.animate({transform:["translateX(-70vw)","translateX(70vw)"],opacity:[1,1]},{duration:1300,delay:700,fill:"both",easing:"ease-in-out"});snd("ship");
+ const w=document.createElement("div");w.className="cwv";w.style.top="50%";o.append(w);w.animate({opacity:[.8,0],transform:["scale(.1)","scale(2)"]},{duration:1000,delay:1500,fill:"both",easing:"ease-out"});
+ Lg.animate({opacity:[0,1,1],transform:["scale(.9)","scale(1)","scale(1.03)"],offset:[0,.3,1]},{duration:1000,delay:1700,fill:"forwards"});
+ setTimeout(end,3000)}
+function apply(old){const c=isC();H.classList.toggle("cl",weak());if(c){mk();if(old!==undefined&&old!="cosmos"&&old!==null)playIntro();else sched(1)}else{clearTimeout(tm);busy=0;if(fx)fx.innerHTML="";const i=document.getElementById("cintro");if(i)i.remove();intro=0}}
+new MutationObserver(m=>apply(m[0].oldValue)).observe(H,{attributes:true,attributeFilter:["data-th"],attributeOldValue:true});
+document.addEventListener("visibilitychange",()=>H.classList.toggle("cz",document.hidden));
+const g0=window.go;if(typeof g0=="function")window.go=function(t){g0.apply(this,arguments);if(isC()){wave();if(t=="game"&&!weak()&&!busy&&Math.random()<.35){busy=1;setTimeout(()=>alien(()=>{busy=0}),700)}}};
+window.cosT=function(k){if(k=="snd")CX.snd=CX.snd?0:1;else CX.low=weak()?0:1;sv();H.classList.toggle("cl",weak());const w=document.getElementById("thw");if(w&&typeof thHtml=="function")w.innerHTML=thHtml()};
+window.cosUI=function(){const r=(l,on,k)=>`<div class="li"><span>${l}</span><div class="tg ${on?"on":""}" onclick="cosT('${k}')"></div></div>`;return `<div style="margin-top:10px">${r("صداهای فضایی",CX.snd,"snd")}${r("حالت کم‌مصرف",weak(),"low")}</div>`};
+apply();
+})();
 </script>
 </body></html>
