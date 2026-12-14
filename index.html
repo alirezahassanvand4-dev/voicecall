@@ -644,7 +644,7 @@ html[data-th=cosmos] #cintro{display:block;position:fixed;inset:0;z-index:99999;
 #bm.talk::before{animation:royalMicWave 1.8s cubic-bezier(.18,.55,.35,1) infinite!important;opacity:.9!important}
 #bm.talk::after{animation:royalMicWave 1.8s cubic-bezier(.18,.55,.35,1) infinite .9s!important;opacity:.8!important}
 @keyframes royalMicHalo{0%,100%{opacity:.35}50%{opacity:.8}}
-@keyframes royalMicWave{0%{transform:scale(1);opacity:.85;filter:blur(0)}65%{opacity:.34}100%{transform:scale(1.48);opacity:0;filter:blur(1.5px)}}
+@keyframes royalMicWave{0%{transform:scale(1);opacity:.85}65%{opacity:.34}100%{transform:scale(1.48);opacity:0}}
 @media(prefers-reduced-motion:reduce){#bm,#bm::before,#bm::after{animation:none!important;transition:none!important}}
 
 /* Composer: one button toggles between close-chat and send; preserve the existing field style */
@@ -659,6 +659,23 @@ html[data-th=cosmos] #cintro{display:block;position:fixed;inset:0;z-index:99999;
 #room.day #bm,#room.day #bh{filter:none!important}
 #room.day #bm svg,#room.day #bh svg{filter:none!important}
 
+
+/* ---- ROYAL fixes: cosmos performance + safe-area layout ---- */
+/* لایه‌های سحابی از قبل گرادیان نرم دارند؛ blur ۳۴px و mix-blend-mode روی گوشی ضعیف فشار اصلی بود */
+#cosmos .neb{filter:none;mix-blend-mode:normal;will-change:transform}
+html.cl #cosmos .neb,html.cl #cosmos .dust{animation:none!important}
+html.cl #cosmos .dust{display:none}
+html.cl .cship{filter:none}html.cl .cship svg{filter:none}
+/* وقتی اتاق باز است، انیمیشن پس‌زمینه‌ی پشت آن متوقف می‌شود */
+body:has(#room:not([hidden])) #cosmos *{animation-play-state:paused!important}
+body:has(#room:not([hidden])) #cfx{display:none}
+/* دکمه‌های اتاق: رعایت نوار پایین سیستم و ناحیه امن (اندروید/تلگرام) */
+#room{--sab:max(env(safe-area-inset-bottom,0px),var(--tg-safe-area-inset-bottom,0px),var(--tg-content-safe-area-inset-bottom,0px))}
+#room #bm{bottom:calc(8px + var(--sab))!important}
+#room #bx,#room #bh{bottom:calc(14px + var(--sab))}
+#room #bk,#room #bc,#room #bs,#room #bd{bottom:calc(72px + var(--sab))}
+@media (max-height:640px){#room #bm{width:76px;height:76px;margin-left:-38px!important}}
+#bm.talk::before,#bm.talk::after{will-change:transform,opacity}
 </style></head><body><div id="app"><header id="hd"></header><main id="main"></main>
 <button class="fab" id="fab" onclick="askCreate()"><svg viewBox="0 0 24 24"><rect x="8.4" y="4.6" width="7.2" height="10.2" rx="3.6"/><path d="M5.2 11.6a6.8 6.8 0 0 0 13.6 0M12 18.4v2.8M9.2 21.2h5.6"/><path d="M19.4 2.4v4.4M17.2 4.6h4.4"/></svg>ایجاد اتاق</button>
 <nav id="nav"></nav></div><div id="room" hidden></div><section id="gnFrame" class="gn-frame"><div class="gn-framebar"><b>مافیا رویال</b><button onclick="closeMafia()" aria-label="بستن">×</button></div><iframe id="gnGameFrame" title="مافیا رویال" allow="microphone; camera; autoplay; fullscreen; clipboard-write; clipboard-read" allowfullscreen></iframe></section>
@@ -908,7 +925,7 @@ function leave(){
  else dlg("<p>از اتاق خارج می‌شوید؟</p>",[["خروج","r",()=>exit()],["لغو","g"]]);
 }
 function exit(){RY.stop();keepAlive(0);clearInterval(R.tm);clearInterval(R.mt);clearInterval(R.nt);try{R.yt&&R.yt.destroy()}catch(e){}
- if(R.stream)R.stream.getTracks().forEach(t=>t.stop());
+ if(R.stream){R.stream.getTracks().forEach(t=>t.stop());R.stream=null}
  if(R.lk)R.lk.disconnect();
  const r=$("#room");r.hidden=true;r.innerHTML="";r.className="";R=null;pubView();
 }
@@ -930,12 +947,22 @@ async function setLKMicOnce(room,on){
  })();
  try{return await R.lkMicPromise}finally{R.lkMicPromise=null}
 }
+/* مدیریت مرکزی مجوز میکروفون: فقط یک مسیر درخواست (mic) وجود دارد و رد مجوز بی‌صدا حلقه نمی‌سازد */
+async function micState(){try{if(navigator.permissions&&navigator.permissions.query){return(await navigator.permissions.query({name:"microphone"})).state}}catch(e){}return"unknown"}
+const MIC_DENIED="دسترسی میکروفون بسته است؛ از تنظیمات مرورگر یا گوشی (برنامه ← مجوزها ← میکروفون) اجازه دهید و دوباره بزنید";
+function micMsg(e){const n=e&&e.name||"";
+ if(n=="NotAllowedError"||n=="PermissionDeniedError"||n=="SecurityError")return MIC_DENIED;
+ if(n=="NotFoundError"||n=="OverconstrainedError")return"میکروفونی روی این دستگاه پیدا نشد";
+ if(n=="NotReadableError"||n=="AbortError")return"میکروفون در اختیار برنامه دیگری است";
+ return"دسترسی به میکروفون ممکن نشد"}
 async function mic(on){
  on=on===undefined?!R.mic:on;
  if(on&&R.blocked)return toast("مدیر شما را ساکت کرده است");
  if(R.micBusy)return;
  R.micBusy=1;
  try{
+  if(on&&!R.lkMicEnabled&&await micState()=="denied"){toast(MIC_DENIED);return}
+  if(!R)return;
   if(R.lk){
    if(on!==!!R.lkMicEnabled)await setLKMicOnce(R.lk,on);
   }else if(CONFIG.LIVEKIT_URL){
@@ -950,8 +977,8 @@ async function mic(on){
   }else if(R.stream){R.stream.getAudioTracks().forEach(t=>t.enabled=false)}
   if(on&&me().forceMute)return;
   R.mic=on;me().muted=!on;$("#bm").classList.toggle("on",on);$("#bm").classList.toggle("off",!on);drawMem();
- }catch(e){toast("دسترسی به میکروفون ممکن نشد")}
- finally{R.micBusy=0}
+ }catch(e){toast(micMsg(e))}
+ finally{if(R)R.micBusy=0}
 }
 function hand(){R.hand=!R.hand;me().hand=R.hand;$("#bh").classList.toggle("on",R.hand);$("#bh").style.setProperty("--c",R.hand?"var(--y)":"");bc({t:"hand",v:R.hand});drawMem()}
 /* ---- چت ---- */
@@ -1012,25 +1039,68 @@ function paintMsgs(){
 }
 /* ---- موسیقی و فیلم ---- */
 const canCtl=()=>isAdm()||R.mem;
-function loadYT(){return new Promise(ok=>{if(window.YT&&YT.Player)return ok();window.onYouTubeIframeAPIReady=ok;const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";document.head.append(s)})}
+let YTP=null;
+function loadYT(){
+ if(window.YT&&YT.Player)return Promise.resolve();
+ if(YTP)return YTP;
+ YTP=new Promise((ok,no)=>{
+  const prev=window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady=()=>{try{prev&&prev()}catch(e){}ok()};
+  const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";
+  s.onerror=()=>{s.remove();YTP=null;no(new Error("yt-script"))};
+  document.head.append(s);
+  setTimeout(()=>{if(!(window.YT&&YT.Player)){YTP=null;no(new Error("yt-timeout"))}},12000);
+ });
+ return YTP;
+}
+/* استخراج شناسه از لینک‌های watch / youtu.be / embed / shorts / live / music / m */
+function ytId(q){
+ q=String(q||"").trim();
+ let U;try{U=new URL(/^https?:\/\//i.test(q)?q:(/^(www\.|m\.|music\.)?(youtube\.com|youtu\.be|youtube-nocookie\.com)\//i.test(q)?"https://"+q:""))}catch(e){return ""}
+ const h=U.hostname.toLowerCase().replace(/^(www\.|m\.|music\.)/,"");
+ if(!["youtube.com","youtu.be","youtube-nocookie.com"].includes(h))return "";
+ let id="";
+ if(h=="youtu.be")id=U.pathname.split("/")[1]||"";
+ else if(U.pathname=="/watch")id=U.searchParams.get("v")||"";
+ else{const m=U.pathname.match(/^\/(?:embed|shorts|live|v)\/([^/?#]+)/);id=m?m[1]:""}
+ return /^[\w-]{11}$/.test(id)?id:"";
+}
+function ytErr(res,d){
+ const e=d&&d.error||{},r=(e.errors&&e.errors[0]&&e.errors[0].reason)||"",m=String(e.message||"");
+ if(r=="quotaExceeded"||r=="dailyLimitExceeded"||r=="rateLimitExceeded")return "سهمیه روزانه جستجوی یوتیوب تمام شده است؛ لینک مستقیم را امتحان کنید";
+ if(r=="keyInvalid"||/API key not valid|API_KEY_INVALID/i.test(m))return "کلید YouTube API نامعتبر است";
+ if(r=="accessNotConfigured"||/has not been used|is disabled|SERVICE_DISABLED/i.test(m))return "YouTube Data API برای این کلید فعال نیست";
+ if(/referer|referrer|IP address|not authorized|API_KEY_HTTP_REFERRER_BLOCKED/i.test(m)||r=="ipRefererBlocked")return "کلید YouTube API برای این دامنه مجاز نیست";
+ if(res&&res.status==403)return "دسترسی به YouTube API رد شد (۴۰۳)";
+ return "جستجوی یوتیوب ناموفق بود"+(res?" (HTTP "+res.status+")":"");
+}
 function mk(){$("#k1").className=R.kind=="m"?"on":"";$("#k2").className=R.kind=="f"?"on":""}
 function kind(k){R.kind=k;mk()}
 function stopMedia(b){R.eqNA="";clearInterval(R.tm);try{R.yt&&R.yt.destroy()}catch(e){}R.yt=null;R.cur=null;R.pl=false;$("#mx").innerHTML="";drawMem();paintMsgs();if(b&&canCtl())bc({t:"stop"})}
+function searchBusy(on){R.searching=on;const b=document.querySelector("#sb .mg"),i=$("#q");if(b){b.disabled=on;b.style.opacity=on?".45":""}if(i)i.style.opacity=on?".6":""}
 async function doSearch(){
+ if(!R||R.searching)return;
  const q=$("#q").value.trim();if(!q)return;if(!canCtl())return toast("جستجو برای شما فعال نیست");
  if(!R.kind){R.kind="m";mk()}
  if(R.kind=="f"&&R.cam)return toast("ابتدا دوربین را ببندید");
- let id=(q.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/)||[])[1];
- if(!id&&CONFIG.YT_KEY){
+ let id=ytId(q);
+ if(!id&&/^https?:\/\//i.test(q))return toast("لینک یوتیوب معتبر نیست یا شناسه ویدیو کامل نیست");
+ if(!id){
+  if(!CONFIG.YT_KEY)return toast("جستجوی نامی نیاز به کلید YouTube API دارد؛ فعلاً لینک را بچسبانید");
+  searchBusy(true);const c=new AbortController(),tm=setTimeout(()=>c.abort(),9000);
   try{
-   const res=await fetch("https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=1&videoEmbeddable=true&q="+encodeURIComponent(q)+"&key="+CONFIG.YT_KEY);
-   const d=await res.json();
-   if(!res.ok||d.error)throw new Error(d.error&&d.error.message?d.error.message:"HTTP "+res.status);
-   id=d.items&&d.items[0]&&d.items[0].id?d.items[0].id.videoId:"";
-  }catch(e){return toast("جستجوی یوتیوب ناموفق بود؛ خطای API یا محدودیت شبکه")}
+   const res=await fetch("https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=1&videoEmbeddable=true&q="+encodeURIComponent(q)+"&key="+encodeURIComponent(CONFIG.YT_KEY),{signal:c.signal});
+   let d=null;try{d=await res.json()}catch(e){}
+   if(!res.ok||!d||d.error){searchBusy(false);return toast(ytErr(res,d))}
+   const it=d.items&&d.items[0];id=it&&it.id&&it.id.videoId||"";
+  }catch(e){searchBusy(false);return toast(e&&e.name=="AbortError"?"جستجو طول کشید؛ اینترنت را بررسی کنید":"اتصال به یوتیوب برقرار نشد؛ اینترنت را بررسی کنید")}
+  finally{clearTimeout(tm)}
+  searchBusy(false);if(!R)return;
  }
  if(!id)return toast("نتیجه‌ای پیدا نشد؛ لینک یوتیوب را امتحان کنید");
- play(id,R.kind,0,"",S.id);bc({t:"media",id,k:R.kind,by:S.id});
+ if(!canCtl())return;
+ try{await play(id,R.kind,0,"",S.id)}catch(e){return toast("پخش‌کننده یوتیوب بارگذاری نشد؛ اینترنت را بررسی کنید")}
+ if(R&&R.cur&&R.cur.id==id)bc({t:"media",id,k:R.kind,by:S.id});
 }
 function h5(el){return{el,playVideo(){el.play().catch(()=>{})},pauseVideo(){el.pause()},seekTo(t){try{el.currentTime=t}catch(e){}},getCurrentTime(){return el.currentTime||0},getDuration(){return isFinite(el.duration)?el.duration:0},setPlaybackQuality(){},destroy(){el.onplay=el.onpause=el.onended=el.onerror=null;try{el.pause();el.removeAttribute("src");el.load()}catch(e){}}}}
 function mstate(s){if(!R)return;R.pl=s==1;const b=$("#ppb");if(b)b.textContent=R.pl?"❚❚":"▶";if((s==1||s==2)&&canCtl()&&!R.rem)bc({t:"ctl",a:s==1?"play":"pause"});if(s==0)onEnded()}
@@ -1177,7 +1247,7 @@ async function connectLK(){
    else if(mdOf(p).role=="owner"&&d.t=="admin"){const m=R.M.get(d.id);if(m){m.role="admin";drawMem()}}
    else if(adm&&d.t=="end")exit();
   });
-  R.thumb=await thumb();await room.connect(CONFIG.LIVEKIT_URL,t.token);R.lk=room;bc({t:"prof",p:R.thumb});room.startAudio().catch(()=>{});if(R.mic&&!R.lkMicEnabled){setLKMicOnce(room,true).catch(()=>{if(R){R.mic=false;const b=$("#bm");if(b){b.classList.remove("on");b.classList.add("off")}}})}room.remoteParticipants.forEach(add);{const mm=me();if(mm)mm.q=room.localParticipant.connectionQuality||"unknown";drawMem()}
+  R.thumb=await thumb();await room.connect(CONFIG.LIVEKIT_URL,t.token);R.lk=room;bc({t:"prof",p:R.thumb});room.startAudio().catch(()=>{});if(R.mic&&!R.lkMicEnabled){setLKMicOnce(room,true).catch(e=>{if(R){R.mic=false;const m0=me();if(m0)m0.muted=true;const b=$("#bm");if(b){b.classList.remove("on");b.classList.add("off")}drawMem();toast(micMsg(e))}})}room.remoteParticipants.forEach(add);{const mm=me();if(mm)mm.q=room.localParticipant.connectionQuality||"unknown";drawMem()}
  }catch(e){toast("اتصال LiveKit برقرار نشد: "+(e.message||""))}
 }
 /* ---- نام برنامه، تم‌ها، صف ---- */
@@ -1721,11 +1791,11 @@ function initI18n(){applyLangAttrs();if(S.lang&&S.lang!="fa"&&LANGS[S.lang]){i18
 /* ---- v5: نت‌های موسیقی و کج‌شدن ناوبری ---- */
 function noteLoop(on){
  if(!R)return;
- if(on&&!R.nt){R.nt=setInterval(spawnNote,380);spawnNote()}
+ if(on&&!R.nt){R.nt=setInterval(spawnNote,document.documentElement.classList.contains("cl")?900:380);spawnNote()}
  else if(!on&&R.nt){clearInterval(R.nt);R.nt=0}
 }
 function spawnNote(){
- const r=$("#room"),b=$("#bm");if(!r||!b||b.classList.contains("hide")||document.hidden)return;
+ const r=$("#room"),b=$("#bm");if(!r||!b||b.classList.contains("hide")||document.hidden||r.querySelectorAll(".nt").length>=6)return;
  const n=document.createElement("i"),dur=1500+(Math.random()*600|0),dx=(Math.random()*64-32)|0;
  n.className="nt";n.textContent=["♪","♫","♬"][Math.random()*3|0];
  n.style.cssText=`--dx:${dx}px;--r:${(dx*.6)|0}deg;--s:${16+(Math.random()*10|0)}px;animation-duration:${dur}ms`;
@@ -1902,7 +1972,7 @@ async function keepAlive(on){
 document.addEventListener("visibilitychange",async()=>{
  if(document.hidden||!R)return;keepAlive(1);
  if(R.lk&&R.lk.state=="disconnected")await connectLK();
- else if(R.lk){R.lk.startAudio().catch(()=>{});if(R.mic&&!R.lk.localParticipant.isMicrophoneEnabled)R.lk.localParticipant.setMicrophoneEnabled(true).catch(()=>{})}
+ else if(R.lk){R.lk.startAudio().catch(()=>{});if(R.mic&&!R.micBusy&&!R.lkMicPromise&&!R.lk.localParticipant.isMicrophoneEnabled)R.lk.localParticipant.setMicrophoneEnabled(true).catch(()=>{})}
 });
 /* ---- شروع برنامه پس از آماده‌شدن هویت مشترک ---- */
 async function bootstrapVoicecall(){
@@ -2129,7 +2199,7 @@ function flash(cb){const e=add("cfl","","left:"+rnd(10,85)+"vw;top:"+rnd(6,50)+"
 function wave(){if(weak())return;const e=add("cwv");snd("tab");const a=e.animate({opacity:[.7,0],transform:["scale(.1)","scale(1.6)"]},{duration:800,easing:"ease-out"});fin(e,a)}
 function evt(){const r=Math.random(),w=weak(),d=()=>{busy=0};busy=1;
  if(r<.4)ship(1,d);else if(r<.55)ship(0,d);else if(r<.7)meteors(d);else if(r<.8&&!w)alien(d);else if(r<.88)planet(d);else if(r<.95)signal(d);else flash(d)}
-function sched(first){clearTimeout(tm);if(!isC())return;const w=weak();tm=setTimeout(()=>{if(!document.hidden&&!busy&&!intro&&isC())evt();sched()},first?9000:(w?70000:26000)+Math.random()*(w?60000:34000))}
+function sched(first){clearTimeout(tm);if(!isC())return;const w=weak();tm=setTimeout(()=>{if(!document.hidden&&!busy&&!intro&&isC()&&!(typeof R!="undefined"&&R))evt();sched()},first?9000:(w?70000:26000)+Math.random()*(w?60000:34000))}
 function playIntro(){if(RM.matches||intro)return;intro=1;const o=document.createElement("div");o.id="cintro";o.innerHTML='<div class="ci-s"></div><div class="ci-l"><b>ROYAL</b><span>COSMOS</span></div><div class="ci-k">برای رد کردن لمس کنید</div>';document.body.append(o);
  const S=o.querySelector(".ci-s"),Lg=o.querySelector(".ci-l");let done=0;const end=()=>{if(done)return;done=1;intro=0;const a=o.animate({opacity:[1,0]},{duration:350});a.onfinish=()=>o.remove();setTimeout(()=>o.remove(),600);sched(1)};o.onclick=end;
  S.animate({opacity:[0,1]},{duration:700,delay:300,fill:"forwards"});
