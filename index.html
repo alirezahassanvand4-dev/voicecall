@@ -635,6 +635,48 @@ html[data-th=cosmos] #fab svg,html[data-th=cosmos] .fab svg{stroke:#f0f4f8!impor
 /* حذف تاری سنگین از نوارها و کنترل‌ها در گوشی‌های ضعیف‌تر */
 html[data-th=cosmos] nav,html[data-th=cosmos] .sheet{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 
+
+/* ===== ROYAL white-room controls: Telegram-inspired, restrained blue/green ===== */
+#room.day .ctl{
+  filter:invert(1) hue-rotate(180deg);
+  background:#07111f;
+  border:2px solid var(--ctl,#4aa9ff);
+  color:var(--ctl,#4aa9ff);
+  box-shadow:0 0 0 1px #ffffff12,0 0 9px color-mix(in srgb,var(--ctl) 42%,transparent);
+}
+#room.day .ctl::before,#room.day .ctl::after{display:none!important;content:none!important;animation:none!important}
+#room.day .ctl svg{stroke:currentColor;stroke-width:2.15}
+#room.day #bs{--ctl:#35b9ff;background:#071a2b}
+#room.day #bk{--ctl:#4d91ff;background:#071a2b}
+#room.day #bc{--ctl:#a78bfa;background:#17102b}
+#room.day #bx{--ctl:#ff6b86;background:#260d18}
+#room.day #bh{--ctl:#55c8ff;background:#071a2b}
+#room.day #bm{
+  --ctl:#70cfff;width:88px;height:88px;bottom:7px;
+  background:#050b14;border:2.5px solid #42baff;border-radius:50%;
+  box-shadow:0 0 0 2px #42baff18,0 0 10px #42baff88,0 0 22px #42baff38,inset 0 0 12px #42baff16;
+}
+#room.day #bm svg{width:39px;height:39px;stroke:#8bdcff}
+#room.day #bm .slash{display:none;stroke:#8bdcff;stroke-width:2.7;stroke-linecap:round}
+#room.day #bm.off .slash{display:block}
+#room.day #bm.on{
+  --ctl:#42e69a;background:#06251b;border-color:#42e69a;
+  box-shadow:0 0 0 2px #42e69a20,0 0 12px #42e69a99,0 0 25px #42e69a44,inset 0 0 14px #42e69a20;
+}
+#room.day #bm.on svg{stroke:#63f5ad}
+#room.day #bm.talk::after{display:none}
+#room.day .sheet{
+  filter:invert(1) hue-rotate(180deg);background:#fff!important;color:#17243a!important;
+  border:1px solid #dce5f2!important;box-shadow:0 12px 30px #1b35501c!important;
+}
+#room.day .sheet .li{background:transparent!important;border:0!important;border-bottom:1px solid #e8edf5!important;border-radius:0!important;box-shadow:none!important;padding:12px 4px!important}
+#room.day .sheet h3{color:#71809a!important}
+#room.day .sheet .li button{background:#edf3fb!important;color:#1d3556!important}
+#room.day #cb input{background:#fff!important;color:#17243a!important;border:1px solid #d7e2f1!important;box-shadow:0 2px 8px #23415c12!important}
+#room.day #cb button,#room.day #cb button.dn{background:#071a2b!important;border:1px solid #42baff!important;box-shadow:0 0 8px #42baff44!important}
+#room.day #cb button svg,#room.day #cb button.dn svg{stroke:#8bdcff!important}
+@media(prefers-reduced-motion:reduce){#room.day .ctl{transition:none!important}}
+
 </style></head><body><div id="app"><header id="hd"></header><main id="main"></main>
 <button class="fab" id="fab" onclick="askCreate()"><svg viewBox="0 0 24 24"><rect x="8.4" y="4.6" width="7.2" height="10.2" rx="3.6"/><path d="M5.2 11.6a6.8 6.8 0 0 0 13.6 0M12 18.4v2.8M9.2 21.2h5.6"/><path d="M19.4 2.4v4.4M17.2 4.6h4.4"/></svg>ایجاد اتاق</button>
 <nav id="nav"></nav></div><div id="room" hidden></div><section id="gnFrame" class="gn-frame"><div class="gn-framebar"><b>مافیا رویال</b><button onclick="closeMafia()" aria-label="بستن">×</button></div><iframe id="gnGameFrame" title="مافیا رویال" allow="microphone; camera; autoplay; fullscreen; clipboard-write; clipboard-read" allowfullscreen></iframe></section>
@@ -661,7 +703,7 @@ const I={
  prv:'<svg viewBox="0 0 32 32"><circle cx="16" cy="10" r="5.2"/><path d="M6 28c0-6.4 4.2-9.6 10-9.6s10 3.2 10 9.6z"/></svg>',
  game:'<svg viewBox="0 0 32 32"><path d="M7 11h18a4 4 0 0 1 3.8 5l-2 7a3 3 0 0 1-5.2 1.1L18 20h-4l-3.6 4.1A3 3 0 0 1 5.2 23l-2-7A4 4 0 0 1 7 11Z"/><path d="M9 15v6m-3-3h6m9-2h.1m3 4h.1" fill="none" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round"/></svg>',
  set:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="10.5" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="4.12 4.12" transform="rotate(-11 16 16)"/><circle cx="16" cy="16" r="8.4"/><circle cx="16" cy="16" r="3.6" fill="#0a0a0a"/></svg>',
- mic:'<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/><path class="slash" d="M3 3l18 18" stroke="#fff"/></svg>',
+ mic:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="10.5" rx="3"/><path d="M5.5 10.5v1a6.5 6.5 0 0013 0v-1M12 18v3M9 21h6"/><path class="slash" d="M4.2 4.2l15.6 15.6"/></svg>',
  out:'<svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M16 8l4 4-4 4M20 12H9"/></svg>',
  hand:'<svg viewBox="0 0 24 24"><path d="M8 13V6a1.5 1.5 0 013 0v5M11 11V4.5a1.5 1.5 0 013 0V11M14 11V6a1.5 1.5 0 013 0v7M8 13l-1.6-2a1.5 1.5 0 00-2.4 1.8L7 18a5 5 0 004 3h2a5 5 0 005-5v-3"/></svg>',
  chat:'<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>',
@@ -867,7 +909,7 @@ function drawRoom(){
  <button class="ctl" id="bx" onclick="leave()">${I.out}</button>
  <button class="ctl off" id="bm" onclick="mic()">${I.mic}</button>
  <button class="ctl" id="bh" onclick="hand()">${I.hand}</button>
- <div id="rp" hidden></div><div id="cb" hidden><input id="ci" maxlength="500" placeholder="پیام..." oninput="cbi()" onkeydown="if(event.key=='Enter')sendMsg()"><button id="cbtn" class="dn" onpointerdown="event.preventDefault()" onclick="cbtn()">${I.down}</button></div>`;
+ <div id="rp" hidden></div><div id="cb" hidden><input id="ci" maxlength="500" placeholder="پیام..." oninput="cbi()" onkeydown="if(event.key=='Enter'){event.preventDefault();sendMsg()}"><button id="cbtn" class="dn" onpointerdown="event.preventDefault()" onclick="cbtn()">${I.down}</button></div>`;
  drawMem();paintQ();
 }
 function me(){return R.M.get(S.id)}
@@ -910,7 +952,9 @@ function cbi(){const has=!!$("#ci").value.trim(),b=$("#cbtn"),w=has?"":"dn";if(b
 function cbtn(){$("#ci").value.trim()?sendMsg():chat(0)}
 function sendMsg(){const v=$("#ci").value.trim();if(!v)return;if(R.chatOff&&!isAdm())return toast("چت غیرفعال است");$("#ci").value="";cbi();$("#ci").focus();const rp=R.reply?{n:R.reply.n,v:R.reply.v}:null,mid=rid();R.reply=null;addMsg(S.name,v,S.id,mid,rp);bc({t:"chat",n:S.name,v,i:mid,r:rp});paintRP()}
 function addMsg(n,v,id,mid,rp){
- const life=R.life,e={n:String(n||"").slice(0,30),v:String(v).slice(0,500),id,mid:mid||rid(),life,exp:life?Date.now()+life:0,rp:rp||null};
+ const messageId=mid||rid();
+ if(mid&&R.msgs.some(x=>x.mid===messageId))return;
+ const life=R.life,e={n:String(n||"").slice(0,30),v:String(v).slice(0,500),id,mid:messageId,life,exp:life?Date.now()+life:0,rp:rp||null};
  R.msgs.push(e);while(R.msgs.length>300)R.msgs.shift();paintMsgs();
 }
 function paintMsgs(){
@@ -1053,7 +1097,7 @@ async function connectLK(){
   room.on(L.RoomEvent.DataReceived,(b,p)=>{
    let d;try{d=JSON.parse(new TextDecoder().decode(b))}catch(e){return}
    if(!p)return;if(!R.M.has(p.identity))add(p);const from=R.M.get(p.identity),A=["owner","admin"],adm=A.includes(mdOf(p).role)||(from&&A.includes(from.role)),ok=adm||R.mem;
-   if(d.t=="chat"){if(typeof d.v=="string"){const r=d.r&&typeof d.r=="object"&&typeof d.r.v=="string"?{n:String(d.r.n||"").slice(0,30),v:d.r.v.slice(0,80)}:null;addMsg(String(d.n||p.name||"").slice(0,30),d.v,p.identity,typeof d.i=="string"&&/^[\w-]{1,24}$/.test(d.i)?d.i:"",r)}}
+   if(d.t=="chat"){if(typeof d.v=="string"&&p.identity!==S.id){const r=d.r&&typeof d.r=="object"&&typeof d.r.v=="string"?{n:String(d.r.n||"").slice(0,30),v:d.r.v.slice(0,80)}:null;addMsg(String(d.n||p.name||"").slice(0,30),d.v,p.identity,typeof d.i=="string"&&/^[\w-]{1,24}$/.test(d.i)?d.i:"",r)}}
    else if(d.t=="hand"&&from){from.hand=d.v;drawMem()}
    else if(d.t=="prof"&&from){if(okPh(d.p))from.photo=d.p;drawMem()}
    else if(ok&&d.t=="media"){const yid=typeof d.id=="string"&&/^[\w-]{11}$/.test(d.id)?d.id:"",uu=okUrl(d.u)?d.u:"",kk=d.k=="f"?"f":"m";if((yid||uu)&&!(kk=="f"&&R.cam)){rem();play(uu?"":yid,kk,+d.t0||0,uu,typeof d.by=="string"?d.by.slice(0,64):p.identity);RY.snap(d)}}
