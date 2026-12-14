@@ -268,6 +268,13 @@ html[data-th=rainbow] .chip,html[data-th=rainbow] .card,html[data-th=rainbow] .s
 .lkres.bad{color:#ff7a8a;font-size:13px;line-height:1.8}
 .lkn{font-size:13px;color:#ddd;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lkh{margin-top:12px;line-height:1.8}
+.srcb{flex:none;width:30px;height:30px;display:grid;place-items:center;padding:0!important;border-radius:9px}.srcb svg{width:20px;height:20px;stroke:none}.srcb:not(.on){opacity:.55}
+.rsd{max-width:360px;max-height:80vh;display:flex;flex-direction:column}
+.rsl{overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.rsr{display:flex;flex-direction:column;gap:8px;padding-bottom:10px;border-bottom:1px solid rgba(128,128,128,.25)}
+.rsh{display:flex;gap:10px;align-items:center}
+.rsi{flex:none;width:64px;height:44px;border-radius:8px;background:rgba(128,128,128,.3) center/cover no-repeat;display:grid;place-items:center;font-weight:600}
+.rst{min-width:0}.rsn{font-size:13px;line-height:1.5;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.rsc{font-size:11px;opacity:.65;margin-top:2px}
 
 /* ---- v3: نئون دکمه‌ها، آواتار، تم سفید ---- */
 #mem{padding-inline-end:10px}
@@ -696,6 +703,8 @@ const CONFIG={
  SB_URL:"https://pkipuwkmmzvilhncbeqc.supabase.co",
  SB_KEY:"sb_publishable_ZtrpufGPAIMPF5Og9kjV_Q_XEeiPDjb",               // کلید anon/publishable سوپابیس
  YT_KEY:"AIzaSyBwH0RuluB0o_8g-PHP8P0B6mHNzcWlskM",               // کلید YouTube Data API برای جستجوی نامی
+ YT_PROXY:"https://pkipuwkmmzvilhncbeqc.supabase.co/functions/v1/yt-search",   // تابع واسطه Supabase برای جستجوی یوتیوب
+ AP_PROXY:"https://pkipuwkmmzvilhncbeqc.supabase.co/functions/v1/aparat",   // تابع واسطه Supabase برای آپارات
  TG_LINK:"https://t.me/Electronil6bot",   // لینک مینی‌اپ تلگرام
  OPEN_IN_TG:false,          // اگر TG_LINK پر باشد، کسی که از مرورگر بیاید به تلگرام فرستاده می‌شود
  OWNER_TG:"Electronil6",    // یوزرنیم تلگرام مالک (بدون @)
@@ -906,7 +915,7 @@ async function enterRoom(o){
 function drawRoom(){
  const r=$("#room");r.hidden=false;
  r.innerHTML=`<div id="mem"></div>
- <div id="sb"><div id="gb" hidden></div><div class="top"><button class="mg" onclick="doSearch()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><input id="q" placeholder="جستجو..." onkeydown="if(event.key=='Enter')doSearch()"><div class="mt"><button id="k1" onclick="kind('m')">موسیقی</button><button id="k2" onclick="kind('f')">فیلم</button></div><button class="lkb" onclick="linkDlg()" aria-label="افزودن لینک">${LKI}</button></div><div id="mx"></div><div id="pq"></div></div>
+ <div id="sb"><div id="gb" hidden></div><div class="top"><button class="mg" onclick="doSearch()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><input id="q" placeholder="جستجو..." onkeydown="if(event.key=='Enter')doSearch()"><div class="mt"><button id="s1" class="srcb ${(R.src||'yt')=='yt'?'on':''}" onclick="srcSet('yt')" aria-label="یوتیوب">${SIY}</button><button id="s2" class="srcb ${R.src=='ap'?'on':''}" onclick="srcSet('ap')" aria-label="آپارات">${SIA}</button></div><div class="mt"><button id="k1" onclick="kind('m')">موسیقی</button><button id="k2" onclick="kind('f')">فیلم</button></div><button class="lkb" onclick="linkDlg()" aria-label="افزودن لینک">${LKI}</button></div><div id="mx"></div><div id="pq"></div></div>
  <div id="cams"></div>
  <div id="msgs"></div>
  <button class="ctl" id="bs" onclick="sheet()">${I.menu}</button>
@@ -1091,23 +1100,96 @@ async function doSearch(){
  if(!R.kind){R.kind="m";mk()}
  if(R.kind=="f"&&R.cam)return toast("ابتدا دوربین را ببندید");
  let id=ytId(q);
+ if(!id){const ah=apId(q);if(ah)return playAparat(ah,R.kind)}
+ if(!id&&R.src=="ap")return apSearch(q);
  if(!id&&/^https?:\/\//i.test(q))return toast("لینک یوتیوب معتبر نیست یا شناسه ویدیو کامل نیست");
  if(!id){
-  if(!CONFIG.YT_KEY)return toast("جستجوی نامی نیاز به کلید YouTube API دارد؛ فعلاً لینک را بچسبانید");
-  searchBusy(true);const c=new AbortController(),tm=setTimeout(()=>c.abort(),9000);
-  try{
-   const res=await fetch("https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=1&videoEmbeddable=true&q="+encodeURIComponent(q)+"&key="+encodeURIComponent(CONFIG.YT_KEY),{signal:c.signal});
-   let d=null;try{d=await res.json()}catch(e){}
-   if(!res.ok||!d||d.error){searchBusy(false);return toast(ytErr(res,d))}
-   const it=d.items&&d.items[0];id=it&&it.id&&it.id.videoId||"";
-  }catch(e){searchBusy(false);return toast(e&&e.name=="AbortError"?"جستجو طول کشید؛ اینترنت را بررسی کنید":"اتصال به یوتیوب برقرار نشد؛ اینترنت را بررسی کنید")}
-  finally{clearTimeout(tm)}
+  if(!CONFIG.YT_KEY&&!CONFIG.YT_PROXY)return toast("جستجوی نامی نیاز به کلید YouTube API دارد؛ فعلاً لینک را بچسبانید");
+  searchBusy(true);
+  const enc=encodeURIComponent(q),tries=[];
+  if(CONFIG.YT_PROXY)tries.push({u:CONFIG.YT_PROXY+"?q="+enc,h:{apikey:CONFIG.SB_KEY}});
+  if(CONFIG.YT_KEY)tries.push({u:"https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=1&videoEmbeddable=true&q="+enc+"&key="+encodeURIComponent(CONFIG.YT_KEY),h:{}});
+  let lastErr="",hit=false,items=[];
+  for(const t of tries){
+   const c=new AbortController(),tm=setTimeout(()=>c.abort(),7000);
+   try{
+    const res=await fetch(t.u,{headers:t.h,signal:c.signal});
+    let d=null;try{d=await res.json()}catch(e){}
+    if(res.ok&&d&&Array.isArray(d.items)){items=d.items.filter(x=>x&&x.id&&x.id.videoId).slice(0,5);hit=true;break}
+    lastErr=ytErr(res,d);
+   }catch(e){lastErr=e&&e.name=="AbortError"?"جستجو طول کشید؛ اینترنت را بررسی کنید":"اتصال به یوتیوب برقرار نشد؛ اینترنت را بررسی کنید"}
+   finally{clearTimeout(tm)}
+  }
+  if(!hit){searchBusy(false);return toast(lastErr||"جستجوی یوتیوب ناموفق بود")}
   searchBusy(false);if(!R)return;
  }
+ if(!id&&items.length)return resDlg(items.map(x=>{const sn=x.snippet||{},th=sn.thumbnails&&(sn.thumbnails.medium||sn.thumbnails.default);return{src:"yt",id:x.id.videoId,title:sn.title||"",ch:sn.channelTitle||"",th:th&&th.url||""}}));
  if(!id)return toast("نتیجه‌ای پیدا نشد؛ لینک یوتیوب را امتحان کنید");
- if(!canCtl())return;
- try{await play(id,R.kind,0,"",S.id)}catch(e){return toast("پخش‌کننده یوتیوب بارگذاری نشد؛ اینترنت را بررسی کنید")}
- if(R&&R.cur&&R.cur.id==id)bc({t:"media",id,k:R.kind,by:S.id});
+ return playPick(id,R.kind);
+}
+const SIY='<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="4" fill="#e53935" stroke="none"/><path d="M10 9.5v5l4.5-2.5z" fill="#fff" stroke="none"/></svg>',SIA='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#ec1f6d" stroke="none"/><path d="M10.2 8.5v7l5.6-3.5z" fill="#fff" stroke="none"/></svg>';
+function srcSet(v){if(!R)return;R.src=v;const a=$("#s1"),b=$("#s2");if(a)a.className="srcb"+(v=="yt"?" on":"");if(b)b.className="srcb"+(v=="ap"?" on":"")}
+function apId(q){const m=String(q||"").trim().match(/^(?:https?:\/\/)?(?:www\.)?aparat\.com\/(?:v|embed)\/([A-Za-z0-9]{3,12})(?:[/?#]|$)/i);return m?m[1]:""}
+function apWalk(o,f,d){d=d||0;if(!o||typeof o!="object"||d>8)return;if(Array.isArray(o)){o.forEach(x=>apWalk(x,f,d+1));return}f(o);for(const k in o)apWalk(o[k],f,d+1)}
+function apList(d){const out=[],seen=new Set();
+ apWalk(d,o=>{const h=o.hash_id||o.uid,t=o.title;
+  if(typeof h=="string"&&/^[A-Za-z0-9]{3,12}$/.test(h)&&typeof t=="string"&&t&&!seen.has(h)){seen.add(h);
+   let th="";for(const k of["big_poster","small_poster","thumbnail","thumb","poster","image"]){const v=o[k];if(typeof v=="string"&&/^https:\/\//.test(v)){th=v;break}}
+   let ch=typeof o.username=="string"?o.username:"";if(!ch){const ow=o.owner||o.user||o.channel;if(ow&&typeof ow=="object")ch=ow.name||ow.username||""}
+   out.push({src:"ap",id:h,title:t,ch:String(ch||""),th})}});
+ return out.slice(0,5)}
+function apStream(d,k){const c=[];let hls="",fl="";
+ apWalk(d,o=>{if(Array.isArray(o.urls)&&o.profile){const u=o.urls.find(x=>typeof x=="string"&&/^https:\/\//.test(x));if(u)c.push({p:parseInt(o.profile)||0,u})}
+  if(typeof o.hls_link=="string"&&/^https:\/\//.test(o.hls_link))hls=hls||o.hls_link;
+  if(typeof o.file_link=="string"&&/^https:\/\//.test(o.file_link))fl=fl||o.file_link});
+ if(c.length){c.sort((a,b)=>a.p-b.p);if(k=="m")return c[0].u;const g=c.filter(x=>x.p<=720);return(g.length?g[g.length-1]:c[0]).u}
+ return fl||hls||""}
+async function apJson(direct,pq){
+ const tries=[{u:direct,h:{}}];
+ if(CONFIG.AP_PROXY)tries.push({u:CONFIG.AP_PROXY+"?"+pq,h:{apikey:CONFIG.SB_KEY}});
+ for(const t of tries){const c=new AbortController(),tm=setTimeout(()=>c.abort(),7000);
+  try{const r=await fetch(t.u,{headers:t.h,signal:c.signal});if(r.ok){const d=await r.json();if(d&&typeof d=="object")return d}}catch(e){}finally{clearTimeout(tm)}}
+ return null}
+async function apSearch(q){
+ searchBusy(true);
+ const d=await apJson("https://www.aparat.com/api/fa/v1/video/video/search/text/"+encodeURIComponent(q)+"?type_search=search","op=search&q="+encodeURIComponent(q));
+ searchBusy(false);if(!R)return;
+ if(!d)return toast("اتصال به آپارات برقرار نشد؛ اینترنت را بررسی کنید");
+ const it=apList(d);
+ if(!it.length)return toast("نتیجه‌ای در آپارات پیدا نشد");
+ resDlg(it);
+}
+async function playAparat(h,k){
+ if(!R||!canCtl())return;
+ k=k||R.kind||"m";
+ if(k=="f"&&R.cam)return toast("ابتدا دوربین را ببندید");
+ searchBusy(true);
+ const d=await apJson("https://www.aparat.com/etc/api/video/videohash/"+h,"op=video&h="+h);
+ searchBusy(false);if(!R)return;
+ const u=d?apStream(d,k):"";
+ if(!u)return toast("پخش این ویدیوی آپارات ممکن نشد");
+ if(!okUrl(u))return toast("لینک پخش این ویدیو برای همگام‌سازی خیلی طولانی است");
+ try{await play("",k,0,u,S.id)}catch(e){return toast("پخش ناموفق بود")}
+ if(R&&R.cur&&R.cur.u==u)bc({t:"media",id:"",k,u,by:S.id});
+}
+async function playPick(id,k){
+ if(!R||!canCtl())return;
+ if(k=="f"&&R.cam)return toast("ابتدا دوربین را ببندید");
+ R.kind=k;mk();
+ try{await play(id,k,0,"",S.id)}catch(e){return toast("پخش‌کننده یوتیوب بارگذاری نشد؛ اینترنت را بررسی کنید")}
+ if(R&&R.cur&&R.cur.id==id)bc({t:"media",id,k,by:S.id});
+}
+function resDlg(items){
+ const old=document.getElementById("rsm");old&&old.remove();
+ const m=document.createElement("div");m.className="mask";m.id="rsm";
+ const rows=items.map((it,i)=>`<div class="rsr"><div class="rsh"><span class="rsi" data-i="${i}">${esc(String(it.ch||"").slice(0,1)||"▶")}</span><div class="rst"><div class="rsn">${esc(it.title||"")}</div><div class="rsc">${esc(it.ch||"")}</div></div></div><div class="row"><button class="btn" data-k="m" data-i="${i}">موسیقی</button><button class="btn g" data-k="f" data-i="${i}">ویدیو</button></div></div>`).join("");
+ m.innerHTML=`<div class="dlg lkd rsd"><button class="lkx" aria-label="بستن">✕</button><p class="lkt">نتیجه‌ها</p><div class="rsl">${rows}</div></div>`;
+ document.body.append(m);
+ const x=()=>m.remove();
+ m.querySelector(".lkx").onclick=x;m.onclick=e=>{if(e.target==m)x()};
+ m.querySelectorAll(".rsi").forEach(el=>{const u=items[+el.dataset.i].th;
+  if(u&&/^https:\/\//.test(u)){const im=new Image();im.onload=()=>{el.textContent="";el.style.backgroundImage="url('"+u.replace(/'/g,"%27")+"')"};im.src=u}});
+ m.querySelectorAll("button[data-k]").forEach(b=>b.onclick=()=>{const it=items[+b.dataset.i];x();it.src=="ap"?playAparat(it.id,b.dataset.k):playPick(it.id,b.dataset.k)});
 }
 function h5(el){return{el,playVideo(){el.play().catch(()=>{})},pauseVideo(){el.pause()},seekTo(t){try{el.currentTime=t}catch(e){}},getCurrentTime(){return el.currentTime||0},getDuration(){return isFinite(el.duration)?el.duration:0},setPlaybackQuality(){},destroy(){el.onplay=el.onpause=el.onended=el.onerror=null;try{el.pause();el.removeAttribute("src");el.load()}catch(e){}}}}
 function mstate(s){if(!R)return;R.pl=s==1;const b=$("#ppb");if(b)b.textContent=R.pl?"❚❚":"▶";if((s==1||s==2)&&canCtl()&&!R.rem)bc({t:"ctl",a:s==1?"play":"pause"});if(s==0)onEnded()}
