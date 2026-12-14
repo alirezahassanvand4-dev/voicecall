@@ -625,24 +625,22 @@ html[data-th=cosmos] #cintro{display:block;position:fixed;inset:0;z-index:99999;
 #bh.on{--c:#f0c24d!important;background:#33250b!important;border-color:#f0c24d!important;box-shadow:0 0 7px #e9b83d66!important}
 #bh.on svg{stroke:#ffd45a!important}
 
-/* Mic button: inactive blue with diagonal slash; active green, like a voice-chat control */
-#bm{width:88px;height:88px;background:#06111d!important;border:3px solid #39baff!important;color:#8bdcff!important;box-shadow:0 0 0 2px #39baff20,0 0 12px #39baff88,0 0 24px #39baff38!important}
-#bm svg{width:42px!important;height:42px;stroke:#8bdcff!important;stroke-width:2.35!important}
-#bm .slash{display:none;stroke:#8bdcff!important;stroke-width:2.6!important;stroke-linecap:round}
+/* Mic: flat blue with white 45-degree mute slash; active state uses a green-to-blue gradient. No frame or neon ring. */
+#bm{width:88px;height:88px;background:linear-gradient(145deg,#2196ff 0%,#0878f5 100%)!important;border:0!important;outline:0!important;color:#fff!important;box-shadow:none!important}
+#bm svg{width:40px!important;height:40px!important;stroke:#fff!important;stroke-width:2.2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+#bm .slash{display:none;stroke:#fff!important;stroke-width:2.7!important;stroke-linecap:round!important}
 #bm.off .slash{display:block}
-#bm.on{background:radial-gradient(circle at 35% 28%,#31df83,#0b9e59 78%)!important;border-color:#43e58b!important;color:#fff!important;box-shadow:0 0 0 3px #35db8522,0 0 15px #27d77a88,0 0 28px #27d77a44!important}
+#bm.on{background:linear-gradient(135deg,#2ddd68 0%,#12c6a5 54%,#168cff 100%)!important;border:0!important;outline:0!important;color:#fff!important;box-shadow:none!important}
 #bm.on svg{stroke:#fff!important}
 #bm.on .slash{display:none!important}
 #bm::before,#bm::after,#bm.talk::before,#bm.talk::after{display:none!important;animation:none!important;content:none!important}
 #bm.talk{animation:none!important}
 
-/* Composer: close/back and send are separate controls; keep the red message-field neon */
+/* Composer: one button toggles between close-chat and send; preserve the existing field style */
 #cb{display:flex;align-items:center;gap:8px}
 #cb input{order:0;flex:1;min-width:0}
 #cb #cbtn{order:-1;flex:none;width:40px;height:40px;background:#09111d!important;border:1.5px solid #42c8ff!important;box-shadow:0 0 5px #42c8ff88,0 0 12px #42c8ff44!important}
-#cb #cbtn svg{stroke:#9ceaff!important}
-#cb #cclose{order:1;flex:none;width:36px;height:36px;background:#252a33!important;border:1px solid #66758b!important;box-shadow:none!important}
-#cb #cclose svg{width:18px;height:18px;stroke:#e5edf8!important}
+#cb #cbtn svg{width:20px;height:20px;fill:none;stroke:#9ceaff!important;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 #cb input{border:1.5px solid #ff3b55!important;box-shadow:0 0 4px #ff3b55aa,0 0 10px #ff3b554d!important}
 #cb input:focus{border-color:#ff5368!important}
 
@@ -684,6 +682,7 @@ const I={
  menu:'<svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
  cam:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>',
  send:'<svg viewBox="0 0 24 24"><path d="M3 11l18-8-8 18-2-8z"/></svg>',
+ chatClose:'<svg viewBox="0 0 24 24"><path d="M14.5 5L7.5 12l7 7M8 12h12"/></svg>',
  down:'<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',
  pen:'<svg viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg>'
 };
@@ -863,7 +862,7 @@ const CK='<svg viewBox="0 0 12 12"><path d="M2.5 6.5l2.4 2.4 4.6-5"/></svg>';
 const colOf=s=>COL[[...s].reduce((a,c)=>a+c.charCodeAt(0),0)%COL.length];
 let R=null;
 async function enterRoom(o){
- R={...o,M:new Map(),mic:false,hand:false,chatOff:false,mem:false,ns:true,hp:false,cam:false,cur:null,yt:null,msgs:[],kind:"",lk:null,tr:null,life:7000,pq:[],reply:null,mt:0};
+ R={...o,M:new Map(),mic:false,hand:false,chatOff:false,mem:false,ns:true,hp:false,cam:false,cur:null,yt:null,msgs:[],msgSending:false,kind:"",lk:null,tr:null,life:7000,pq:[],reply:null,mt:0};
  R.M.set(S.id,{id:S.id,name:S.name,photo:S.photo,role:o.role,hand:false,muted:true,me:1,q:"unknown"});
  if(!o.priv){log((o.role=="owner"?"ایجاد":"ورود به")+" اتاق "+o.id);S.rooms.history=[{id:o.id,name:"اتاق "+o.id,date:new Date().toLocaleString(LOC()),ts:Date.now()},...S.rooms.history.filter(x=>x.id!=o.id)].slice(0,20);save()}
  drawRoom();keepAlive(1);R.mt=setInterval(purge,500);if(curTh()=="white")$("#room").classList.add("day");
@@ -882,7 +881,7 @@ function drawRoom(){
  <button class="ctl" id="bx" onclick="leave()">${I.out}</button>
  <button class="ctl off" id="bm" onclick="mic()">${I.mic}</button>
  <button class="ctl" id="bh" onclick="hand()">${I.hand}</button>
- <div id="rp" hidden></div><div id="cb" hidden><button id="cclose" type="button" onclick="chat(0)" aria-label="بستن چت"><svg viewBox="0 0 24 24"><path d="M14.5 5L7.5 12l7 7M8 12h12"/></svg></button><input id="ci" maxlength="500" placeholder="پیام..." oninput="cbi()" onkeydown="if(event.key=='Enter'){event.preventDefault();sendMsg()}"><button id="cbtn" type="button" onpointerdown="event.preventDefault()" onclick="cbtn()">${I.send}</button></div>`;
+ <div id="rp" hidden></div><div id="cb" hidden><button id="cbtn" type="button" class="dn" aria-label="بستن چت" onpointerdown="event.preventDefault()" onclick="cbtn()">${I.chatClose}</button><input id="ci" maxlength="500" placeholder="پیام..." oninput="cbi()" onkeydown="if(event.key=='Enter'){event.preventDefault();sendMsg()}"></div>`;
  drawMem();paintQ();
 }
 function me(){return R.M.get(S.id)}
@@ -926,14 +925,47 @@ function hand(){R.hand=!R.hand;me().hand=R.hand;$("#bh").classList.toggle("on",R
 function chat(open){
  if(R.chatOff&&!isAdm())return toast("چت غیرفعال است");
  ["bx","bm","bh","bc","bs","bk","bd"].forEach(i=>$("#"+i).classList.toggle("hide",!!open));
- if(!open)R.reply=null;$("#room").classList.toggle("typing",!!open);$("#cb").hidden=!open;paintMsgs();paintRP();if(open)$("#ci").focus();
+ if(!open)R.reply=null;$("#room").classList.toggle("typing",!!open);$("#cb").hidden=!open;cbi();paintMsgs();paintRP();if(open)$("#ci").focus();
 }
-function cbi(){const has=!!$("#ci").value.trim(),b=$("#cbtn"),w=has?"":"dn";if(b.className===w)return;b.className=w;b.innerHTML=has?I.send:I.down}
-function cbtn(){sendMsg()}
-function sendMsg(){const v=$("#ci").value.trim();if(!v)return;if(R.chatOff&&!isAdm())return toast("چت غیرفعال است");$("#ci").value="";cbi();$("#ci").focus();const rp=R.reply?{n:R.reply.n,v:R.reply.v}:null,mid=rid();R.reply=null;addMsg(S.name,v,S.id,mid,rp);bc({t:"chat",n:S.name,v,i:mid,r:rp});paintRP()}
+function cbi(){
+ const input=$("#ci"),b=$("#cbtn");if(!input||!b)return;
+ const has=!!input.value.trim();b.classList.toggle("dn",!has);b.innerHTML=has?I.send:I.chatClose;
+ b.setAttribute("aria-label",has?"ارسال پیام":"بستن چت");
+}
+function cbtn(){
+ const input=$("#ci");if(!input)return;
+ if(!input.value.trim()){input.value="";cbi();chat(0);return}
+ sendMsg();
+}
+async function sendMsg(){
+ if(!R)return;
+ const roomState=R,input=$("#ci"),v=input&&input.value.trim();if(!v)return;
+ if(roomState.msgSending)return;
+ if(roomState.chatOff&&!isAdm())return toast("چت غیرفعال است");
+ if(!roomState.lk||!roomState.lk.localParticipant||typeof roomState.lk.localParticipant.publishData!=="function")return toast("اتصال LiveKit هنوز آماده نیست؛ پیام را دوباره بفرستید");
+ const replyAtSend=roomState.reply,rp=replyAtSend?{n:replyAtSend.n,v:replyAtSend.v}:null,mid=rid();
+ roomState.msgSending=true;const b=$("#cbtn");if(b)b.disabled=true;
+ try{
+  const payload={t:"chat",n:S.name,v,i:mid,r:rp};
+  await roomState.lk.localParticipant.publishData(new TextEncoder().encode(JSON.stringify(payload)),{reliable:true});
+  if(R!==roomState)return;
+  addMsg(S.name,v,S.id,mid,rp);
+  if(input&&input.value.trim()===v)input.value="";
+  if(roomState.reply===replyAtSend)roomState.reply=null;
+  cbi();paintRP();
+  if(input&&input.value.trim())input.focus();
+ }catch(e){
+  if(R===roomState)toast("ارسال پیام انجام نشد؛ متن باقی ماند تا دوباره تلاش کنید");
+ }finally{
+  if(R===roomState){roomState.msgSending=false;const bt=$("#cbtn");if(bt)bt.disabled=false;cbi()}
+ }
+}
 function addMsg(n,v,id,mid,rp){
- const life=R.life,e={n:String(n||"").slice(0,30),v:String(v).slice(0,500),id,mid:mid||rid(),life,exp:life?Date.now()+life:0,rp:rp||null};
- R.msgs.push(e);while(R.msgs.length>300)R.msgs.shift();paintMsgs();
+ const messageId=String(mid||rid()).slice(0,24);
+ /* LiveKit may deliver the same reliable data packet more than once (or echo a local send). */
+ const existing=R.msgs.find(x=>x.mid===messageId);if(existing)return existing;
+ const life=R.life,e={n:String(n||"").slice(0,30),v:String(v).slice(0,500),id,mid:messageId,life,exp:life?Date.now()+life:0,rp:rp||null};
+ R.msgs.push(e);while(R.msgs.length>300)R.msgs.shift();paintMsgs();return e;
 }
 function paintMsgs(){
  const m=$("#msgs");if(!m)return;
