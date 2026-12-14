@@ -1653,11 +1653,12 @@ const RY={
  API:CONFIG.SB_URL+"/functions/v1/royal",me:null,meT:0,bt:0,w60:0,G:null,syncN:0,sv:0,
  tgData(){try{return Telegram.WebApp.initData||""}catch(e){return ""}},
  async api(a,b){const r=await fetch(this.API,{method:"POST",headers:{"Content-Type":"application/json","apikey":CONFIG.SB_KEY},body:JSON.stringify({...b,action:a,initData:this.tgData()})});let j={};try{j=await r.json()}catch(e){}if(!r.ok||j.error){const e=new Error(j.error||("HTTP "+r.status));e.code=j.error||("http_"+r.status);e.status=r.status;throw e}return j},
- async status(f){if(!f&&this.me&&Date.now()-this.meT<15000)return this.me;try{this.me=await this.api("me");this.meT=Date.now()}catch(e){this.me=null}return this.me},
+ async status(f){if(!f&&this.me&&Date.now()-this.meT<15000)return this.me;try{this.me=await this.api("me");this.meT=Date.now();this.err=""}catch(e){this.me=null;this.err=e.code||e.message||"?"}return this.me},
  fmt(s){s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")},
  async gate(){
   if(!this.tgData()){toast("میزبانی فقط داخل تلگرام ممکن است؛ پیوستن به اتاق‌ها آزاد است");return false}
-  const m=await this.status(1);if(!m){toast("اتصال به سرور ROYAL برقرار نشد");return false}
+  const m=await this.status(1);if(!m){toast("اتصال به سرور ROYAL برقرار نشد ("+(this.err||"?")+")");return false}
+  if(!m.tg){const W={bad_hash:"امضای تلگرام معتبر نیست",no_bot_token:"راه‌اندازی سرور کامل نیست",expired:"نشست تلگرام قدیمی شده؛ مینی‌اپ را ببندید و دوباره باز کنید"};toast("هویت تلگرام تأیید نشد: "+(W[m.reason]||m.reason||"?"));return false}
   if(m.can_host)return true;this.expired(0);return false},
  expired(inRoom){
   if(this.dl&&document.body.contains(this.dl))return;
@@ -1673,7 +1674,7 @@ const RY={
  async setAdmin(id,op){try{await this.api("room_admin",{room:R.id,identity:id,op});return true}catch(e){toast(e.code=="target_not_verified"?"این کاربر با تلگرام تأیید نشده است":"تغییر مدیر انجام نشد");return false}},
  /* ---- تنظیمات / خرید ---- */
  async drawSettings(){const b=document.getElementById("ryBox");if(!b)return;const m=await this.status(1);
-  if(!m){b.innerHTML="";return}
+  if(!m){b.innerHTML=`<div class="list"><div class="li" onclick="RY.drawSettings()"><span>اتصال به سرور ROYAL برقرار نشد</span><span class="sub">${esc(this.err||"?")} · تلاش دوباره</span></div></div>`;return}
   if(!m.tg){b.innerHTML=`<div class="list"><div class="li"><span>اشتراک ROYAL</span><span class="sub">برای میزبانی، داخل تلگرام باز کنید</span></div></div>`;return}
   const s=m.sub,t=m.trial;
   b.innerHTML=`<div class="list"><div class="li"><span>اشتراک ROYAL</span><span class="sub">${m.owner?"مالک (نامحدود)":s.active?"فعال تا "+esc(new Date(s.ends_at).toLocaleDateString(LOC())):"بدون اشتراک"}</span></div>
