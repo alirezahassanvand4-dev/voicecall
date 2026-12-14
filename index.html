@@ -915,7 +915,7 @@ async function enterRoom(o){
 function drawRoom(){
  const r=$("#room");r.hidden=false;
  r.innerHTML=`<div id="mem"></div>
- <div id="sb"><div id="gb" hidden></div><div class="top"><button class="mg" onclick="doSearch()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><input id="q" placeholder="جستجو..." onkeydown="if(event.key=='Enter')doSearch()"><div class="mt"><button id="s1" class="srcb ${(R.src||'yt')=='yt'?'on':''}" onclick="srcSet('yt')" aria-label="یوتیوب">${SIY}</button><button id="s2" class="srcb ${R.src=='ap'?'on':''}" onclick="srcSet('ap')" aria-label="آپارات">${SIA}</button></div><div class="mt"><button id="k1" onclick="kind('m')">موسیقی</button><button id="k2" onclick="kind('f')">فیلم</button></div><button class="lkb" onclick="linkDlg()" aria-label="افزودن لینک">${LKI}</button></div><div id="mx"></div><div id="pq"></div></div>
+ <div id="sb"><div id="gb" hidden></div><div class="top"><button class="mg" onclick="doSearch()"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><input id="q" placeholder="جستجو..." onkeydown="if(event.key=='Enter')doSearch()"><div class="mt"><button id="s1" class="srcb ${(R.src||'yt')=='yt'?'on':''}" onclick="srcSet('yt')" aria-label="یوتیوب">${SIY}</button><button id="s2" class="srcb ${R.src=='ap'?'on':''}" onclick="srcSet('ap')" aria-label="آپارات">${SIA}</button></div><button class="lkb" onclick="linkDlg()" aria-label="افزودن لینک">${LKI}</button></div><div id="mx"></div><div id="pq"></div></div>
  <div id="cams"></div>
  <div id="msgs"></div>
  <button class="ctl" id="bs" onclick="sheet()">${I.menu}</button>
@@ -1090,7 +1090,7 @@ function ytErr(res,d){
  if(res&&res.status==403)return "دسترسی به YouTube API رد شد (۴۰۳)";
  return "جستجوی یوتیوب ناموفق بود"+(res?" (HTTP "+res.status+")":"");
 }
-function mk(){$("#k1").className=R.kind=="m"?"on":"";$("#k2").className=R.kind=="f"?"on":""}
+function mk(){const a=$("#k1"),b=$("#k2");if(a)a.className=R.kind=="m"?"on":"";if(b)b.className=R.kind=="f"?"on":""}
 function kind(k){R.kind=k;mk()}
 function stopMedia(b){R.eqNA="";clearInterval(R.tm);try{R.yt&&R.yt.destroy()}catch(e){}R.yt=null;R.cur=null;R.pl=false;$("#mx").innerHTML="";drawMem();paintMsgs();if(b&&canCtl())bc({t:"stop"})}
 function searchBusy(on){R.searching=on;const b=document.querySelector("#sb .mg"),i=$("#q");if(b){b.disabled=on;b.style.opacity=on?".45":""}if(i)i.style.opacity=on?".6":""}
@@ -1099,7 +1099,7 @@ async function doSearch(){
  const q=$("#q").value.trim();if(!q)return;if(!canCtl())return toast("جستجو برای شما فعال نیست");
  if(!R.kind){R.kind="m";mk()}
  if(R.kind=="f"&&R.cam)return toast("ابتدا دوربین را ببندید");
- let id=ytId(q);
+ let id=ytId(q),items=[];
  if(!id){const ah=apId(q);if(ah)return playAparat(ah,R.kind)}
  if(!id&&R.src=="ap")return apSearch(q);
  if(!id&&/^https?:\/\//i.test(q))return toast("لینک یوتیوب معتبر نیست یا شناسه ویدیو کامل نیست");
@@ -1109,7 +1109,7 @@ async function doSearch(){
   const enc=encodeURIComponent(q),tries=[];
   if(CONFIG.YT_PROXY)tries.push({u:CONFIG.YT_PROXY+"?q="+enc,h:{apikey:CONFIG.SB_KEY}});
   if(CONFIG.YT_KEY)tries.push({u:"https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=1&videoEmbeddable=true&q="+enc+"&key="+encodeURIComponent(CONFIG.YT_KEY),h:{}});
-  let lastErr="",hit=false,items=[];
+  let lastErr="",hit=false;
   for(const t of tries){
    const c=new AbortController(),tm=setTimeout(()=>c.abort(),7000);
    try{
