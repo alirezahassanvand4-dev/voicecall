@@ -925,7 +925,7 @@ function drawRoom(){
  <button class="ctl" id="bx" onclick="leave()">${I.out}</button>
  <button class="ctl off" id="bm" onclick="mic()">${I.mic}</button>
  <button class="ctl" id="bh" onclick="hand()">${I.hand}</button>
- <div id="rp" hidden></div><div id="cb" hidden><button id="cbtn" type="button" class="dn" aria-label="بستن چت" onpointerdown="event.preventDefault()" onclick="cbtn()">${I.chatClose}</button><input id="ci" maxlength="500" placeholder="پیام..." oninput="cbi()" onkeydown="if(event.key=='Enter'){event.preventDefault();sendMsg()}"></div>`;
+ <div id="rp" hidden></div><div id="cb" hidden><button id="cbtn" type="button" class="dn" aria-label="بستن چت" onpointerdown="event.preventDefault()" onclick="cbtn()">${I.chatClose}</button><input id="ci" maxlength="500" autocomplete="off" spellcheck="false" enterkeyhint="send" placeholder="پیام..." oninput="cbi()" onkeydown="if(event.key=='Enter'){event.preventDefault();sendMsg()}"></div>`;
  drawMem();paintQ();
 }
 function me(){return R.M.get(S.id)}
@@ -1021,6 +1021,8 @@ async function sendMsg(){
  if(!roomState.lk||!roomState.lk.localParticipant||typeof roomState.lk.localParticipant.publishData!=="function")return toast("اتصال LiveKit هنوز آماده نیست؛ پیام را دوباره بفرستید");
  const replyAtSend=roomState.reply,rp=replyAtSend?{n:replyAtSend.n,v:replyAtSend.v}:null,mid=rid();
  roomState.msgSending=true;const b=$("#cbtn");if(b)b.disabled=true;
+ let failed=false;
+ if(input){input.value="";cbi();const rc=()=>{if(!failed&&R===roomState&&input&&input.value.trim()===v){input.value="";cbi()}};setTimeout(rc,80);setTimeout(rc,300)}
  try{
   const payload={t:"chat",n:S.name,v,i:mid,r:rp};
   await roomState.lk.localParticipant.publishData(new TextEncoder().encode(JSON.stringify(payload)),{reliable:true});
@@ -1031,7 +1033,7 @@ async function sendMsg(){
   cbi();paintRP();
   if(input&&input.value.trim())input.focus();
  }catch(e){
-  if(R===roomState)toast("ارسال پیام انجام نشد؛ متن باقی ماند تا دوباره تلاش کنید");
+  failed=true;if(R===roomState){if(input&&!input.value.trim()){input.value=v;cbi()}toast("ارسال پیام انجام نشد؛ متن باقی ماند تا دوباره تلاش کنید")}
  }finally{
   if(R===roomState){roomState.msgSending=false;const bt=$("#cbtn");if(bt)bt.disabled=false;cbi()}
  }
