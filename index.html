@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="fa" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ROYAL</title>
 <meta name="claude:search" content="Persian mini app for voice calls with private contact requests, public group voice rooms, a settings page, in-room chat, hand raise, shared YouTube music and film. Dark Telegram-like look with neon controls. Needs LiveKit and a small server to connect people.">
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
@@ -1211,7 +1210,7 @@ async function play(id,k,t0,u,by){
   if(t0)el.addEventListener("loadedmetadata",()=>{try{el.currentTime=t0}catch(e){}},{once:true});
   $("#ytp").replaceWith(el);el.src=u;R.yt=h5(el);el.play().catch(()=>{});
  }else{
-  R.yt=new YT.Player("ytp",{width:"100%",height:"100%",videoId:id,playerVars:{autoplay:1,playsinline:1,rel:0,controls:k=="f"?1:0,modestbranding:1,vq:"hd1080",...(/^https?:/.test(location.origin)?{origin:location.origin}:{})},events:{
+  R.yt=new YT.Player("ytp",{width:"100%",height:"100%",videoId:id,playerVars:{autoplay:1,playsinline:1,rel:0,controls:k=="f"?1:0,modestbranding:1,vq:"hd1080",origin:location.origin},events:{
    onReady:e=>{try{e.target.setPlaybackQuality("hd1080")}catch(x){}if(t0)e.target.seekTo(t0,true);e.target.playVideo()},
    onStateChange:e=>mstate(e.data),
    onError:e=>mediaErr(e&&e.data)}});
