@@ -1195,7 +1195,7 @@ function resDlg(items){
 function h5(el){return{el,playVideo(){el.play().catch(()=>{})},pauseVideo(){el.pause()},seekTo(t){try{el.currentTime=t}catch(e){}},getCurrentTime(){return el.currentTime||0},getDuration(){return isFinite(el.duration)?el.duration:0},setPlaybackQuality(){},destroy(){el.onplay=el.onpause=el.onended=el.onerror=null;try{el.pause();el.removeAttribute("src");el.load()}catch(e){}}}}
 function mstate(s){if(!R)return;R.pl=s==1;const b=$("#ppb");if(b)b.textContent=R.pl?"❚❚":"▶";if((s==1||s==2)&&canCtl()&&!R.rem)bc({t:"ctl",a:s==1?"play":"pause"});if(s==0)onEnded()}
 function onEnded(){if(R&&R.cur&&R.cur.by==S.id&&R.pq.length)nextQ()}
-function mediaErr(c){if(!R||!R.cur)return;toast("این رسانه قابل پخش نیست"+(c?" (کد "+c+")":""));const mine=R.cur.by==S.id;stopMedia();if(mine){if(R.pq.length)nextQ();else bc({t:"stop"})}}
+function mediaErr(c){if(!R||!R.cur)return;toast("این رسانه قابل پخش نیست"+(c?" (کد "+c+")":"")+" · v6");const mine=R.cur.by==S.id;stopMedia();if(mine){if(R.pq.length)nextQ();else bc({t:"stop"})}}
 async function play(id,k,t0,u,by){
  if(!R)return;if(!u){await loadYT();if(!R)return}
  stopMedia();R.kind=k;mk();R.cur={id:id||"",k,u:u||"",by:by||""};
