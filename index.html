@@ -1196,7 +1196,7 @@ function h5(el){return{el,playVideo(){el.play().catch(()=>{})},pauseVideo(){el.p
 function mstate(s){if(!R)return;R.pl=s==1;const b=$("#ppb");if(b)b.textContent=R.pl?"❚❚":"▶";if((s==1||s==2)&&canCtl()&&!R.rem)bc({t:"ctl",a:s==1?"play":"pause"});if(s==0)onEnded()}
 function onEnded(){if(R&&R.cur&&R.cur.by==S.id&&R.pq.length)nextQ()}
 let LASTRES=null;
-function mediaErr(c){if(!R||!R.cur)return;const fid=R.cur.id,emb=(c==101||c==150);toast(emb?"صاحب این ویدیو اجازه‌ی پخش در اپ را نداده؛ نتیجه‌ی دیگری را انتخاب کنید":"این رسانه قابل پخش نیست"+(c?" (کد "+c+")":"")+" · v7");const mine=R.cur.by==S.id;stopMedia();if(mine){if(R.pq.length)nextQ();else bc({t:"stop"})}if(emb&&mine&&LASTRES&&!R.pq.length){const rest=LASTRES.filter(x=>x.id!=fid);if(rest.length)setTimeout(()=>resDlg(rest),500)}}
+function mediaErr(c){if(!R||!R.cur)return;const fid=R.cur.id,emb=(c==101||c==150);toast(emb?"صاحب این ویدیو اجازه‌ی پخش در اپ را نداده؛ نتیجه‌ی دیگری را انتخاب کنید":"این رسانه قابل پخش نیست"+(c?" (کد "+c+")":"")+" · v8");const mine=R.cur.by==S.id;stopMedia();if(mine){if(R.pq.length)nextQ();else bc({t:"stop"})}if(emb&&mine&&LASTRES&&!R.pq.length){const rest=LASTRES.filter(x=>x.id!=fid);if(rest.length)setTimeout(()=>resDlg(rest),500)}}
 async function play(id,k,t0,u,by){
  if(!R)return;if(!u){await loadYT();if(!R)return}
  stopMedia();R.kind=k;mk();R.cur={id:id||"",k,u:u||"",by:by||""};
@@ -1210,10 +1210,20 @@ async function play(id,k,t0,u,by){
   if(t0)el.addEventListener("loadedmetadata",()=>{try{el.currentTime=t0}catch(e){}},{once:true});
   $("#ytp").replaceWith(el);el.src=u;R.yt=h5(el);el.play().catch(()=>{});
  }else{
-  R.yt=new YT.Player("ytp",{width:"100%",height:"100%",videoId:id,playerVars:{autoplay:1,playsinline:1,rel:0,controls:k=="f"?1:0,modestbranding:1,vq:"hd1080",origin:location.origin},events:{
-   onReady:e=>{try{e.target.setPlaybackQuality("hd1080")}catch(x){}if(t0)e.target.seekTo(t0,true);e.target.playVideo()},
-   onStateChange:e=>mstate(e.data),
-   onError:e=>mediaErr(e&&e.data)}});
+  const par=$("#ytp").parentNode;
+  const mkP=alt=>{
+   const cfg={width:"100%",height:"100%",videoId:id,playerVars:{autoplay:1,playsinline:1,rel:0,controls:k=="f"?1:0,modestbranding:1,vq:"hd1080"},events:{
+    onReady:e=>{try{e.target.setPlaybackQuality("hd1080")}catch(x){}if(t0)e.target.seekTo(t0,true);e.target.playVideo()},
+    onStateChange:e=>mstate(e.data),
+    onError:e=>{const c=e&&e.data;
+     if(!alt&&(c==101||c==150||c==153)&&R&&R.cur&&R.cur.id==id&&par.isConnected){
+      clearInterval(R.tm);try{R.yt.destroy()}catch(x){}
+      const d=document.createElement("div");d.id="ytp";par.insertBefore(d,par.firstChild);
+      mkP(1);R.tm=setInterval(tick,500);return}
+     mediaErr(c)}}};
+   if(alt)cfg.host="https://www.youtube-nocookie.com";else cfg.playerVars.origin=location.origin;
+   R.yt=new YT.Player("ytp",cfg)};
+  mkP(0);
  }
  R.tm=setInterval(tick,500);RY.eqApply();
 }
@@ -1290,6 +1300,8 @@ function thumb(){return new Promise(ok=>{
  const i=new Image();i.crossOrigin="anonymous";
  i.onload=()=>{try{const c=document.createElement("canvas");c.width=c.height=64;c.getContext("2d").drawImage(i,0,0,64,64);ok(c.toDataURL("image/jpeg",.6))}catch(e){ok(fb)}};
  i.onerror=()=>ok(fb);i.src=p;setTimeout(()=>ok(fb),6000)})}
+function sendState(to){if(!R||!R.lk)return;if(R.cur&&R.yt)bc({t:"media",id:R.cur.id,k:R.cur.k,u:R.cur.u||"",by:R.cur.by,t0:R.yt.getCurrentTime?R.yt.getCurrentTime():0,pl:R.pl?1:0},to);bc({t:"pq",q:R.pq},to);bc({t:"life",v:R.life},to);bc({t:"mem",v:R.mem},to);RY.eqSnap(to);bc({t:"chatoff",v:R.chatOff},to);if(R.q)bc({t:"q",q:R.q},to)}
+function needSched(){[1200,4500].forEach(ms=>setTimeout(()=>{if(R&&R.lk&&!(R.cur&&R.yt))bc({t:"need"})},ms))}
 function bc(m,to){if(R&&R.lk)R.lk.localParticipant.publishData(new TextEncoder().encode(JSON.stringify(m)),to?{reliable:true,destinationIdentities:[to]}:{reliable:true})}
 function loadLK(){return new Promise((ok,no)=>{if(window.LivekitClient)return ok();const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/livekit-client@2.5.0/dist/livekit-client.umd.min.js";s.onload=ok;s.onerror=no;document.head.append(s)})}
 const mdOf=p=>{try{return JSON.parse(p.metadata||"{}")}catch(e){return{}}};
@@ -1300,7 +1312,7 @@ async function connectLK(){
   let t;try{t=await RY.api("token",{room:R.id,name:S.name,identity:S.id,host:!!R.host})}catch(e){RY.fail(e);return}if(!R)return;if(!t.token)throw new Error("توکن خالی");R.role=t.role||"member";{const m0=me();if(m0)m0.role=R.role}R.hosting=!!t.hosting;RY.beatStart();drawMem();
   const room=new L.Room({adaptiveStream:true,dynacast:true,audioCaptureDefaults:{noiseSuppression:true,echoCancellation:true}});
   const add=p=>{const o=R.M.get(p.identity)||{};R.M.set(p.identity,{...o,id:p.identity,name:p.name||o.name||p.identity,photo:o.photo||"",role:mdOf(p).role||o.role||"member",hand:o.hand||false,muted:!p.isMicrophoneEnabled,q:p.connectionQuality||o.q||"unknown"});wantProf(p.identity);drawMem()};
-  room.on(L.RoomEvent.ParticipantConnected,p=>{add(p);bc({t:"prof",p:R.thumb},p.identity);if(isAdm()){const to=p.identity;if(R.cur&&R.yt)bc({t:"media",id:R.cur.id,k:R.cur.k,u:R.cur.u||"",by:R.cur.by,t0:R.yt.getCurrentTime?R.yt.getCurrentTime():0,pl:R.pl?1:0},to);bc({t:"pq",q:R.pq},to);bc({t:"life",v:R.life},to);bc({t:"mem",v:R.mem},to);RY.eqSnap(to);bc({t:"chatoff",v:R.chatOff},to);if(R.q)bc({t:"q",q:R.q},to)}});
+  room.on(L.RoomEvent.ParticipantConnected,p=>{add(p);bc({t:"prof",p:R.thumb},p.identity);if(isAdm()){sendState(p.identity);setTimeout(()=>{if(R&&R.lk&&R.M.has(p.identity))sendState(p.identity)},2500)}});
   room.on(L.RoomEvent.ParticipantDisconnected,p=>{R.M.delete(p.identity);untile(p.identity);drawMem()});
   room.on(L.RoomEvent.ActiveSpeakersChanged,sp=>{const b=$("#bm");if(b)b.classList.toggle("talk",sp.some(s=>s.identity==S.id));noteLoop(sp.some(s=>s.identity==S.id));R.spk=new Set(sp.map(s=>s.identity));document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("sp",R.spk.has(c.dataset.id)))});
   room.on(L.RoomEvent.TrackSubscribed,(tr,pub,p)=>{if(tr.kind=="audio"){const a=tr.attach();a.style.display="none";document.body.append(a)}else tile(p.identity,p.name||p.identity,tr)});
@@ -1319,7 +1331,10 @@ async function connectLK(){
    if(d.t=="chat"){if(typeof d.v=="string"&&p.identity!==S.id){const r=d.r&&typeof d.r=="object"&&typeof d.r.v=="string"?{n:String(d.r.n||"").slice(0,30),v:d.r.v.slice(0,80)}:null;addMsg(String(d.n||p.name||"").slice(0,30),d.v,p.identity,typeof d.i=="string"&&/^[\w-]{1,24}$/.test(d.i)?d.i:"",r)}}
    else if(d.t=="hand"&&from){from.hand=d.v;drawMem()}
    else if(d.t=="prof"&&from){if(okPh(d.p))from.photo=d.p;drawMem()}
-   else if(ok&&d.t=="media"){const yid=typeof d.id=="string"&&/^[\w-]{11}$/.test(d.id)?d.id:"",uu=okUrl(d.u)?d.u:"",kk=d.k=="f"?"f":"m";if((yid||uu)&&!(kk=="f"&&R.cam)){rem();play(uu?"":yid,kk,+d.t0||0,uu,typeof d.by=="string"?d.by.slice(0,64):p.identity);RY.snap(d)}}
+   else if(d.t=="need"&&p.identity!==S.id&&(isAdm()||(R.cur&&R.cur.by==S.id)))sendState(p.identity);
+   else if(ok&&d.t=="media"){const yid=typeof d.id=="string"&&/^[\w-]{11}$/.test(d.id)?d.id:"",uu=okUrl(d.u)?d.u:"",kk=d.k=="f"?"f":"m";if((yid||uu)&&!(kk=="f"&&R.cam)){const same=R.cur&&R.yt&&(R.cur.id||"")==(uu?"":yid)&&(R.cur.u||"")==uu&&R.cur.k==kk;
+    if(same){try{const t0=+d.t0||0;if(R.yt.getCurrentTime&&Math.abs(R.yt.getCurrentTime()-t0)>3){rem();R.yt.seekTo(t0,true)}}catch(e){}RY.snap(d)}
+    else{rem();play(uu?"":yid,kk,+d.t0||0,uu,typeof d.by=="string"?d.by.slice(0,64):p.identity);RY.snap(d)}}}
    else if(ok&&d.t=="pq"){R.pq=cleanQ(d.q);paintQ()}
    else if(adm&&d.t=="life"&&LIFES.some(x=>x[0]===d.v)){R.life=d.v}
    else if(ok&&d.t=="msync")RY.syncRecv(d);
@@ -1338,7 +1353,7 @@ async function connectLK(){
    else if(mdOf(p).role=="owner"&&d.t=="admin"){const m=R.M.get(d.id);if(m){m.role="admin";drawMem()}}
    else if(adm&&d.t=="end")exit();
   });
-  R.thumb=await thumb();await room.connect(CONFIG.LIVEKIT_URL,t.token);R.lk=room;bc({t:"prof",p:R.thumb});room.startAudio().catch(()=>{});if(R.mic&&!R.lkMicEnabled){setLKMicOnce(room,true).catch(e=>{if(R){R.mic=false;const m0=me();if(m0)m0.muted=true;const b=$("#bm");if(b){b.classList.remove("on");b.classList.add("off")}drawMem();toast(micMsg(e))}})}room.remoteParticipants.forEach(add);{const mm=me();if(mm)mm.q=room.localParticipant.connectionQuality||"unknown";drawMem()}
+  R.thumb=await thumb();await room.connect(CONFIG.LIVEKIT_URL,t.token);R.lk=room;bc({t:"prof",p:R.thumb});needSched();room.startAudio().catch(()=>{});if(R.mic&&!R.lkMicEnabled){setLKMicOnce(room,true).catch(e=>{if(R){R.mic=false;const m0=me();if(m0)m0.muted=true;const b=$("#bm");if(b){b.classList.remove("on");b.classList.add("off")}drawMem();toast(micMsg(e))}})}room.remoteParticipants.forEach(add);{const mm=me();if(mm)mm.q=room.localParticipant.connectionQuality||"unknown";drawMem()}
  }catch(e){toast("اتصال LiveKit برقرار نشد: "+(e.message||""))}
 }
 /* ---- نام برنامه، تم‌ها، صف ---- */
