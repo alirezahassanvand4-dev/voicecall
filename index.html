@@ -1181,6 +1181,7 @@ async function playPick(id,k){
  if(R&&R.cur&&R.cur.id==id)bc({t:"media",id,k,by:S.id});
 }
 function resDlg(items){
+ LASTRES=items;
  const old=document.getElementById("rsm");old&&old.remove();
  const m=document.createElement("div");m.className="mask";m.id="rsm";
  const rows=items.map((it,i)=>`<div class="rsr"><div class="rsh"><span class="rsi" data-i="${i}">${esc(String(it.ch||"").slice(0,1)||"▶")}</span><div class="rst"><div class="rsn">${esc(it.title||"")}</div><div class="rsc">${esc(it.ch||"")}</div></div></div><div class="row"><button class="btn" data-k="m" data-i="${i}">موسیقی</button><button class="btn g" data-k="f" data-i="${i}">ویدیو</button></div></div>`).join("");
@@ -1195,7 +1196,8 @@ function resDlg(items){
 function h5(el){return{el,playVideo(){el.play().catch(()=>{})},pauseVideo(){el.pause()},seekTo(t){try{el.currentTime=t}catch(e){}},getCurrentTime(){return el.currentTime||0},getDuration(){return isFinite(el.duration)?el.duration:0},setPlaybackQuality(){},destroy(){el.onplay=el.onpause=el.onended=el.onerror=null;try{el.pause();el.removeAttribute("src");el.load()}catch(e){}}}}
 function mstate(s){if(!R)return;R.pl=s==1;const b=$("#ppb");if(b)b.textContent=R.pl?"❚❚":"▶";if((s==1||s==2)&&canCtl()&&!R.rem)bc({t:"ctl",a:s==1?"play":"pause"});if(s==0)onEnded()}
 function onEnded(){if(R&&R.cur&&R.cur.by==S.id&&R.pq.length)nextQ()}
-function mediaErr(c){if(!R||!R.cur)return;toast("این رسانه قابل پخش نیست"+(c?" (کد "+c+")":"")+" · v6");const mine=R.cur.by==S.id;stopMedia();if(mine){if(R.pq.length)nextQ();else bc({t:"stop"})}}
+let LASTRES=null;
+function mediaErr(c){if(!R||!R.cur)return;const fid=R.cur.id,emb=(c==101||c==150);toast(emb?"صاحب این ویدیو اجازه‌ی پخش در اپ را نداده؛ نتیجه‌ی دیگری را انتخاب کنید":"این رسانه قابل پخش نیست"+(c?" (کد "+c+")":"")+" · v7");const mine=R.cur.by==S.id;stopMedia();if(mine){if(R.pq.length)nextQ();else bc({t:"stop"})}if(emb&&mine&&LASTRES&&!R.pq.length){const rest=LASTRES.filter(x=>x.id!=fid);if(rest.length)setTimeout(()=>resDlg(rest),500)}}
 async function play(id,k,t0,u,by){
  if(!R)return;if(!u){await loadYT();if(!R)return}
  stopMedia();R.kind=k;mk();R.cur={id:id||"",k,u:u||"",by:by||""};
