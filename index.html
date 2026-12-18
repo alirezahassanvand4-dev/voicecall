@@ -131,7 +131,7 @@ nav svg{width:30px;height:30px;fill:currentColor}
 #hd{padding:10px 14px 0;font-weight:800;font-size:16px;color:var(--a);flex:none}
 #gb{display:flex;align-items:center;gap:6px}
 #gb button{background:#000;border-radius:10px;padding:8px 12px;font-size:13px;color:#fff}
-.gn{flex:1;text-align:center;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gn{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;font-weight:700}.gn .gnt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gn .bb{flex:none}
 #sb.game{box-shadow:0 0 0 1px #ff3b4f55,0 0 12px #ff3b4f33}
 #sb.game::before{background:conic-gradient(from var(--ang),transparent 0%,transparent 60%,#ff3b4f 85%,transparent 100%)!important}
 .qh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
@@ -690,6 +690,21 @@ html[data-th=cosmos] .card,html[data-th=cosmos] .pkc,html[data-th=cosmos] .csh,h
 html[data-th=cosmos] #room{background:#04040f}
 body:has(#room:not([hidden])) #app{visibility:hidden}
 html[data-th=cosmos] body:has(#room:not([hidden])) #room{background:#04040fe0}
+
+/* دایره پروفایل و صدای هر نفر */
+.pfo{position:fixed;inset:0;z-index:100001;background:#000c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;animation:pfi .18s ease-out}
+@keyframes pfi{from{opacity:0}to{opacity:1}}
+.pfw{position:relative;width:min(78vw,340px);aspect-ratio:1}
+.pfc{width:100%;height:100%;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px #ffffff30,0 18px 50px #000a;animation:pfz .2s ease-out}
+@keyframes pfz{from{transform:scale(.6)}to{transform:scale(1)}}
+.pfc .av{width:100%;height:100%;border-radius:50%;font-size:0}
+.pfs{position:absolute;left:85.4%;top:85.4%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#1c1c1e;border:2px solid #ffffff55;display:grid;place-items:center;padding:0;color:#fff;box-shadow:0 4px 14px #0008}
+.pfs svg{width:24px;height:24px;stroke:#fff;fill:none}
+.pfn{color:#fff;font-weight:700;font-size:18px;max-width:90vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pfv{display:flex;align-items:center;gap:10px;background:#1c1c1e;border:1px solid #ffffff2a;border-radius:16px;padding:10px 12px;width:min(86vw,340px);color:#fff}
+.pfv[hidden]{display:none}
+.pfv input{flex:1;min-width:0}.pfp{min-width:46px;text-align:center;font-weight:700;font-size:14px}
+.pfx{flex:none;width:30px;height:30px;border-radius:50%;background:#ffffff20;color:#fff;font-size:20px;line-height:1;padding:0}
 </style></head><body><div id="app"><header id="hd"></header><main id="main"></main>
 <button class="fab" id="fab" onclick="askCreate()"><svg viewBox="0 0 24 24"><rect x="8.4" y="4.6" width="7.2" height="10.2" rx="3.6"/><path d="M5.2 11.6a6.8 6.8 0 0 0 13.6 0M12 18.4v2.8M9.2 21.2h5.6"/><path d="M19.4 2.4v4.4M17.2 4.6h4.4"/></svg>ایجاد اتاق</button>
 <nav id="nav"></nav></div><div id="room" hidden></div><section id="gnFrame" class="gn-frame"><div class="gn-framebar"><b>مافیا رویال</b><button onclick="closeMafia()" aria-label="بستن">×</button></div><iframe id="gnGameFrame" title="مافیا رویال" allow="microphone; camera; autoplay; fullscreen; clipboard-write; clipboard-read" allowfullscreen></iframe></section>
@@ -925,7 +940,7 @@ function drawRoom(){
  <button class="ctl" id="bx" onclick="leave()">${I.out}</button>
  <button class="ctl off" id="bm" onclick="mic()">${I.mic}</button>
  <button class="ctl" id="bh" onclick="hand()">${I.hand}</button>
- <div id="rp" hidden></div><div id="cb" hidden><button id="cbtn" type="button" class="dn" aria-label="بستن چت" onpointerdown="event.preventDefault()" onclick="cbtn()">${I.chatClose}</button><input id="ci" maxlength="500" autocomplete="off" spellcheck="false" enterkeyhint="send" placeholder="پیام..." oninput="cbi()" onkeydown="if(event.key=='Enter'){event.preventDefault();sendMsg()}"></div>`;
+ <div id="rp" hidden></div><div id="cb" hidden><button id="cbtn" type="button" class="dn" aria-label="بستن چت" onpointerdown="event.preventDefault()" onclick="cbtn()">${I.chatClose}</button><input id="ci" maxlength="500" placeholder="پیام..." oninput="cbi()" onkeydown="if(event.key=='Enter'){event.preventDefault();sendMsg()}"></div>`;
  drawMem();paintQ();
 }
 function me(){return R.M.get(S.id)}
@@ -1021,8 +1036,6 @@ async function sendMsg(){
  if(!roomState.lk||!roomState.lk.localParticipant||typeof roomState.lk.localParticipant.publishData!=="function")return toast("اتصال LiveKit هنوز آماده نیست؛ پیام را دوباره بفرستید");
  const replyAtSend=roomState.reply,rp=replyAtSend?{n:replyAtSend.n,v:replyAtSend.v}:null,mid=rid();
  roomState.msgSending=true;const b=$("#cbtn");if(b)b.disabled=true;
- let failed=false;
- if(input){input.value="";cbi();const rc=()=>{if(!failed&&R===roomState&&input&&input.value.trim()===v){input.value="";cbi()}};setTimeout(rc,80);setTimeout(rc,300)}
  try{
   const payload={t:"chat",n:S.name,v,i:mid,r:rp};
   await roomState.lk.localParticipant.publishData(new TextEncoder().encode(JSON.stringify(payload)),{reliable:true});
@@ -1033,7 +1046,7 @@ async function sendMsg(){
   cbi();paintRP();
   if(input&&input.value.trim())input.focus();
  }catch(e){
-  failed=true;if(R===roomState){if(input&&!input.value.trim()){input.value=v;cbi()}toast("ارسال پیام انجام نشد؛ متن باقی ماند تا دوباره تلاش کنید")}
+  if(R===roomState)toast("ارسال پیام انجام نشد؛ متن باقی ماند تا دوباره تلاش کنید");
  }finally{
   if(R===roomState){roomState.msgSending=false;const bt=$("#cbtn");if(bt)bt.disabled=false;cbi()}
  }
@@ -1269,7 +1282,7 @@ function sheet(){
  `:""}`;
  $("#room").append(h);
 }
-function people(){const a=[...R.M.values()];return `<div class="ppl"><div class="ph"><b>در کال</b><span class="pc">${a.length} نفر</span></div><div class="pg">${a.map(p=>`<div class="pp2"><div class="ppav">${avh(p.name,p.photo)}${p.role=="owner"?'<i class="bdg o">'+CK+'</i>':p.role=="admin"?'<i class="bdg">'+CK+'</i>':""}</div><span>${esc(p.name)}</span></div>`).join("")}</div></div>`}
+function people(){const a=[...R.M.values()];return `<div class="ppl"><div class="ph"><b>در کال</b><span class="pc">${a.length} نفر</span></div><div class="pg">${a.map(p=>`<div class="pp2" data-id="${p.id}"><div class="ppav">${avh(p.name,p.photo)}${p.role=="owner"?'<i class="bdg o">'+CK+'</i>':p.role=="admin"?'<i class="bdg">'+CK+'</i>':""}</div><span>${esc(p.name)}</span></div>`).join("")}</div></div>`}
 async function applyMicConstraints(){
  const tracks=R.stream?R.stream.getAudioTracks():[];
  const track=tracks.find(t=>t.readyState==="live");
@@ -1318,8 +1331,8 @@ async function connectLK(){
   room.on(L.RoomEvent.ParticipantConnected,p=>{add(p);bc({t:"prof",p:R.thumb},p.identity);if(isAdm()){sendState(p.identity);setTimeout(()=>{if(R&&R.lk&&R.M.has(p.identity))sendState(p.identity)},2500)}});
   room.on(L.RoomEvent.ParticipantDisconnected,p=>{R.M.delete(p.identity);untile(p.identity);drawMem()});
   room.on(L.RoomEvent.ActiveSpeakersChanged,sp=>{const b=$("#bm");if(b)b.classList.toggle("talk",sp.some(s=>s.identity==S.id));noteLoop(sp.some(s=>s.identity==S.id));R.spk=new Set(sp.map(s=>s.identity));document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("sp",R.spk.has(c.dataset.id)))});
-  room.on(L.RoomEvent.TrackSubscribed,(tr,pub,p)=>{if(tr.kind=="audio"){const a=tr.attach();a.style.display="none";document.body.append(a)}else tile(p.identity,p.name||p.identity,tr)});
-  room.on(L.RoomEvent.TrackUnsubscribed,(tr,pub,p)=>{tr.detach();if(tr.kind=="video")untile(p.identity)});
+  room.on(L.RoomEvent.TrackSubscribed,(tr,pub,p)=>{if(tr.kind=="audio"){const a=tr.attach();a.style.display="none";document.body.append(a);try{VOLX.reg(p.identity,tr,a)}catch(e){}}else tile(p.identity,p.name||p.identity,tr)});
+  room.on(L.RoomEvent.TrackUnsubscribed,(tr,pub,p)=>{tr.detach();if(tr.kind=="audio"){try{VOLX.unreg(p.identity)}catch(e){}}if(tr.kind=="video")untile(p.identity)});
   room.on(L.RoomEvent.LocalTrackPublished,pub=>{if(pub.kind=="video"&&pub.track)tile(S.id,S.name,pub.track)});
   room.on(L.RoomEvent.LocalTrackUnpublished,pub=>{if(pub.kind=="video")untile(S.id)});
   room.on(L.RoomEvent.TrackMuted,(pub,p)=>{if(pub.kind=="video")untile(p.identity);const m=pub.kind=="audio"&&R.M.get(p.identity);if(m){m.muted=true;drawMem()}});
@@ -1419,7 +1432,7 @@ function qRender(){
  const c=qCtl(),id=R.q.order[R.q.cur],m=R.M.get(id),al=R.q.allow==id;
  const bub=on?(c&&!al?`<button class="bb" onclick="qAllow()">${BB}</button>`:al?`<span class="bb ok">${BB}</span>`:""):"";
  g.hidden=false;sb.classList.add("game");
- g.innerHTML=`${c?'<button onclick="qStep(-1)">قبلی</button><button onclick="qStep(1)">بعدی</button>':""}<div class="gn">${(R.q.cur+1).toLocaleString(LOC())}. ${esc(m?m.name:(R.q.names[id]||"—"))}${bub}</div>${c?'<button onclick="qOpen()">+</button><button onclick="qEnd()">پایان</button>':""}`;
+ g.innerHTML=`${c?'<button onclick="qStep(-1)">قبلی</button><button onclick="qStep(1)">بعدی</button>':""}<div class="gn"><span class="gnt">${(R.q.cur+1).toLocaleString(LOC())}. ${esc(m?m.name:(R.q.names[id]||"—"))}</span>${bub}</div>${c?'<button onclick="qOpen()">+</button><button onclick="qEnd()">پایان</button>':""}`;
  bd.classList.toggle("act",on&&(c||R.q.allow==S.id));
  drawMem();
 }
@@ -2198,17 +2211,27 @@ const RY={
  async panel(){
   dlg(`<p><b>مدیریت اشتراک</b></p><input id="ryT" inputmode="numeric" placeholder="شناسه عددی تلگرام کاربر"><div id="ryU" class="sub"></div>
   <p class="sub">تنظیمات خرید</p><input id="ryP" inputmode="decimal" placeholder="قیمت"><input id="ryD" inputmode="numeric" placeholder="مدت اشتراک (روز)"><input id="ryC" placeholder="واحد پول">
-  <p class="sub">سفارش‌های در انتظار</p><div id="ryO"></div><p class="sub">گزارش تغییرات</p><div id="ryL"></div>`,
+  <p class="sub">سفارش‌های در انتظار</p><div id="ryO"></div><button class="btn g" id="ryLb" style="width:100%;margin-top:6px" onclick="RY.togLog()">گزارش تغییرات ▾</button><div id="ryL" hidden></div>`,
    [["جست‌وجو","",()=>{RY.admFind();return false}],["ذخیره تنظیمات","",()=>{RY.admSave();return false}],["بستن","g"]]);
   try{const j=await this.api("adm_init");$("#ryP").value=j.settings.price;$("#ryD").value=j.settings.duration_days;$("#ryC").value=j.settings.currency;this.admLists(j)}catch(e){toast("دسترسی مجاز نیست")}},
+ togLog(){const l=$("#ryL"),b=$("#ryLb");if(!l)return;l.hidden=!l.hidden;if(b)b.textContent="گزارش تغییرات "+(l.hidden?"▾":"▴")},
  admLists(j){const o=$("#ryO"),l=$("#ryL");if(!o)return;
   o.innerHTML=(j.orders||[]).map(x=>`<div class="li"><span>${esc(x.tg_id)} · ${esc(x.amount)}</span><button onclick="RY.admConfirm('${esc(x.id)}')">تأیید پرداخت</button></div>`).join("")||'<div class="sub">—</div>';
   l.innerHTML=(j.log||[]).map(x=>`<div class="sub">${esc(new Date(x.at).toLocaleString(LOC()))} · ${esc(x.action)} · ${esc(x.target_tg??"")}</div>`).join("")||'<div class="sub">—</div>'},
- async admFind(){const tg=($("#ryT").value||"").trim();try{const j=await this.api("adm_user",{tg});const s=j.sub,d=s.left_sec?Math.ceil(s.left_sec/86400):0;
+ nd(v){return String(v||"").replace(/[۰-۹]/g,c=>c.charCodeAt(0)-1776).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/\D/g,"")},
+ async admFind(){const tg=this.nd($("#ryT").value);if(!tg)return toast("شناسه عددی تلگرام را وارد کنید");
+  try{const j=await this.api("adm_user",{tg});const s=j.sub,d=s.left_sec?Math.ceil(s.left_sec/86400):0;
    $("#ryU").innerHTML=`<b>${esc(j.tg)}</b> — ${j.owner?"مالک":s.active?"فعال":s.status=="canceled"?"لغو شده":s.ends_at?"منقضی":"بدون اشتراک"}<br>شروع: ${s.starts_at?esc(new Date(s.starts_at).toLocaleDateString(LOC())):"—"} · پایان: ${s.ends_at?esc(new Date(s.ends_at).toLocaleDateString(LOC())):"—"} · باقی‌مانده: ${d} روز<br>آزمایشی: ${this.fmt(j.trial.left)} باقی<br>
-   <button onclick="RY.admGrant(${+j.tg},1)">۱ ماه</button> <button onclick="RY.admGrant(${+j.tg},2)">۲ ماه</button> <button onclick="RY.admGrant(${+j.tg},3)">۳ ماه</button> <button onclick="RY.admCancel(${+j.tg})">لغو اشتراک</button>`}catch(e){toast("شناسه معتبر نیست یا دسترسی ندارید")}},
- async admGrant(tg,mo){try{await this.api("adm_grant",{tg,months:mo});toast("انجام شد (در صورت فعال بودن، به پایان فعلی اضافه شد)");$("#ryT").value=tg;this.admFind();this.admReload()}catch(e){toast("انجام نشد")}},
- async admCancel(tg){try{await this.api("adm_cancel",{tg});toast("اشتراک لغو شد");this.admFind();this.admReload()}catch(e){toast("انجام نشد")}},
+   <div style="display:flex;gap:6px;margin:8px 0"><input id="ryN" inputmode="numeric" placeholder="تعداد روز (از ۱ به بالا)"><button class="btn" style="flex:none" onclick="RY.admGrantDays(${+j.tg})">اعطا</button></div>
+   <button onclick="RY.admGrant(${+j.tg},1)">۱ ماه</button> <button onclick="RY.admGrant(${+j.tg},2)">۲ ماه</button> <button onclick="RY.admGrant(${+j.tg},3)">۳ ماه</button> <button id="ryX" onclick="RY.admCancel(${+j.tg})">غیرفعال کردن اشتراک</button>`}
+  catch(e){toast(e.status==403||e.code=="forbidden"?"دسترسی ندارید":"خطا: "+(e.code||e.message||"?"))}},
+ async admGrant(tg,mo){try{await this.api("adm_grant",{tg,months:mo});toast("انجام شد (در صورت فعال بودن، به پایان فعلی اضافه شد)");$("#ryT").value=tg;this.admFind();this.admReload()}catch(e){toast("انجام نشد: "+(e.code||e.message||"?"))}},
+ async admGrantDays(tg){const n=parseInt(this.nd(($("#ryN")||{}).value),10);if(!(n>=1&&n<=3650))return toast("تعداد روز باید بین ۱ و ۳۶۵۰ باشد");
+  try{await this.api("adm_grant",{tg,days:n});toast(n.toLocaleString(LOC())+" روز اضافه شد");$("#ryT").value=tg;this.admFind();this.admReload()}
+  catch(e){if(n%30==0&&n/30<=3){try{await this.api("adm_grant",{tg,months:n/30});toast("انجام شد");$("#ryT").value=tg;this.admFind();this.admReload();return}catch(e2){e=e2}}
+   toast("انجام نشد: "+(e.code||e.message||"?"))}},
+ async admCancel(tg){const b=$("#ryX");if(b&&!b.dataset.sure){b.dataset.sure=1;const o=b.textContent;b.textContent="مطمئنی؟ دوباره بزن";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent=o}},4000);return}
+  try{await this.api("adm_cancel",{tg});toast("اشتراک غیرفعال شد");this.admFind();this.admReload()}catch(e){toast("انجام نشد: "+(e.code||e.message||"?"))}},
  async admSave(){try{await this.api("adm_settings",{price:$("#ryP").value,duration_days:$("#ryD").value,currency:$("#ryC").value});toast("ذخیره شد");this.admReload()}catch(e){toast("مقادیر نامعتبر است")}},
  async admConfirm(id){try{await this.api("adm_confirm",{order_id:id});toast("پرداخت تأیید و اشتراک فعال شد");this.admReload()}catch(e){toast("انجام نشد")}},
  async admReload(){try{this.admLists(await this.api("adm_init"))}catch(e){}},
@@ -2229,7 +2252,7 @@ const RY={
  def(){return{b:0,m:0,t:0,v:100,x:[0,0,0,0,0],pre:"normal"}},
  mine(){if(!S.eqP)S.eqP=this.def();return S.eqP},
  eff(){return R&&R.eqRoom&&R.eqRoom.on?R.eqRoom.p:this.mine()},
- clampP(p){const n=(v,a,b)=>Math.max(a,Math.min(b,+v||0));return{b:n(p.b,-12,12),m:n(p.m,-12,12),t:n(p.t,-12,12),v:n(p.v==null?100:p.v,0,150),x:[0,1,2,3,4].map(i=>n((p.x||[])[i],-12,12)),pre:String(p.pre||"custom").slice(0,12)}},
+ clampP(p){const n=(v,a,b)=>Math.max(a,Math.min(b,+v||0));return{b:n(p.b,-12,12),m:n(p.m,-12,12),t:n(p.t,-12,12),v:n(p.v==null?100:p.v,0,200),x:[0,1,2,3,4].map(i=>n((p.x||[])[i],-12,12)),pre:String(p.pre||"custom").slice(0,12)}},
  eqBtn(k){return k=="f"?`<button onclick="RY.eqOpen()">اکولایزر</button>`:`<button class="pp" onclick="RY.eqOpen()">🎚</button>`},
  eqAttach(el){try{const c=audioCtx();if(!c)return;this.eqDetach();const s=c.createMediaElementSource(el);
    const f=(ty,fr,q)=>{const n=c.createBiquadFilter();n.type=ty;n.frequency.value=fr;if(q)n.Q.value=q;return n};
@@ -2250,7 +2273,7 @@ const RY={
   <div class="li"><span>حالت سراسری اتاق</span>${adm?`<div class="tg ${room?"on":""}" onclick="RY.eqRoomToggle()"></div>`:`<span class="sub">${room?"روشن":"خاموش"}</span>`}</div>
   <p class="sub">${room?(adm?"تنظیمات شما برای همه‌ی اعضا اعمال می‌شود":"مدیر اتاق تنظیمات را تعیین کرده است (فقط مشاهده)"):"حالت شخصی: فقط روی صدایی که شما می‌شنوید اثر دارد"}</p>
   <div style="display:flex;flex-wrap:wrap;gap:6px">${pb}</div>
-  ${sl("Bass","b",0,-12,12,p.b,yt)}${sl("Mid","m",0,-12,12,p.m,yt)}${sl("Treble","t",0,-12,12,p.t,yt)}${sl("Volume","v",0,0,150,p.v,0)}
+  ${sl("Bass","b",0,-12,12,p.b,yt)}${sl("Mid","m",0,-12,12,p.m,yt)}${sl("Treble","t",0,-12,12,p.t,yt)}${sl("Volume","v",0,0,200,p.v,0)}
   ${this.EQF.map((f,i)=>sl((f>=1000?f/1000+"k":f)+" Hz","x",i,-12,12,p.x[i],yt)).join("")}`,
   [["بازنشانی","",()=>{RY.eqPre("normal",1);return false}],["ذخیره دلخواه","",()=>{RY.eqSave();return false}],["بستن","g"]]);m.id="ryEq"},
  eqTarget(){const room=R.eqRoom&&R.eqRoom.on;if(room)return isAdm()?R.eqRoom.p:null;return this.mine()},
@@ -2264,6 +2287,33 @@ const RY={
  eqSnap(to){if(R&&R.eqRoom&&R.eqRoom.on)this.eqSend(to)},
  eqRecv(d){R.eqRoom={on:!!d.on,p:this.clampP(d.p||{})};this.eqApply();if(document.getElementById("ryEq"))this.eqOpen()}
 };
+
+/* ===== صدای هر نفر (۱ تا ۲۰۰٪) فقط برای شنونده + دایره پروفایل ===== */
+const VOLX={m:new Map(),
+ get(id){const v=(S.vols||{})[id];return v>=1&&v<=200?v:100},
+ set(id,v){v=Math.max(1,Math.min(200,Math.round(+v)||100));if(!S.vols)S.vols={};if(v==100)delete S.vols[id];else S.vols[id]=v;save();this.apply(id);return v},
+ reg(id,tr,el){this.unreg(id);this.m.set(id,{tr,el,src:null,g:null});this.apply(id)},
+ unreg(id){const o=this.m.get(id);if(!o)return;try{o.src&&o.src.disconnect();o.g&&o.g.disconnect()}catch(e){}this.m.delete(id)},
+ apply(id){const o=this.m.get(id);if(!o)return;const v=this.get(id);
+  if(v<=100){if(o.g){try{o.src.disconnect();o.g.disconnect()}catch(e){}o.src=o.g=null}o.el.muted=false;o.el.volume=v/100;return}
+  try{const c=audioCtx(),ms=o.tr.mediaStreamTrack;if(!c||!ms)throw 0;
+   if(!o.g){o.src=c.createMediaStreamSource(new MediaStream([ms]));o.g=c.createGain();o.src.connect(o.g);o.g.connect(c.destination)}
+   o.g.gain.value=v/100;o.el.muted=true}catch(e){o.g=o.src=null;o.el.muted=false;o.el.volume=1}}
+};
+function pfClose(){const o=document.getElementById("pfo");if(o)o.remove()}
+function pfOpen(id){
+ if(!R||!id)return;pfClose();const p=R.M.get(id);if(!p)return;const self=id==S.id;
+ const o=document.createElement("div");o.id="pfo";o.className="pfo";
+ o.innerHTML=`<div class="pfw"><div class="pfc">${avh(p.name,p.photo)}</div>${self?"":`<button class="pfs" type="button" aria-label="صدا"><svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5h3.2L11 5.5v13l-4.8-4H3z"/><path d="M14.5 9.2a4 4 0 010 5.6M17.2 6.6a8 8 0 010 10.8"/></svg></button>`}</div><div class="pfn">${esc(p.name)}</div>
+ ${self?"":`<div class="pfv" hidden><span class="pfp"></span><input type="range" min="1" max="200" step="1"><button class="pfx" type="button" aria-label="بستن">×</button></div>`}`;
+ const pct=o.querySelector(".pfp"),rg=o.querySelector("input"),vb=o.querySelector(".pfv");
+ if(rg){const v=VOLX.get(id);rg.value=v;pct.textContent=v+"%";
+  rg.oninput=()=>{pct.textContent=VOLX.set(id,rg.value)+"%"};
+  o.querySelector(".pfs").onclick=e=>{e.stopPropagation();vb.hidden=!vb.hidden};
+  o.querySelector(".pfx").onclick=e=>{e.stopPropagation();vb.hidden=true}}
+ o.onclick=e=>{if(e.target.closest(".pfs,.pfv"))return;pfClose()};
+ document.body.append(o)}
+document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest("#mem .chip,.pp2[data-id]");if(!c||!R||!c.dataset.id)return;pfOpen(c.dataset.id)});
 
 initI18n();
 initTilt();
