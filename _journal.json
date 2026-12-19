@@ -1,0 +1,69 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796895254547,
+      "tag": "0000_mafia_rooms_roles",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796895310031,
+      "tag": "0001_mafia_game_commands",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796895383623,
+      "tag": "0002_player_profiles",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796895810424,
+      "tag": "0003_phase_transition_guards",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796896600199,
+      "tag": "0004_restrict_mafia_room_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796916235280,
+      "tag": "0005_safe_lobby_room_list",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797000000000,
+      "tag": "0006_persistent_public_rooms",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797100000000,
+      "tag": "0007_god_controls_server_clock",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797200000000,
+      "tag": "0008_split_chat_and_voice_access",
+      "breakpoints": true
+    }
+  ]
+}
