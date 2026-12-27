@@ -805,7 +805,7 @@ function prune() { const n = Date.now(); S.act = S.act.filter(a => n - (a.ts || 
 const log = t => { S.act.unshift({ t, d: new Date().toLocaleString(LOC()), ts: Date.now() }); prune(); save(); };
 const toast = m => { const e = document.createElement("div"); e.className = "toast"; e.textContent = m; document.body.append(e); setTimeout(() => e.remove(), 2800); };
 const appName = () => S.app || CONFIG.APP_NAME;
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const esc = s => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const AVP = [["#35e0ff", "#5b8cff"], ["#a77bff", "#ff5fa8"], ["#ffb35c", "#ff5f7a"], ["#2ee6a6", "#35c8ff"], ["#ff5fa8", "#ffc65c"], ["#7b8cff", "#c46bff"]];
 const avh = (n, p) => { p = okPh(p) ? p : ""; if (p)
     return `<div class="av ph" style="background-image:url('${esc(p).replace(/'/g, "%27")}')"></div>`; const g = AVP[[...String(n || "?")].reduce((a, c) => a + c.charCodeAt(0), 0) % AVP.length]; return `<div class="av dv" style="--g1:${g[0]};--g2:${g[1]}"><i class="b"></i><i class="h"></i></div>`; };
@@ -934,7 +934,6 @@ window.addEventListener('message', async (e) => {
     try {
         const { data } = await sharedAuthClient.auth.getSession();
         const ss = data.session;
-        // @ts-ignore -- TODO: type
         if (ss)
             e.source.postMessage({ type: 'vc-session', access_token: ss.access_token, refresh_token: ss.refresh_token }, MAFIA_ORIGIN);
         mafiaTheme();
@@ -1202,6 +1201,11 @@ async function mic(on) {
     if (R.micBusy)
         return;
     R.micBusy = 1;
+    if (on && !R.lkMicEnabled) {
+        $("#bm").classList.add("on");
+        $("#bm").classList.remove("off");
+        toast("در حال فعال‌سازی میکروفون…");
+    }
     try {
         if (on && !R.lkMicEnabled && await micState() == "denied") {
             toast(MIC_DENIED);
@@ -1245,8 +1249,14 @@ async function mic(on) {
         toast(micMsg(e));
     }
     finally {
-        if (R)
+        if (R) {
             R.micBusy = 0;
+            const b = $("#bm");
+            if (b) {
+                b.classList.toggle("on", !!R.mic);
+                b.classList.toggle("off", !R.mic);
+            }
+        }
     }
 }
 function hand() { R.hand = !R.hand; me().hand = R.hand; $("#bh").classList.toggle("on", R.hand); $("#bh").style.setProperty("--c", R.hand ? "var(--y)" : ""); bc({ t: "hand", v: R.hand }); drawMem(); }
@@ -1374,7 +1384,6 @@ function loadYT() {
         return YTP;
     YTP = new Promise((ok, no) => {
         const prev = window.onYouTubeIframeAPIReady;
-        // @ts-ignore -- TODO: type
         window.onYouTubeIframeAPIReady = () => { try {
             prev && prev();
         }
@@ -1437,7 +1446,6 @@ function stopMedia(b) { R.eqNA = ""; clearInterval(R.tm); try {
 }
 catch (e) { } R.yt = null; R.cur = null; R.pl = false; $("#mx").innerHTML = ""; drawMem(); paintMsgs(); if (b && canCtl())
     bc({ t: "stop" }); }
-// @ts-ignore -- TODO: type
 function searchBusy(on) { R.searching = on; const b = document.querySelector("#sb .mg"), i = $("#q"); if (b) {
     b.disabled = on;
     b.style.opacity = on ? ".45" : "";
@@ -1665,7 +1673,6 @@ function resDlg(items) {
         x(); };
     m.querySelectorAll(".rsi").forEach(el => {
         const u = items[+el.dataset.i].th;
-        // @ts-ignore -- TODO: type
         if (u && /^https:\/\//.test(u)) {
             const im = new Image();
             im.onload = () => { el.textContent = ""; el.style.backgroundImage = "url('" + u.replace(/'/g, "%27") + "')"; };
@@ -1683,13 +1690,19 @@ function h5(el) { return { el, playVideo() { el.play().catch(() => { }); }, paus
         el.load();
     }
     catch (e) { } } }; }
+/* توقف خودکارِ پخش‌کننده‌ی فرستنده (پایین بردن پنجره) نباید پخش بقیه را متوقف کند */
+function plNow() { return R.pl || R.ap ? 1 : 0; }
+function posNow() { return R.ap ? R.ap.t + (Date.now() - R.ap.at) / 1000 : (R.yt && R.yt.getCurrentTime ? R.yt.getCurrentTime() : 0); }
 function mstate(s) {
     if (!R)
         return;
     R.pl = s == 1;
     const b = $("#ppb");
     if (b)
-        b.textContent = R.pl ? "❚❚" : "▶"; /* توقف خودکار (مثلاً پایین بردن برنامه) برای بقیه فرستاده نمی‌شود؛ توقف عمدی از pp() فرستاده می‌شود */
+        b.textContent = R.pl ? "❚❚" : "▶";
+    const a = $("#ppa");
+    if (a)
+        a.textContent = R.pl ? "❚❚" : "▶"; /* توقف خودکار (مثلاً پایین بردن برنامه) برای بقیه فرستاده نمی‌شود؛ توقف عمدی از pp() فرستاده می‌شود */
     if (s == 2) {
         if (R.rem)
             R.ap = null;
@@ -1737,7 +1750,7 @@ async function play(id, k, t0, u, by) {
     mk();
     R.cur = { id: id || "", k, u: u || "", by: by || "" };
     const c = canCtl() ? `<button ${k == "f" ? "" : 'class="pp" '}onclick="closeMedia()">${k == "f" ? "بستن" : "✕"}</button>` : "";
-    $("#mx").innerHTML = k == "f" ? `<div id="fw"><div id="ytp"></div><div class="ov"><button id="fsb" onclick="fs()">تمام صفحه</button><button id="lnd" onclick="land()">افقی</button>${c}${canCtl() ? '<button onclick="pp()">توقف/پخش همه</button>' : ""}${RY.eqBtn(k)}</div></div>`
+    $("#mx").innerHTML = k == "f" ? `<div id="fw"><div id="ytp"></div><div class="ov"><button id="fsb" onclick="fs()">تمام صفحه</button><button id="lnd" onclick="land()">افقی</button>${c}${canCtl() ? '<button id="ppa" aria-label="توقف/پخش همه" style="color:#b5b5b5;min-width:34px" onclick="pp()">' + (R.pl ? "❚❚" : "▶") + '</button>' : ""}${RY.eqBtn(k)}</div></div>`
         : `<div id="mp"><div id="ytm"><div id="ytp"></div></div><button class="pp" id="ppb" onclick="pp()">▶</button><input type="range" id="sk" min="0" max="100" step="0.1" value="0" oninput="R.drag=1" onchange="seek(this.value)">${c}${RY.eqBtn(k)}</div>`;
     drawMem();
     paintMsgs();
@@ -1808,7 +1821,6 @@ async function play(id, k, t0, u, by) {
                         mediaErr(c);
                     }
                 } };
-            // @ts-ignore -- TODO: type
             if (alt)
                 cfg.host = "https://www.youtube-nocookie.com";
             else
@@ -2044,12 +2056,12 @@ function thumb() {
 }
 function sendState(to) { if (!R || !R.lk)
     return; if (R.cur && R.yt)
-    bc({ t: "media", id: R.cur.id, k: R.cur.k, u: R.cur.u || "", by: R.cur.by, t0: R.yt.getCurrentTime ? R.yt.getCurrentTime() : 0, pl: R.pl ? 1 : 0 }, to); bc({ t: "pq", q: R.pq }, to); bc({ t: "life", v: R.life }, to); bc({ t: "mem", v: R.mem }, to); RY.eqSnap(to); bc({ t: "chatoff", v: R.chatOff }, to); if (R.q)
+    bc({ t: "media", id: R.cur.id, k: R.cur.k, u: R.cur.u || "", by: R.cur.by, t0: posNow(), pl: plNow() }, to); bc({ t: "pq", q: R.pq }, to); bc({ t: "life", v: R.life }, to); bc({ t: "mem", v: R.mem }, to); RY.eqSnap(to); bc({ t: "chatoff", v: R.chatOff }, to); if (R.q)
     bc({ t: "q", q: R.q }, to); }
 setInterval(() => { if (!R || !R.lk || !R.cur || !R.yt)
     return; if (Date.now() - (R.lastPs || 0) < 4500)
     return; try {
-    bc({ t: "media", id: R.cur.id, k: R.cur.k, u: R.cur.u || "", by: R.cur.by, t0: R.yt.getCurrentTime ? R.yt.getCurrentTime() : 0, pl: R.pl ? 1 : 0, ps: 1 });
+    bc({ t: "media", id: R.cur.id, k: R.cur.k, u: R.cur.u || "", by: R.cur.by, t0: posNow(), pl: plNow(), ps: 1 });
 }
 catch (e) { } }, 5000 + Math.floor(Math.random() * 1000));
 function needSched() { [1200, 4500].forEach(ms => setTimeout(() => { if (R && R.lk && !(R.cur && R.yt))
@@ -2058,7 +2070,6 @@ function bc(m, to) { if (!to && R && !R.pl && (m.t == "msync" || (m.t == "media"
     return; if (R && R.lk)
     R.lk.localParticipant.publishData(new TextEncoder().encode(JSON.stringify(m)), to ? { reliable: true, destinationIdentities: [to] } : { reliable: true }); }
 let LKP = null;
-// @ts-ignore -- TODO: type
 function loadLK() { return LKP || (LKP = new Promise((ok, no) => { if (window.LivekitClient)
     return ok(); const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/livekit-client@2.5.0/dist/livekit-client.umd.min.js"; s.onload = ok; s.onerror = () => { s.remove(); LKP = null; no(new Error("LiveKit")); }; document.head.append(s); })); }
 const mdOf = p => { try {
@@ -2805,11 +2816,9 @@ async function probeLink(s) {
     }
     if (U.href.length > 500)
         return { ok: 0, msg: "لینک خیلی طولانی است" };
-    // @ts-ignore -- TODO: type
     const r = await mediaProbe(U.href);
     if (!r.ok)
         return r;
-    // @ts-ignore -- TODO: type
     return { ok: 1, u: U.href, k: r.k, title: fname(U) || h };
 }
 let LKT = 0, LKR = null;
@@ -2898,7 +2907,6 @@ function mafiaTheme() { try {
 }
 catch (e) { } }
 //I18N-CORE-START
-// @ts-ignore -- TODO: type
 const NRM = s => String(s).replace(/[\u200c\u200e\u200f]/g, "").replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\s+/g, " ").trim();
 const DICT = new Map();
 [
@@ -3155,7 +3163,6 @@ function trStr(s) {
     const d = DICT.get(n);
     if (d)
         return d[L - 1];
-    // @ts-ignore -- TODO: type
     for (const p of PATS) {
         const m = n.match(p[0]);
         if (m)
@@ -3343,7 +3350,6 @@ function initTilt() {
     window.addEventListener("devicemotion", e => { if (!on())
         return; const a = e.accelerationIncludingGravity; if (a && a.x != null)
         motion(a.x, a.y, a.z); }, { passive: true });
-    // @ts-ignore -- TODO: type
     const ask = () => { if (asked)
         return; asked = 1; [window.DeviceOrientationEvent, window.DeviceMotionEvent].forEach(C => { try {
         if (C && typeof C.requestPermission == "function")
@@ -3593,7 +3599,6 @@ function pkPlay(slug) {
     document.body.append(d);
     PK.open = slug;
     d.querySelector(".pkp-x").onclick = () => pkClose();
-    // @ts-ignore -- TODO: type
     d.querySelector(".pkp-i").onclick = () => { const i = d.querySelector(".pkp-info"); i.hidden = !i.hidden; };
     d.querySelector(".pkp-r").onclick = () => pkMount(g);
     const o = d.querySelector(".pkp-o");
@@ -3609,7 +3614,6 @@ function pkMount(g) {
         return;
     const box = d.querySelector(".pkp-box");
     box.querySelectorAll("iframe").forEach(f => { f.src = "about:blank"; f.remove(); });
-    // @ts-ignore -- TODO: type
     d.classList.remove("ready", "slow");
     clearTimeout(PK.slowT);
     const f = document.createElement("iframe");
@@ -3621,7 +3625,6 @@ function pkMount(g) {
         d.classList.add("ready"); };
     box.append(f);
     f.src = g.embed;
-    // @ts-ignore -- TODO: type
     PK.slowT = setTimeout(() => { if (!d.classList.contains("ready"))
         d.classList.add("slow"); }, 12000);
 }
@@ -3667,7 +3670,6 @@ function pkRot() {
 }
 function pkClose() {
     const d = $("#pkp");
-    // @ts-ignore -- TODO: type
     if (d) {
         clearTimeout(PK.slowT);
         d.querySelectorAll("iframe").forEach(f => { f.src = "about:blank"; f.remove(); });
@@ -3808,13 +3810,11 @@ function ringBar() {
     b.querySelector(".ok").onclick = ringAccept;
     return b;
 }
-// @ts-ignore -- TODO: type
 function ringShow(c) {
     RING = c;
     const b = ringBar(), av = b.querySelector(".rb-av");
     av.textContent = "";
     av.style.backgroundImage = "";
-    // @ts-ignore -- TODO: type
     if (/^(https:|data:image\/)/.test(c.photo || ""))
         av.style.backgroundImage = `url("${String(c.photo).replace(/"/g, "%22")}")`;
     else
@@ -3908,7 +3908,6 @@ const RY = {
         /* اگر اسکریپت telegram.org بارگذاری نشده باشد، داده از خود آدرس خوانده می‌شود */
         return TGHASH;
     },
-    // @ts-ignore -- TODO: type
     async api(a, b) { const r = await fetch(this.API, { method: "POST", headers: { "Content-Type": "application/json", "apikey": CONFIG.SB_KEY }, body: JSON.stringify({ ...b, action: a, initData: this.tgData() }) }); let j = {}; try {
         j = await r.json();
     }
@@ -4056,8 +4055,7 @@ const RY = {
         o.innerHTML = (j.orders || []).map(x => `<div class="li"><span>${esc(x.tg_id)} · ${esc(x.amount)}</span><button onclick="RY.admConfirm('${esc(x.id)}')">تأیید پرداخت</button></div>`).join("") || '<div class="sub">—</div>';
         l.innerHTML = (j.log || []).map(x => `<div class="sub">${esc(new Date(x.at).toLocaleString(LOC()))} · ${esc(x.action)} · ${esc(x.target_tg ?? "")}</div>`).join("") || '<div class="sub">—</div>';
     },
-    // @ts-ignore -- TODO: type
-    nd(v) { return String(v || "").replace(/[۰-۹]/g, c => c.charCodeAt(0) - 1776).replace(/[٠-٩]/g, c => c.charCodeAt(0) - 1632).replace(/\D/g, ""); },
+    nd(v) { return String(v || "").replace(/[۰-۹]/g, c => c.charCodeAt(0) - 1776).replace(/[٠-٩]/g, c => (c.charCodeAt(0) - 1632)).replace(/\D/g, ""); },
     async admFind() {
         const tg = this.nd($("#ryT").value);
         if (!tg)
@@ -4157,7 +4155,7 @@ const RY = {
     syncTick(y) {
         this.syncN = (this.syncN + 1) % 8;
         if (this.syncN == 0 && R.cur && R.cur.by == S.id && canCtl())
-            bc({ t: "msync", id: R.cur.id, u: R.cur.u || "", pos: y.getCurrentTime(), pl: R.pl ? 1 : 0 });
+            bc({ t: "msync", id: R.cur.id, u: R.cur.u || "", pos: posNow(), pl: plNow() });
         if (this.syncN == 4)
             this.eqApply();
     },
@@ -4391,9 +4389,7 @@ function pfOpen(id) {
         rg.value = v;
         pct.textContent = v + "%";
         rg.oninput = () => { pct.textContent = VOLX.set(id, rg.value) + "%"; };
-        // @ts-ignore -- TODO: type
         o.querySelector(".pfs").onclick = e => { e.stopPropagation(); vb.hidden = !vb.hidden; };
-        // @ts-ignore -- TODO: type
         o.querySelector(".pfx").onclick = e => { e.stopPropagation(); vb.hidden = true; };
     }
     o.onclick = e => { if (e.target.closest(".pfs,.pfv"))
@@ -4420,7 +4416,6 @@ setTimeout(() => loadLK().catch(() => { }), 800);
         localStorage.setItem("vcx", JSON.stringify(CX));
     }
     catch (e) { } };
-    // @ts-ignore -- TODO: type
     const weak = () => RM.matches || CX.low === 1 || (CX.low === undefined && ((navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 4) <= 2));
     const isC = () => H.dataset.th == "cosmos";
     const rnd = (a, b) => a + Math.random() * (b - a);
@@ -4431,7 +4426,6 @@ setTimeout(() => loadLK().catch(() => { }), 800);
     let bg, fx, tm, busy = 0, intro = 0, last = -1, AC;
     function mk() { if (bg)
         return; bg = document.createElement("div"); bg.id = "cosmos"; bg.innerHTML = '<i class="neb n1"></i><i class="neb n2"></i><i class="neb n3"></i><i class="dust"></i><i class="st"></i><i class="st s2"></i><i class="pl"></i><i class="mn"></i>'; document.body.prepend(bg); fx = document.createElement("div"); fx.id = "cfx"; document.body.append(fx); }
-    // @ts-ignore -- TODO: type
     function snd(k) { if (!CX.snd || (typeof R != "undefined" && R))
         return; try {
         AC = AC || new (window.AudioContext || window.webkitAudioContext)();
@@ -4468,7 +4462,6 @@ setTimeout(() => loadLK().catch(() => { }), 800);
             const h = document.createElement("div");
             h.className = "cholo";
             h.innerHTML = '<span class="cholo-kicker"><i></i> پیام دریافتی · ROYAL NETWORK</span><b>ROYAL</b><span class="cholo-text">' + MSG[m] + '</span><span class="cholo-foot">SECURE TRANSMISSION <i>✦</i></span>';
-            // @ts-ignore -- TODO: type
             e.append(h);
             h.animate({ opacity: [0, 0, 1, 1, 0, 0], transform: ["translate(-50%,-5px)", "translate(-50%,-5px)", "translate(-50%,0)", "translate(-50%,0)", "translate(-50%,4px)", "translate(-50%,4px)"] }, { duration: d, offsets: [0, .28, .36, .68, .76, 1] });
             setTimeout(() => snd("msg"), d * .36);
@@ -4485,7 +4478,6 @@ setTimeout(() => loadLK().catch(() => { }), 800);
     } }
     function alien(cb) { const m = Math.random() < .5, e = add("cal", ALN + (m ? "<em>" + ALM[Math.random() * 3 | 0] + "</em>" : "")); const a = e.animate({ transform: ["translateX(70px) rotate(8deg)", "translateX(0) rotate(-4deg)", "translateX(0) rotate(-4deg)", "translateX(70px) rotate(8deg)"], offset: [0, .2, .8, 1] }, { duration: 3400, easing: "ease-in-out" }); fin(e, a, cb); }
     function planet(cb) { const p = bg.querySelector(".pl"); p.classList.add("pu"); setTimeout(() => { p.classList.remove("pu"); cb(); }, 2700); }
-    // @ts-ignore -- TODO: type
     function signal(cb) { const e = add("csg", "سیگنال ناشناخته دریافت شد"); snd("msg"); const a = e.animate({ opacity: [0, 1, 1, 0] }, { duration: 3200, offsets: [0, .12, .8, 1] }); fin(e, a, cb); }
     function flash(cb) { const e = add("cfl", "", "left:" + rnd(10, 85) + "vw;top:" + rnd(6, 50) + "vh"); const a = e.animate({ opacity: [0, .8, 0], transform: ["scale(.2)", "scale(1)", "scale(1.6)"] }, { duration: 1300 }); fin(e, a, cb); }
     function wave() { if (weak())
@@ -4568,13 +4560,11 @@ setTimeout(() => loadLK().catch(() => { }), 800);
                 setTimeout(() => alien(() => { busy = 0; }), 700);
             }
         } };
-    // @ts-ignore -- TODO: type
     window.cosT = function (k) { if (k == "snd")
         CX.snd = CX.snd ? 0 : 1;
     else
         CX.low = weak() ? 0 : 1; sv(); H.classList.toggle("cl", weak()); const w = document.getElementById("thw"); if (w && typeof thHtml == "function")
         w.innerHTML = thHtml(); };
-    // @ts-ignore -- TODO: type
     window.cosUI = function () { const r = (l, on, k) => `<div class="li"><span>${l}</span><div class="tg ${on ? "on" : ""}" onclick="cosT('${k}')"></div></div>`; return `<div style="margin-top:10px">${r("صداهای فضایی", CX.snd, "snd")}${r("حالت کم‌مصرف", weak(), "low")}</div>`; };
     apply();
 })();
