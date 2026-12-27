@@ -2376,4 +2376,19 @@ window.cosUI=function(){const r=(l,on,k)=>`<div class="li"><span>${l}</span><div
 apply();
 })();
 </script>
+ <script>
+/* اصلاح پس‌زمینه */
+const _ms=mstate;
+mstate=function(s){
+ if(document.hidden&&R&&(s==1||s==2)){const r=R.rem;R.rem=1;_ms(s);R.rem=r}else _ms(s);
+};
+const _ll=loadLK;
+loadLK=function(){return _ll().then(()=>{
+ const K=window.LivekitClient;
+ if(K._p)return;
+ window.LivekitClient={...K,_p:1,Room:class extends K.Room{
+  constructor(o){super({...o,disconnectOnPageLeave:false})}
+ }};
+})};
+ </script>
 </body></html>
