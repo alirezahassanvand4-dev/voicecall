@@ -921,6 +921,13 @@ const CK='<svg viewBox="0 0 12 12"><path d="M2.5 6.5l2.4 2.4 4.6-5"/></svg>';
 const colOf=s=>COL[[...s].reduce((a,c)=>a+c.charCodeAt(0),0)%COL.length];
 let R=null;
 async function enterRoom(o){
+ /* دو اکانت تلگرام روی یک گوشی نباید شناسه‌ی مشترک داشته باشند */
+ if(TGID&&!o.priv){
+  if(!S.firstTg)S.firstTg=TGID;
+  const base=S.id.split("_")[0];
+  S.id=S.firstTg===TGID?base:base+"_"+TGID;
+  save();syncProfile();
+ }
  R={...o,M:new Map(),mic:false,hand:false,chatOff:false,mem:false,ns:true,hp:false,cam:false,cur:null,yt:null,msgs:[],msgSending:false,kind:"",lk:null,tr:null,life:7000,pq:[],reply:null,mt:0};
  R.M.set(S.id,{id:S.id,name:S.name,photo:S.photo,role:o.role,hand:false,muted:true,me:1,q:"unknown"});
  if(!o.priv){log((o.role=="owner"?"ایجاد":"ورود به")+" اتاق "+o.id);S.rooms.history=[{id:o.id,name:"اتاق "+o.id,date:new Date().toLocaleString(LOC()),ts:Date.now()},...S.rooms.history.filter(x=>x.id!=o.id)].slice(0,20);save()}
@@ -1208,15 +1215,18 @@ function resDlg(items){
  m.querySelectorAll("button[data-k]").forEach(b=>b.onclick=()=>{const it=items[+b.dataset.i];x();it.src=="ap"?playAparat(it.id,b.dataset.k):playPick(it.id,b.dataset.k)});
 }
 function h5(el){return{el,playVideo(){el.play().catch(()=>{})},pauseVideo(){el.pause()},seekTo(t){try{el.currentTime=t}catch(e){}},getCurrentTime(){return el.currentTime||0},getDuration(){return isFinite(el.duration)?el.duration:0},setPlaybackQuality(){},destroy(){el.onplay=el.onpause=el.onended=el.onerror=null;try{el.pause();el.removeAttribute("src");el.load()}catch(e){}}}}
-function mstate(s){if(!R)return;R.pl=s==1;const b=$("#ppb");if(b)b.textContent=R.pl?"❚❚":"▶";if((s==1||s==2)&&canCtl()&&!R.rem)bc({t:"ctl",a:s==1?"play":"pause"});if(s==0)onEnded()}
+function mstate(s){if(!R)return;R.pl=s==1;const b=$("#ppb");if(b)b.textContent=R.pl?"❚❚":"▶";/* توقف خودکار (مثلاً پایین بردن برنامه) برای بقیه فرستاده نمی‌شود؛ توقف عمدی از pp() فرستاده می‌شود */
+ if(s==2){if(R.rem)R.ap=null;else if(!R.up&&R.yt&&R.yt.getCurrentTime)R.ap={t:R.yt.getCurrentTime(),at:Date.now()}}
+ if(s==1){R.up=0;if(R.ap&&R.yt){R.yt.seekTo(R.ap.t+(Date.now()-R.ap.at)/1000,true);R.ap=null}}
+ if(s==1&&canCtl()&&!R.rem)bc({t:"ctl",a:s==1?"play":"pause"});if(s==0)onEnded()}
 function onEnded(){if(R&&R.cur&&R.cur.by==S.id&&R.pq.length)nextQ()}
 let LASTRES=null;
 function mediaErr(c){if(!R||!R.cur)return;const fid=R.cur.id,emb=(c==101||c==150);toast(emb?"صاحب این ویدیو اجازه‌ی پخش در اپ را نداده؛ نتیجه‌ی دیگری را انتخاب کنید":"این رسانه قابل پخش نیست"+(c?" (کد "+c+")":"")+" · v8");const mine=R.cur.by==S.id;stopMedia();if(mine){if(R.pq.length)nextQ();else bc({t:"stop"})}if(emb&&mine&&LASTRES&&!R.pq.length){const rest=LASTRES.filter(x=>x.id!=fid);if(rest.length)setTimeout(()=>resDlg(rest),500)}}
 async function play(id,k,t0,u,by){
  if(!R)return;if(!u){await loadYT();if(!R)return}
- stopMedia();R.kind=k;mk();R.cur={id:id||"",k,u:u||"",by:by||""};
+ stopMedia();R.ap=null;R.up=0;R.kind=k;mk();R.cur={id:id||"",k,u:u||"",by:by||""};
  const c=canCtl()?`<button ${k=="f"?"":'class="pp" '}onclick="closeMedia()">${k=="f"?"بستن":"✕"}</button>`:"";
- $("#mx").innerHTML=k=="f"?`<div id="fw"><div id="ytp"></div><div class="ov"><button id="fsb" onclick="fs()">تمام صفحه</button><button id="lnd" onclick="land()">افقی</button>${c}${RY.eqBtn(k)}</div></div>`
+ $("#mx").innerHTML=k=="f"?`<div id="fw"><div id="ytp"></div><div class="ov"><button id="fsb" onclick="fs()">تمام صفحه</button><button id="lnd" onclick="land()">افقی</button>${c}${canCtl()?'<button onclick="pp()">توقف/پخش همه</button>':""}${RY.eqBtn(k)}</div></div>`
  :`<div id="mp"><div id="ytm"><div id="ytp"></div></div><button class="pp" id="ppb" onclick="pp()">▶</button><input type="range" id="sk" min="0" max="100" step="0.1" value="0" oninput="R.drag=1" onchange="seek(this.value)">${c}${RY.eqBtn(k)}</div>`;
  drawMem();paintMsgs();
  if(u){
@@ -1245,8 +1255,8 @@ async function play(id,k,t0,u,by){
 function tick(){const y=R&&R.yt;if(!y||!y.getCurrentTime)return;RY.syncTick(y);const s=$("#sk"),d=y.getDuration(),t=y.getCurrentTime();if(s&&d&&!R.drag)s.value=t/d*100;if(R.pl&&canCtl()&&!R.rem){if(R.lt!=null&&Math.abs(t-R.lt-0.5)>2)bc({t:"ctl",a:"seek",v:t});R.lt=t}else R.lt=null}
 function rem(){R.rem=1;clearTimeout(R.rt);R.rt=setTimeout(()=>R.rem=0,2500)}
 function seek(v){const d=R.yt&&R.yt.getDuration();R.drag=0;if(!d)return;const t=v/100*d;R.yt.seekTo(t,true);if(canCtl())bc({t:"ctl",a:"seek",v:t})}
-function pp(){if(!R.yt)return;const w=!R.pl;w?R.yt.playVideo():R.yt.pauseVideo();if(canCtl())bc({t:"ctl",a:w?"play":"pause"})}
-function ctl(d){const y=R.yt;if(!y)return;rem();if(d.a=="play")y.playVideo();else if(d.a=="pause")y.pauseVideo();else if(d.a=="seek")y.seekTo(d.v,true)}
+function pp(){if(!R.yt)return;R.up=R.pl?1:0;R.ap=null;const w=!R.pl;w?R.yt.playVideo():R.yt.pauseVideo();if(canCtl())bc({t:"ctl",a:w?"play":"pause"})}
+function ctl(d){const y=R.yt;if(!y)return;rem();R.ap=null;if(d.a=="play")y.playVideo();else if(d.a=="pause")y.pauseVideo();else if(d.a=="seek")y.seekTo(d.v,true)}
 function fs(){const w=$("#fw");if(!w)return;const on=w.classList.toggle("fsx");$("#fsb").textContent=on?"بازگشت":"تمام صفحه";if(on){R.nat=0;try{const q=(w.requestFullscreen||w.webkitRequestFullscreen).call(w);if(q&&q.then)q.then(()=>R.nat=1).catch(()=>{})}catch(e){}}else{w.classList.remove("land");$("#lnd").textContent="افقی";try{screen.orientation.unlock()}catch(e){}if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}}
 function land(){const w=$("#fw");if(!w||!w.classList.contains("fsx"))return;const b=$("#lnd");if(b.textContent=="افقی"){b.textContent="عمودی";const so=screen.orientation;if(so&&so.lock&&document.fullscreenElement)so.lock("landscape").catch(()=>w.classList.add("land"));else w.classList.add("land")}else{b.textContent="افقی";w.classList.remove("land");try{screen.orientation.unlock()}catch(e){}}}
 document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&R&&R.nat){R.nat=0;const w=$("#fw");if(w){w.classList.remove("fsx","land");$("#fsb").textContent="تمام صفحه";$("#lnd").textContent="افقی"}}});
@@ -1318,7 +1328,7 @@ function thumb(){return new Promise(ok=>{
 function sendState(to){if(!R||!R.lk)return;if(R.cur&&R.yt)bc({t:"media",id:R.cur.id,k:R.cur.k,u:R.cur.u||"",by:R.cur.by,t0:R.yt.getCurrentTime?R.yt.getCurrentTime():0,pl:R.pl?1:0},to);bc({t:"pq",q:R.pq},to);bc({t:"life",v:R.life},to);bc({t:"mem",v:R.mem},to);RY.eqSnap(to);bc({t:"chatoff",v:R.chatOff},to);if(R.q)bc({t:"q",q:R.q},to)}
 setInterval(()=>{if(!R||!R.lk||!R.cur||!R.yt)return;if(Date.now()-(R.lastPs||0)<4500)return;try{bc({t:"media",id:R.cur.id,k:R.cur.k,u:R.cur.u||"",by:R.cur.by,t0:R.yt.getCurrentTime?R.yt.getCurrentTime():0,pl:R.pl?1:0,ps:1})}catch(e){}},5000+Math.floor(Math.random()*1000));
 function needSched(){[1200,4500].forEach(ms=>setTimeout(()=>{if(R&&R.lk&&!(R.cur&&R.yt))bc({t:"need"})},ms))}
-function bc(m,to){if(R&&R.lk)R.lk.localParticipant.publishData(new TextEncoder().encode(JSON.stringify(m)),to?{reliable:true,destinationIdentities:[to]}:{reliable:true})}
+function bc(m,to){if(!to&&R&&!R.pl&&(m.t=="msync"||(m.t=="media"&&m.ps)))return;if(R&&R.lk)R.lk.localParticipant.publishData(new TextEncoder().encode(JSON.stringify(m)),to?{reliable:true,destinationIdentities:[to]}:{reliable:true})}
 function loadLK(){return new Promise((ok,no)=>{if(window.LivekitClient)return ok();const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/livekit-client@2.5.0/dist/livekit-client.umd.min.js";s.onload=ok;s.onerror=no;document.head.append(s)})}
 const mdOf=p=>{try{return JSON.parse(p.metadata||"{}")}catch(e){return{}}};
 async function connectLK(){
@@ -1326,7 +1336,7 @@ async function connectLK(){
   if(R.lk){try{R.lk.disconnect()}catch(e){}R.lk=null}R.lkMicEnabled=false;
   await loadLK();const L=window.LivekitClient;
   let t;try{t=await RY.api("token",{room:R.id,name:S.name,identity:S.id,host:!!R.host})}catch(e){RY.fail(e);return}if(!R)return;if(!t.token)throw new Error("توکن خالی");R.role=t.role||"member";{const m0=me();if(m0)m0.role=R.role}R.hosting=!!t.hosting;RY.beatStart();drawMem();
-  const room=new L.Room({adaptiveStream:true,dynacast:true,audioCaptureDefaults:{noiseSuppression:true,echoCancellation:true}});
+  const room=new L.Room({disconnectOnPageLeave:false,adaptiveStream:true,dynacast:true,audioCaptureDefaults:{noiseSuppression:true,echoCancellation:true}});
   const add=p=>{const o=R.M.get(p.identity)||{};R.M.set(p.identity,{...o,id:p.identity,name:p.name||o.name||p.identity,photo:o.photo||"",role:mdOf(p).role||o.role||"member",hand:o.hand||false,muted:!p.isMicrophoneEnabled,q:p.connectionQuality||o.q||"unknown"});wantProf(p.identity);drawMem()};
   room.on(L.RoomEvent.ParticipantConnected,p=>{add(p);bc({t:"prof",p:R.thumb},p.identity);if(isAdm()){sendState(p.identity);setTimeout(()=>{if(R&&R.lk&&R.M.has(p.identity))sendState(p.identity)},2500)}});
   room.on(L.RoomEvent.ParticipantDisconnected,p=>{R.M.delete(p.identity);untile(p.identity);drawMem()});
@@ -1694,6 +1704,7 @@ const DICT=new Map();
 ["ابتدا دوربین را ببندید","Close the camera first","Schließe zuerst die Kamera","أغلق الكاميرا أولاً","先にカメラを閉じてください"],
 ["نتیجه‌ای پیدا نشد؛ لینک یوتیوب را امتحان کنید","No results found; try a YouTube link","Keine Ergebnisse; versuche einen YouTube-Link","لم يتم العثور على نتائج؛ جرّب رابط يوتيوب","見つかりません。YouTubeのリンクをお試しください"],
 ["این رسانه قابل پخش نیست","This media can't be played","Dieses Medium kann nicht abgespielt werden","لا يمكن تشغيل هذه الوسائط","このメディアは再生できません"],
+["توقف/پخش همه","Pause/play for all","Pause/Start für alle","إيقاف/تشغيل للجميع","全員の一時停止/再生"],
 ["تمام صفحه","Fullscreen","Vollbild","ملء الشاشة","全画面"],
 ["افقی","Landscape","Querformat","أفقي","横向き"],
 ["بازگشت","Back","Zurück","رجوع","戻る"],
@@ -2240,7 +2251,7 @@ const RY={
   if(this.syncN==0&&R.cur&&R.cur.by==S.id&&canCtl())bc({t:"msync",id:R.cur.id,u:R.cur.u||"",pos:y.getCurrentTime(),pl:R.pl?1:0});
   if(this.syncN==4)this.eqApply()},
  syncRecv(d){const y=R&&R.yt;if(!y||!R.cur||R.cur.by==S.id)return;if((d.id||"")!=(R.cur.id||"")||(d.u||"")!=(R.cur.u||""))return;
-  const pos=+d.pos;if(!(pos>=0))return;rem();const cur=y.getCurrentTime?y.getCurrentTime():0;
+  const pos=+d.pos;if(!(pos>=0))return;rem();R.ap=null;const cur=y.getCurrentTime?y.getCurrentTime():0;
   if(d.pl&&!R.pl)y.playVideo();else if(!d.pl&&R.pl)y.pauseVideo();
   if(Math.abs(cur-pos)>1.5)y.seekTo(pos,true)},
  snap(d){if(d.pl==null)return;let n=0;const iv=setInterval(()=>{if(!R||++n>25)return clearInterval(iv);const y=R.yt;
@@ -2376,19 +2387,4 @@ window.cosUI=function(){const r=(l,on,k)=>`<div class="li"><span>${l}</span><div
 apply();
 })();
 </script>
- <script>
-/* اصلاح پس‌زمینه */
-const _ms=mstate;
-mstate=function(s){
- if(document.hidden&&R&&(s==1||s==2)){const r=R.rem;R.rem=1;_ms(s);R.rem=r}else _ms(s);
-};
-const _ll=loadLK;
-loadLK=function(){return _ll().then(()=>{
- const K=window.LivekitClient;
- if(K._p)return;
- window.LivekitClient={...K,_p:1,Room:class extends K.Room{
-  constructor(o){super({...o,disconnectOnPageLeave:false})}
- }};
-})};
- </script>
 </body></html>
