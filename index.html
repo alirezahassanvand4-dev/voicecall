@@ -708,6 +708,8 @@ html[data-th=cosmos] body:has(#room:not([hidden])) #room{background:#04040fe0}
 .pfv[hidden]{display:none}
 .pfv input{flex:1;min-width:0}.pfp{min-width:46px;text-align:center;font-weight:700;font-size:14px}
 .pfx{flex:none;width:30px;height:30px;border-radius:50%;background:#ffffff20;color:#fff;font-size:20px;line-height:1;padding:0}
+.toast.plain{background:transparent!important;color:#fff!important;box-shadow:none!important;border:0!important;pointer-events:none}
+html[data-th="white"] .toast.plain{color:#000!important}
 </style></head><body><div id="app"><header id="hd"></header><main id="main"></main>
 <button class="fab" id="fab" onclick="askCreate()"><svg viewBox="0 0 24 24"><rect x="8.4" y="4.6" width="7.2" height="10.2" rx="3.6"/><path d="M5.2 11.6a6.8 6.8 0 0 0 13.6 0M12 18.4v2.8M9.2 21.2h5.6"/><path d="M19.4 2.4v4.4M17.2 4.6h4.4"/></svg>ایجاد اتاق</button>
 <nav id="nav"></nav></div><div id="room" hidden></div><section id="gnFrame" class="gn-frame"><div class="gn-framebar"><b>مافیا رویال</b><button onclick="closeMafia()" aria-label="بستن">×</button></div><iframe id="gnGameFrame" title="مافیا رویال" allow="microphone; camera; autoplay; fullscreen; clipboard-write; clipboard-read" allowfullscreen></iframe></section>
@@ -1168,6 +1170,12 @@ async function setLKMicOnce(room, on) {
             await lp.setMicrophoneEnabled(true, { noiseSuppression: R.ns, echoCancellation: !R.hp, autoGainControl: false });
         }
         R.lkMicEnabled = !!on;
+        if (on) {
+            if (R.stream) {
+                R.stream.getTracks().forEach(t => t.stop());
+                R.stream = null;
+            }
+        }
     })();
     try {
         return await R.lkMicPromise;
@@ -1194,6 +1202,10 @@ function micMsg(e) {
         return "میکروفون در اختیار برنامه دیگری است";
     return "دسترسی به میکروفون ممکن نشد";
 }
+let MICNOTE = 0;
+/* پیام ساده بدون نوار، فقط یک بار */
+function micNote() { if (MICNOTE)
+    return; MICNOTE = 1; const e = document.createElement("div"); e.className = "toast plain"; e.textContent = "در حال فعال‌سازی میکروفون…"; document.body.append(e); setTimeout(() => e.remove(), 1500); }
 async function mic(on) {
     on = on === undefined ? !R.mic : on;
     if (on && R.blocked)
@@ -1204,7 +1216,7 @@ async function mic(on) {
     if (on && !R.lkMicEnabled) {
         $("#bm").classList.add("on");
         $("#bm").classList.remove("off");
-        toast("در حال فعال‌سازی میکروفون…");
+        micNote();
     }
     try {
         if (on && !R.lkMicEnabled && await micState() == "denied") {
@@ -1218,14 +1230,31 @@ async function mic(on) {
                 await setLKMicOnce(R.lk, on);
         }
         else if (CONFIG.LIVEKIT_URL) {
-            // Store intent while connecting; connectLK performs the single initial permission request.
+            // Store intent first, then ask for permission right on the tap; released once LiveKit has published.
             R.mic = on;
             me().muted = !on;
             $("#bm").classList.toggle("on", on);
             $("#bm").classList.toggle("off", !on);
             drawMem();
-            if (on)
-                toast("میکروفون پس از اتصال صدا فعال می‌شود");
+            if (on && (!R.stream || R.stream.getAudioTracks().every(t => t.readyState === "ended"))) {
+                try {
+                    R.stream = await navigator.mediaDevices.getUserMedia({ audio: { noiseSuppression: R.ns, echoCancellation: !R.hp, autoGainControl: false } });
+                }
+                catch (e) {
+                    if (R) {
+                        R.mic = false;
+                        me().muted = true;
+                        drawMem();
+                    }
+                    throw e;
+                }
+                if (R && R.lkMicEnabled) {
+                    if (R.stream) {
+                        R.stream.getTracks().forEach(t => t.stop());
+                        R.stream = null;
+                    }
+                }
+            }
             return;
         }
         else if (on) {
