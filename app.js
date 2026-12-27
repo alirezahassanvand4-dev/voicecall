@@ -626,19 +626,28 @@ async function sendMsg() {
         return toast("چت غیرفعال است");
     if (!roomState.lk || !roomState.lk.localParticipant || typeof roomState.lk.localParticipant.publishData !== "function")
         return toast("اتصال LiveKit هنوز آماده نیست؛ پیام را دوباره بفرستید");
-    const replyAtSend = roomState.reply, rp = replyAtSend ? { n: replyAtSend.n, v: replyAtSend.v } : null, mid = rid();
+    const replyAtSend = roomState.reply, rp = replyAtSend ? { n: replyAtSend.n, v: replyAtSend.v } : null, mid = roomState.retry && roomState.retry.v === v ? roomState.retry.mid : rid();
     roomState.msgSending = true;
     const b = $("#cbtn");
     if (b)
         b.disabled = true;
     try {
         const payload = { t: "chat", n: S.name, v, i: mid, r: rp };
-        await roomState.lk.localParticipant.publishData(new TextEncoder().encode(JSON.stringify(payload)), { reliable: true });
+        /* اگر ارسال هیچ‌وقت جواب ندهد، دکمه قفل نماند */
+        await new Promise((ok, no) => { const tm = setTimeout(() => no(new Error("timeout")), 8000); roomState.lk.localParticipant.publishData(new TextEncoder().encode(JSON.stringify(payload)), { reliable: true }).then((x) => { clearTimeout(tm); ok(x); }, (e) => { clearTimeout(tm); no(e); }); });
         if (R !== roomState)
             return;
+        roomState.retry = null;
         addMsg(S.name, v, S.id, mid, rp);
-        if (input && input.value.trim() === v)
+        if (input && input.value.trim() === v) {
+            /* کیبورد اندروید متنِ در حال تایپ را دوباره برمی‌گرداند؛ اول ترکیب را می‌بندیم */
+            const focused = document.activeElement === input;
+            if (focused)
+                input.blur();
             input.value = "";
+            if (focused)
+                input.focus();
+        }
         if (roomState.reply === replyAtSend)
             roomState.reply = null;
         cbi();
@@ -647,6 +656,7 @@ async function sendMsg() {
             input.focus();
     }
     catch (e) {
+        roomState.retry = { v, mid };
         if (R === roomState)
             toast("ارسال پیام انجام نشد؛ متن باقی ماند تا دوباره تلاش کنید");
     }
