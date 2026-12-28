@@ -725,7 +725,16 @@ html[data-th="white"] .toast.plain{color:#000!important}
 #sb .li{margin-bottom:8px!important}
 #sb .top,#sb .li{-webkit-tap-highlight-color:transparent;user-select:none;outline:none}
 
-/* دکمه‌های افقی */
-.dlg:has(.tgx) .row{flex-direction:row!important;flex-wrap:nowrap!important;border-top:1px solid rgba(128,128,128,.18)}
-.dlg:has(.tgx) .btn{flex:1 1 0!important;width:auto!important;min-width:0!important;border-top:0!important;text-align:center!important;padding:14px 4px!important;font-size:13px!important;white-space:nowrap}
+/* ROYAL compact Telegram-style dialogs: short centered rows, never a bottom sheet */
+.mask:has(.tgx){position:fixed!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:18px!important;z-index:100000!important}
+.dlg:has(.tgx){width:min( calc(100vw - 44px), 330px )!important;max-width:330px!important;max-height:min(78dvh,560px)!important;margin:0 auto!important;padding:12px 10px 10px!important;border-radius:22px!important;overflow-y:auto!important;}
+.dlg:has(.tgx)>p.tgx{margin:0!important;padding:2px 8px 10px!important;text-align:center!important;font-size:14px!important;line-height:1.5!important;font-weight:700!important}
+.dlg:has(.tgx)>.royal-dialog-hint{display:none!important}
+.dlg:has(.tgx)>.row{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;gap:7px!important;margin:0!important;padding:0!important;border:0!important}
+.dlg:has(.tgx)>.row>.btn{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;width:100%!important;min-width:0!important;min-height:43px!important;height:43px!important;margin:0!important;padding:8px 12px!important;border:1px solid rgba(255,255,255,.07)!important;border-radius:999px!important;background:#242426!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.035)!important;text-align:center!important;font-size:12px!important;line-height:1.35!important;font-weight:600!important;white-space:normal!important;color:var(--t)!important}
+.dlg:has(.tgx)>.row>.btn.r{color:#ff737d!important;background:#292124!important;border-color:#ff737d22!important}
+.dlg:has(.tgx)>.row>.btn:active{transform:scale(.985);background:#303034!important}
+.dlg:has(.tgx)>.row>.btn:last-child{border-bottom:1px solid rgba(255,255,255,.07)!important}
+.dlg:has(.royal-avatar-grid){width:min(calc(100vw - 32px),420px)!important;max-width:420px!important}
+@media(max-width:360px){.dlg:has(.tgx){width:calc(100vw - 36px)!important;padding:10px 8px 8px!important}.dlg:has(.tgx)>.row>.btn{min-height:41px!important;height:41px!important;font-size:12px!important}}
 .dlg:has(.tgx) .btn+.btn{border-inline-start:1px solid rgba(128,128,128,.18)!important}

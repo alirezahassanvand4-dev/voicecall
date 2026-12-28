@@ -4143,11 +4143,12 @@
     $("#sb").style.display = c || R.cur || R.q ? "flex" : "none";
   }
   function leave() {
-    if (isAdm()) dlg('<p class="tgx">خروج از اتاق</p><p class="royal-dialog-hint">مشخص کن اتاق چگونه بسته شود.</p>', [["بستن برای خودم", "g", () => exit()], ["بستن برای همه", "r", () => {
+    // Compact Telegram-style action rows, centered in the available viewport.
+    if (isAdm()) dlg('<p class="tgx royal-exit-title">خروج از اتاق</p>', [["بستن برای خودم", "g", () => exit()], ["بستن برای همه", "r", () => {
       bc({ t: "end" });
       exit();
     }], ["لغو", "g"]]);
-    else dlg('<p class="tgx">خروج از اتاق</p><p class="royal-dialog-hint">فقط از حساب خودت خارج می‌شوی و اتاق برای دیگران باز می‌ماند.</p>', [["بستن برای خودم", "r", () => exit()], ["لغو", "g"]]);
+    else dlg('<p class="tgx royal-exit-title">خروج از اتاق</p>', [["بستن برای خودم", "g", () => exit()], ["لغو", "g"]]);
   }
   function exit() {
     RY2.stop();
