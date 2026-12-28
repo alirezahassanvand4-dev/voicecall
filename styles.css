@@ -738,3 +738,47 @@ html[data-th="white"] .toast.plain{color:#000!important}
 .dlg:has(.royal-avatar-grid){width:min(calc(100vw - 32px),420px)!important;max-width:420px!important}
 @media(max-width:360px){.dlg:has(.tgx){width:calc(100vw - 36px)!important;padding:10px 8px 8px!important}.dlg:has(.tgx)>.row>.btn{min-height:41px!important;height:41px!important;font-size:12px!important}}
 .dlg:has(.tgx) .btn+.btn{border-inline-start:1px solid rgba(128,128,128,.18)!important}
+
+/* ===== ROYAL: رنگ پنجره‌های خروج ویسکال و ویرایش پروفایل (فقط رنگ) ===== */
+html .mask:has(.tgx){
+  --dx-bg:var(--s);--dx-text:var(--t);--dx-muted:#a0a0a8;--dx-edge:#ffffff12;
+  --dx-btn:#242426;--dx-btn-press:#303034;--dx-btn-edge:#ffffff12;--dx-cancel:#242426;
+  --dx-danger:#ff737d;--dx-danger-bg:#292124;--dx-danger-edge:#ff737d22;
+  --dx-sel:#39d8b0;--dx-on-sel:#061a15;--dx-img:#20202a;--dx-overlay:#000a;
+  --dx-shadow:0 24px 70px #0009;--dx-shine:#ffffff09;--dx-title-glow:none;
+  background:var(--dx-overlay);color:var(--dx-text)}
+html[data-th=white] .mask:has(.tgx){
+  --dx-bg:#fff;--dx-muted:#5f5f68;--dx-edge:#e4e2dc;
+  --dx-btn:#efeeea;--dx-btn-press:#dddbd4;--dx-btn-edge:#dedcd5;--dx-cancel:#fff;
+  --dx-danger:#b4141e;--dx-danger-bg:#fdecee;--dx-danger-edge:#f3c4c8;
+  --dx-sel:#0b7a5c;--dx-on-sel:#fff;--dx-img:#e9e8e3;--dx-overlay:#17171a66;
+  --dx-shadow:0 24px 50px -18px #00000055;--dx-shine:#ffffff80}
+html[data-th=gold] .mask:has(.tgx){
+  --dx-bg:#15120a;--dx-text:#fbf3dc;--dx-muted:#bcae86;--dx-edge:#f5c54255;
+  --dx-btn:#282112;--dx-btn-press:#3a2f16;--dx-btn-edge:#f5c54240;--dx-cancel:#1d190f;
+  --dx-sel:#f5c542;--dx-on-sel:#201800;
+  --dx-shadow:0 24px 70px #000b,0 0 28px -10px #f5c54266;--dx-shine:#ffd76a14}
+html[data-th=cosmos] .mask:has(.tgx){
+  --dx-bg:linear-gradient(145deg,#0f1a4af5,#1a0f3af5);--dx-muted:#9fb1e0;--dx-edge:#35e0ff55;
+  --dx-btn:#16225acc;--dx-btn-press:#263880;--dx-btn-edge:#35e0ff40;--dx-cancel:#0b1240cc;
+  --dx-danger:#ff8a9a;--dx-danger-bg:#3a1233cc;--dx-danger-edge:#ff8a9a55;
+  --dx-sel:#35e0ff;--dx-on-sel:#050520;--dx-img:#141c48;--dx-overlay:#02040bb3;
+  --dx-shadow:0 24px 70px #000b,0 0 30px -8px #35e0ff66;--dx-shine:#ffffff12;--dx-title-glow:0 0 12px #35e0ff66}
+html[data-th=rainbow] .mask:has(.tgx){
+  --dx-bg:#0e0e12;--dx-edge:#8a5bff88;--dx-btn:#1e1e26;--dx-btn-press:#2e2e3c;
+  --dx-btn-edge:#3bd5ff40;--dx-cancel:#17171d;--dx-sel:#3bd5ff;--dx-on-sel:#04141a;
+  --dx-shadow:0 24px 70px #000b,-10px 0 28px -14px #ff5bd688,10px 0 28px -14px #3bd5ff88}
+
+html .dlg.dlg:has(.tgx){background:var(--dx-bg)!important;color:var(--dx-text)!important;box-shadow:var(--dx-shadow),0 0 0 1px var(--dx-edge)!important}
+html .dlg.dlg:has(.tgx)>p.tgx{color:var(--dx-text)!important;text-shadow:var(--dx-title-glow)}
+html .dlg.dlg:has(.tgx) :is(.royal-avatar-hint,.royal-avatar-current){color:var(--dx-muted)!important}
+html .dlg.dlg:has(.tgx)>.row>.btn{background:var(--dx-btn)!important;color:var(--dx-text)!important;border-color:var(--dx-btn-edge)!important;box-shadow:inset 0 1px 0 var(--dx-shine)!important}
+html .dlg.dlg:has(.tgx)>.row>.btn:last-child{background:var(--dx-cancel)!important}
+html .dlg.dlg:has(.tgx)>.row>.btn.r{background:var(--dx-danger-bg)!important;color:var(--dx-danger)!important;border-color:var(--dx-danger-edge)!important}
+html .dlg.dlg:has(.tgx)>.row>.btn.btn:active{background:var(--dx-btn-press)!important}
+html .dlg.dlg:has(.tgx) button:focus-visible{outline:2px solid var(--dx-sel);outline-offset:1px}
+html .dlg.dlg:has(.tgx) .royal-avatar-option{background:var(--dx-btn);color:var(--dx-muted);border-color:var(--dx-btn-edge)}
+html .dlg.dlg:has(.tgx) .royal-avatar-option img{background:var(--dx-img)}
+html .dlg.dlg:has(.tgx) .royal-avatar-option:active{background:var(--dx-btn-press)}
+html .dlg.dlg:has(.tgx) .royal-avatar-option.selected{color:var(--dx-text);border-color:var(--dx-sel);background:color-mix(in srgb,var(--dx-sel) 15%,var(--dx-btn));box-shadow:0 0 0 1px var(--dx-sel),0 0 18px color-mix(in srgb,var(--dx-sel) 20%,transparent)}
+html .dlg.dlg:has(.tgx) .royal-avatar-option.selected::after{background:var(--dx-sel);color:var(--dx-on-sel)}
