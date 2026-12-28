@@ -791,3 +791,4 @@ html .dlg.dlg:has(.tgx) .royal-avatar-option.selected::after{background:var(--dx
 #msgs.h.ty{flex:0 0 auto;min-height:94px;padding-top:2px}
 #msgs.h.rr{min-height:142px}
 #room.typing #mx{margin-top:-8px}
+.spk{position:relative;top:-1px}

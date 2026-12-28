@@ -1397,7 +1397,7 @@ async function findUser(id, sb) {
     const h = document.createElement("div");
     h.className = "sheet";
     if (R.sp == "q") h.innerHTML = qPanel();
-    else h.innerHTML = `${people()}<div class="li bar" onclick="chatSet()"><span>تنظیمات چت</span><span class="sub">›</span></div>${netLine()}${tg("حذف نویز", R.ns, "toggleNS()")}${tg("حالت هدفون (کیفیت بهتر صدا)", R.hp, "toggleHP()")}<div class="li"><span>حالت روز</span><span class="thr"><i class="th gold${S.theme == "gold" ? " on" : ""}" onclick="setTh('gold')"></i><i class="th cosmos${S.theme == "cosmos" ? " on" : ""}" onclick="setTh('cosmos')"></i><i class="th rainbow${S.theme == "rainbow" ? " on" : ""}" onclick="setTh('rainbow')"></i><div class="tg ${$("#room").classList.contains("day") ? "on" : ""}" onclick="$('#room').classList.toggle('day');this.classList.toggle('on')"></div></span></div>
+    else h.innerHTML = `${people()}<div class="li bar" onclick="chatSet()"><span>تنظیمات چت</span><span class="sub">›</span></div>${netLine()}${tg("حذف نویز", R.ns, "toggleNS()")}${tg("حالت هدفون (کیفیت بهتر صدا)", R.hp, "toggleHP()")}${globalThis.aqRow()}<div class="li"><span>حالت روز</span><span class="thr"><i class="th gold${S.theme == "gold" ? " on" : ""}" onclick="setTh('gold')"></i><i class="th cosmos${S.theme == "cosmos" ? " on" : ""}" onclick="setTh('cosmos')"></i><i class="th rainbow${S.theme == "rainbow" ? " on" : ""}" onclick="setTh('rainbow')"></i><div class="tg ${$("#room").classList.contains("day") ? "on" : ""}" onclick="$('#room').classList.toggle('day');this.classList.toggle('on')"></div></span></div>
  
  <div class="li"><span>لینک اتاق</span><button onclick="copyLink()">کپی</button></div>
  ${adm ? `<h3>مدیریت</h3><div class="li"><span>صف (بازی دسته‌جمعی)</span><button onclick="qOpen()">صف</button></div><div class="li"><span>دعوت با آیدی</span></div><div style="display:flex;gap:6px"><input id="iv" placeholder="آیدی دوست"><button class="btn" onclick="invite()">دعوت</button></div>
@@ -1687,9 +1687,16 @@ async function findUser(id, sb) {
             o.src = c.createMediaStreamSource(new MediaStream([ms]));
             o.g = c.createGain();
             o.src.connect(o.g);
-            o.g.connect(c.destination);
+            // محدودکننده تا تقویت زیاد، صدا را خیلی خراب نکند
+          const lim = c.createDynamicsCompressor();
+          lim.threshold.value = -6;
+          lim.ratio.value = 12;
+          o.g.connect(lim);
+          lim.connect(c.destination);
           }
-          o.g.gain.value = v / 100;
+          o.g.gain.value = 1 + (v - 100) / 50;
+        c.resume && c.resume().catch(() => {
+        });
           o.el.muted = true;
         } catch (e) {
           o.g = o.src = null;
@@ -2026,9 +2033,59 @@ async function findUser(id, sb) {
     const e = addMsg(p.name || "کاربر", text, p.identity, rid(), null);
     if (e) e.sys = 1;
   }
+  function histKey() {
+    return "vc_hist:" + (R.id || R.room || R.code || R.name || "");
+  }
+  function saveHist() {
+    if (!R || !R.histOn) return;
+    try {
+      localStorage.setItem(histKey(), JSON.stringify({ clr: R.clr || 0, m: R.msgs.filter((x) => !x.sys).slice(-100) }));
+    } catch (e) {
+    }
+  }
+  function mergeHist(list) {
+    const n = Date.now();
+    list.forEach((x) => {
+      const ts = x.ts || n;
+      if (ts <= (R.clr || 0) || x.exp && x.exp <= n || R.msgs.some((y) => y.mid === x.mid)) return;
+      R.msgs.push(x);
+    });
+    R.msgs.sort((a, b) => (a.ts || 0) - (b.ts || 0));
+    paintMsgs();
+  }
+  function loadHist() {
+    if (!R || R.histOn) return;
+    let h = null;
+    try {
+      h = JSON.parse(localStorage.getItem(histKey()));
+    } catch (e) {
+    }
+    R.histOn = 1;
+    if (h) {
+      R.clr = Math.max(R.clr || 0, h.clr || 0);
+      mergeHist(h.m || []);
+    }
+  }
+  function wipeHist(at) {
+    R.clr = at;
+    R.msgs = R.msgs.filter((x) => (x.ts || 0) > at);
+    R.reply = null;
+    globalThis.saveHist && globalThis.saveHist();
+    paintMsgs();
+  }
+  function askWipe() {
+    dlg('<p class="tgx">تاریخچه پیام‌ها پاک شود؟' + (isAdm() ? " (برای همه)" : " (فقط برای شما)") + "</p>", [["پاک کن", "r", () => {
+      if (!R) return;
+      if (isAdm()) bc({ t: "hclr" });
+      wipeHist(Date.now());
+      toast("تاریخچه پاک شد");
+    }], ["لغو", "g"]]);
+  }
+  globalThis.askWipe = askWipe;
+  globalThis.saveHist = saveHist;
   function sendHist(to) {
     const n = Date.now(), l = R.msgs.filter((x) => !x.sys && (!x.exp || x.exp > n)).slice(-30);
-    for (let i = 0; i < l.length; i += 5) bc({ t: "hist", m: l.slice(i, i + 5).map((x) => ({ n: x.n, v: x.v, id: x.id, i: x.mid, r: x.rp, left: x.exp ? x.exp - n : 0 })) }, to);
+    for (let i = 0; i < l.length; i += 5) bc({ t: "hist", m: l.slice(i, i + 5).map((x) => ({ n: x.n, v: x.v, id: x.id, i: x.mid, r: x.rp, age: n - (x.ts || n), left: x.exp ? x.exp - n : 0 })) }, to);
   }
   function sendState(to, ps) {
     if (!R || !R.lk) return;
@@ -2041,6 +2098,10 @@ async function findUser(id, sb) {
     if (R.q) bc({ t: "q", q: R.q }, to);
   }
   function needSched() {
+    loadHist();
+    [800, 2500, 6000].forEach((ms) => setTimeout(() => {
+      if (R && R.lk) bc({ t: "needh" });
+    }, ms));
     [800, 2500, 6000].forEach((ms) => setTimeout(() => {
       if (R && R.lk && !(R.cur && R.yt)) bc({ t: "need" });
     }, ms));
@@ -2057,8 +2118,15 @@ async function findUser(id, sb) {
       s.onload = ok;
       s.onerror = () => {
         s.remove();
-        LKP = null;
-        no(new Error("LiveKit"));
+        const b = document.createElement("script");
+        b.src = "https://unpkg.com/livekit-client@2.5.0/dist/livekit-client.umd.min.js";
+        b.onload = ok;
+        b.onerror = () => {
+          b.remove();
+          LKP = null;
+          no(new Error("LiveKit"));
+        };
+        document.head.append(b);
       };
       document.head.append(s);
     }));
@@ -2095,7 +2163,7 @@ async function findUser(id, sb) {
       R.hosting = !!t.hosting;
       RY2.beatStart();
       drawMem();
-      const room = new L.Room({ disconnectOnPageLeave: false, adaptiveStream: true, dynacast: true, videoCaptureDefaults: { resolution: L.VideoPresets.h540.resolution }, audioCaptureDefaults: { noiseSuppression: true, echoCancellation: true } });
+      const room = new L.Room({ publishDefaults: { audioPreset: { maxBitrate: 24e3 }, dtx: true, red: true }, reconnectPolicy: { nextRetryDelayInMs: (c) => c.retryCount > 60 ? null : Math.min(500 + c.retryCount * 700, 5e3) }, disconnectOnPageLeave: false, adaptiveStream: true, dynacast: true, videoCaptureDefaults: { resolution: L.VideoPresets.h540.resolution }, audioCaptureDefaults: { noiseSuppression: true, echoCancellation: true } });
       const add = (p) => {
         const o = R.M.get(p.identity) || {};
         R.M.set(p.identity, { ...o, id: p.identity, name: p.name || o.name || p.identity, photo: o.photo || "", role: mdOf(p).role || o.role || "member", hand: o.hand || false, muted: !p.isMicrophoneEnabled, q: p.connectionQuality || o.q || "unknown" });
@@ -2206,12 +2274,18 @@ async function findUser(id, sb) {
         if (!p) return;
         if (!R.M.has(p.identity)) add(p);
         const from = R.M.get(p.identity), A = ["owner", "admin"], adm = A.includes(mdOf(p).role) || from && A.includes(from.role), ok = adm || R.mem;
-        if (d.t == "hist") {
-        (Array.isArray(d.m) ? d.m.slice(0, 5) : []).forEach((x) => {
-          if (R.msgs.some((y) => y.mid === String(x.i).slice(0, 24))) return;
-          const e = addMsg(x.n, x.v, String(x.id || ""), x.i, x.r);
-          e.exp = x.left > 0 ? Date.now() + x.left : 0;
-        });
+        if (d.t == "needh") {
+        sendHist(p.identity);
+        return;
+      }
+      if (d.t == "hclr") {
+        const r = mdOf(p).role;
+        if (r == "owner" || r == "admin" || R.M.get(p.identity)?.role == "admin") wipeHist(Date.now());
+        return;
+      }
+      if (d.t == "hist") {
+        const n = Date.now();
+        mergeHist((Array.isArray(d.m) ? d.m.slice(0, 5) : []).map((x) => ({ n: String(x.n || "").slice(0, 30), v: String(x.v || "").slice(0, 500), id: String(x.id || ""), mid: String(x.i || "").slice(0, 24), rp: x.r || null, life: x.left > 0 ? R.life : 0, ts: n - (+x.age || 0), exp: x.left > 0 ? n + x.left : 0 })));
         return;
       }
       if (d.t == "chat") {
@@ -2293,7 +2367,28 @@ async function findUser(id, sb) {
           }
         } else if (adm && d.t == "end") exit();
       });
-      await room.connect(CONFIG.LIVEKIT_URL, t.token);
+      const netOpts = { maxRetries: 6, peerConnectionTimeout: 45e3, websocketTimeout: 3e4 };
+      room.on(L.RoomEvent.Disconnected, async (why) => {
+        if ([1, 2, 4, 5].includes(why) || !R || R.lk !== room || R.rejoin) return;
+        const r0 = R;
+        r0.rejoin = 1;
+        toast("اینترنت قطع شد؛ در حال وصل شدن دوباره…");
+        for (let i = 0; i < 30 && R === r0; i++) {
+          await new Promise((ok) => setTimeout(ok, 4e3));
+          try {
+            await room.connect(CONFIG.LIVEKIT_URL, t.token, netOpts);
+            if (R !== r0) return room.disconnect();
+            r0.lkMicEnabled = false;
+            if (r0.mic) await setLKMicOnce(room, true);
+            needSched();
+            toast("دوباره وصل شد");
+            break;
+          } catch (e) {
+          }
+        }
+        r0.rejoin = 0;
+      });
+      await room.connect(CONFIG.LIVEKIT_URL, t.token, netOpts);
       R.lk = room;
       R.joinAt = Date.now();
       {
@@ -2429,6 +2524,7 @@ async function findUser(id, sb) {
  <label>ماندگاری پیام‌ها</label>
  <select id="lf" ${adm ? "" : "disabled"} onchange="setLife(+this.value)">${LIFES.map(([v, l]) => `<option value="${v}" ${R.life === v ? "selected" : ""}>${l}${v == 7e3 ? " (پیش‌فرض)" : ""}</option>`).join("")}</select>
  <div class="sub csn" id="lfn">${lifeNote()}</div>
+<button class="btn r" style="margin-top:12px;width:100%" onclick="closeCS();askWipe()">پاک کردن تاریخچه پیام‌ها</button>
  ${adm ? `<div class="li" style="margin-top:12px"><span>چت فعال باشد</span><div class="tg ${R.chatOff ? "" : "on"}" onclick="setChat();this.classList.toggle('on')"></div></div>` : `<div class="sub csn">فقط مدیران می‌توانند این تنظیمات را تغییر دهند.</div>`}</div>`;
     $("#room").append(d);
   }
@@ -2820,13 +2916,14 @@ async function findUser(id, sb) {
     const messageId = String(mid || rid()).slice(0, 24);
     const existing = R.msgs.find((x) => x.mid === messageId);
     if (existing) return existing;
-    const life = R.life, e = { n: String(n || "").slice(0, 30), v: String(v).slice(0, 500), id, mid: messageId, life, exp: life ? Date.now() + life : 0, rp: rp || null };
+    const life = R.life, e = { n: String(n || "").slice(0, 30), v: String(v).slice(0, 500), id, mid: messageId, ts: Date.now(), life, exp: life ? Date.now() + life : 0, rp: rp || null };
     R.msgs.push(e);
     while (R.msgs.length > 300) R.msgs.shift();
     paintMsgs();
     return e;
   }
   function paintMsgs() {
+    globalThis.saveHist && globalThis.saveHist();
     const m = $("#msgs");
     if (!m) return;
     const ty = !$("#cb").hidden, h = !!(R.cur && R.cur.k == "f") && ty && !R.kbDown, mode = h ? "h" : "v";
@@ -5359,4 +5456,38 @@ async function findUser(id, sb) {
     R.kbDown = d > 0 ? 1 : 0;
     paintMsgs();
   });
+})();
+
+// کیفیت صدای میکروفون: خودکار، بهتر، کم‌مصرف
+(() => {
+  let mode = "auto";
+  try {
+    mode = localStorage.getItem("vc_aq") || "auto";
+  } catch (e) {
+  }
+  async function apply() {
+    try {
+      const lp = globalThis.R && R.lk && R.lk.localParticipant;
+      const pub = lp && lp.getTrackPublication("microphone");
+      const sender = pub && pub.track && pub.track.sender;
+      if (!sender) return;
+      const q = lp.connectionQuality;
+      const rate = mode == "hi" ? 32e3 : mode == "low" ? 14e3 : q == "excellent" ? 32e3 : q == "poor" || q == "lost" ? 14e3 : 24e3;
+      const p = sender.getParameters();
+      if (!p.encodings || !p.encodings.length || p.encodings[0].maxBitrate === rate) return;
+      p.encodings[0].maxBitrate = rate;
+      await sender.setParameters(p);
+    } catch (e) {
+    }
+  }
+  setInterval(apply, 4e3);
+  globalThis.setAQ = (v) => {
+    mode = v;
+    try {
+      localStorage.setItem("vc_aq", v);
+    } catch (e) {
+    }
+    apply();
+  };
+  globalThis.aqRow = () => `<div class="li"><span>کیفیت صدای من</span><select onchange="setAQ(this.value)">${[["auto", "خودکار"], ["hi", "بهتر"], ["low", "کم‌مصرف"]].map(([v, t]) => `<option value="${v}" ${mode == v ? "selected" : ""}>${t}</option>`).join("")}</select></div>`;
 })();
