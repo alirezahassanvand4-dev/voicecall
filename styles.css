@@ -701,13 +701,26 @@ html[data-th=cosmos] body:has(#room:not([hidden])) #room{background:#04040fe0}
 .toast.plain{background:transparent!important;color:#fff!important;box-shadow:none!important;border:0!important;pointer-events:none}
 html[data-th="white"] .toast.plain{color:#000!important}
 
-/* پنجره خروج به سبک منوی تلگرام */
-.mask:has(.tgx){align-items:flex-end!important}
-.dlg:has(.tgx){width:calc(100% - 16px)!important;max-width:420px!important;margin:0 auto 10px!important;padding:6px 0!important;border-radius:16px!important}
-.dlg:has(.tgx) p{margin:0!important;padding:12px 20px!important;font-size:13px!important;opacity:.6}
-.dlg:has(.tgx) .row{flex-direction:column!important;gap:0!important;margin:0!important}
-.dlg:has(.tgx) .btn{width:100%!important;flex:none!important;background:transparent!important;box-shadow:none!important;border:0!important;border-top:1px solid rgba(128,128,128,.18)!important;border-radius:0!important;text-align:start!important;padding:15px 20px!important;font-weight:500!important;color:inherit!important}
-.dlg:has(.tgx) .btn.r{color:#e5484d!important}
+/* پنجره‌های خروج و ویرایش پروفایل: همیشه در مرکز صفحه */
+.mask:has(.tgx){align-items:center!important;justify-content:center!important;place-items:center!important;padding:20px!important;padding-top:max(20px,env(safe-area-inset-top,0px))!important;padding-bottom:max(20px,env(safe-area-inset-bottom,0px))!important}
+.dlg:has(.tgx){width:min(100%,390px)!important;max-width:390px!important;margin:auto!important;padding:16px 0 8px!important;border-radius:20px!important;max-height:min(84dvh,720px)!important;overflow-y:auto!important;overscroll-behavior:contain;box-shadow:0 24px 70px #0009,0 0 0 1px #ffffff12}
+.dlg:has(.tgx)>p.tgx{margin:0!important;padding:5px 20px 12px!important;font-size:16px!important;font-weight:800!important;opacity:1!important;text-align:center}
+.dlg:has(.tgx)>.royal-dialog-hint{margin:0!important;padding:0 20px 14px!important;font-size:12px!important;line-height:1.8!important;color:var(--m)!important;text-align:center}
+.dlg:has(.tgx)>.row{display:flex!important;flex-direction:column!important;gap:0!important;margin:8px 0 0!important;border-top:1px solid rgba(128,128,128,.2)!important}
+.dlg:has(.tgx)>.row>.btn{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:54px!important;flex:none!important;margin:0!important;padding:13px 18px!important;background:transparent!important;box-shadow:none!important;border:0!important;border-bottom:1px solid rgba(128,128,128,.16)!important;border-radius:0!important;text-align:center!important;font-size:14px!important;font-weight:600!important;color:var(--t)!important;white-space:normal!important}
+.dlg:has(.tgx)>.row>.btn:last-child{border-bottom:0!important}
+.dlg:has(.tgx)>.row>.btn.r{color:#ff626b!important}
+.dlg:has(.tgx)>.row>.btn:active{background:rgba(128,128,128,.12)!important}
+.dlg:has(.royal-avatar-grid){width:min(100%,420px)!important;max-width:420px!important}
+.royal-avatar-hint{margin:0!important;padding:0 18px 12px!important;color:var(--m)!important;font-size:12px!important;text-align:center}
+.royal-avatar-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;padding:8px 16px 12px}
+.royal-avatar-option{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;padding:5px 4px 7px;border:1px solid transparent;border-radius:15px;background:var(--s2);color:var(--m);transition:border-color .16s,background .16s,transform .16s}
+.royal-avatar-option img{display:block;width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;background:#20202a}
+.royal-avatar-option span{font-size:10px;font-weight:700;line-height:1.2}
+.royal-avatar-option.selected{border-color:#39d8b0;background:color-mix(in srgb,#39d8b0 13%,var(--s2));color:var(--t);box-shadow:0 0 0 1px #39d8b044,0 0 18px #39d8b022}
+.royal-avatar-option.selected::after{content:"✓";position:absolute;top:3px;inset-inline-end:3px;width:21px;height:21px;display:grid;place-items:center;border-radius:50%;background:#20c997;color:#061a15;font-size:13px;font-weight:900}
+.royal-avatar-current{padding:0 16px 8px;text-align:center;color:var(--m);font-size:11px}
+@media(max-width:360px){.royal-avatar-grid{gap:7px;padding-inline:12px}.royal-avatar-option{border-radius:12px}.dlg:has(.tgx){width:min(100%,350px)!important}}
 /* پنل اتاق: فاصله‌ی ردیف‌ها و حذف کادر لمس */
 #sb .li{margin-bottom:8px!important}
 #sb .top,#sb .li{-webkit-tap-highlight-color:transparent;user-select:none;outline:none}

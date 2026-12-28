@@ -919,11 +919,46 @@
     RY2.drawSettings();
   }
   function editMenu() {
-    dlg('<p class="tgx">ویرایش پروفایل</p>', [["تغییر عکس", "", () => {
-      $("#pf").click();
-    }], ["تغییر نام", "", () => {
+    dlg('<p class="tgx">ویرایش پروفایل</p>', [["تغییر نام", "", () => {
       setTimeout(nameDlg, 0);
-    }], ["بستن", "g"]]);
+    }], ["تغییر عکس پروفایل", "", () => {
+      $("#pf").click();
+    }], ["انتخاب آواتار", "", () => {
+      setTimeout(avatarDlg, 0);
+    }], ["لغو", "g"]]);
+  }
+  const ROYAL_AVATARS = Array.from({ length: 16 }, (_, i) => `./av-${String(i + 1).padStart(2, "0")}.webp`);
+  function avatarDlg() {
+    const selected = ROYAL_AVATARS.includes(S.photo) ? S.photo : "";
+    const options = ROYAL_AVATARS.map((src, i) => `<button type="button" class="royal-avatar-option${src === selected ? " selected" : ""}" data-avatar="${src}" aria-label="آواتار ${i + 1}" aria-pressed="${src === selected}"><img src="${src}" alt="آواتار ${i + 1}" loading="lazy" decoding="async"><span>${String(i + 1).padStart(2, "0")}</span></button>`).join("");
+    const m = dlg(`<p class="tgx">انتخاب آواتار</p><p class="royal-avatar-hint">یکی از ۱۶ شخصیت ROYAL را انتخاب کن.</p><div class="royal-avatar-grid" role="group" aria-label="آواتارهای آماده">${options}</div><div class="royal-avatar-current" aria-live="polite">${selected ? "آواتار انتخاب‌شده" : "هنوز آواتاری انتخاب نشده"}</div>`, [["ذخیره آواتار", "", (modal) => {
+      const choice = modal.dataset.selectedAvatar;
+      if (!ROYAL_AVATARS.includes(choice)) {
+        toast("ابتدا یک آواتار انتخاب کن");
+        return false;
+      }
+      S.photo = choice;
+      S.photoTg = 0;
+      S.photoSet = 1;
+      log("تغییر آواتار");
+      save();
+      syncProfile();
+      setView();
+    }], ["لغو", "g"]]);
+    m.dataset.selectedAvatar = selected;
+    const grid = m.querySelector(".royal-avatar-grid");
+    grid?.addEventListener("click", (event) => {
+      const option = event.target.closest("[data-avatar]");
+      if (!option) return;
+      m.dataset.selectedAvatar = option.dataset.avatar;
+      grid.querySelectorAll("[data-avatar]").forEach((item) => {
+        const active = item === option;
+        item.classList.toggle("selected", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+      const current = m.querySelector(".royal-avatar-current");
+      if (current) current.textContent = `آواتار شماره ${option.querySelector("span")?.textContent || ""} انتخاب شد`;
+    });
   }
   function nameDlg() {
     dlg(`<p>نام جدید</p><input id="nn" value="${esc(S.name)}" maxlength="30">`, [["تایید", "", () => {
@@ -1723,7 +1758,7 @@
     document.body.append(d);
   }
   function okPh(p) {
-    return typeof p == "string" && p.length < 8e4 && /^(https:\/\/|data:image\/(jpeg|png|webp|gif);base64,)/.test(p);
+    return typeof p == "string" && p.length < 8e4 && (/^(https:\/\/|data:image\/(jpeg|png|webp|gif);base64,)/.test(p) || /^\.\/av-(0[1-9]|1[0-6])\.webp$/.test(p));
   }
   function okUrl(u) {
     return typeof u == "string" && u.length <= 500 && /^https:\/\/[^\s"'<>\\]+$/.test(u);
@@ -4108,11 +4143,11 @@
     $("#sb").style.display = c || R.cur || R.q ? "flex" : "none";
   }
   function leave() {
-    if (isAdm()) dlg('<p class="tgx">خروج از اتاق</p>', [["بستن برای خودم", "g", () => exit()], ["بستن برای همه", "r", () => {
+    if (isAdm()) dlg('<p class="tgx">خروج از اتاق</p><p class="royal-dialog-hint">مشخص کن اتاق چگونه بسته شود.</p>', [["بستن برای خودم", "g", () => exit()], ["بستن برای همه", "r", () => {
       bc({ t: "end" });
       exit();
     }], ["لغو", "g"]]);
-    else dlg('<p class="tgx">از اتاق خارج می‌شوید؟</p>', [["خروج", "r", () => exit()], ["لغو", "g"]]);
+    else dlg('<p class="tgx">خروج از اتاق</p><p class="royal-dialog-hint">فقط از حساب خودت خارج می‌شوی و اتاق برای دیگران باز می‌ماند.</p>', [["بستن برای خودم", "r", () => exit()], ["لغو", "g"]]);
   }
   function exit() {
     RY2.stop();
