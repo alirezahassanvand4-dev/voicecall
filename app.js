@@ -2015,9 +2015,24 @@ async function findUser(id, sb) {
       setTimeout(() => ok(fb), 6e3);
     });
   }
-  function sendState(to) {
+  function leads() {
+    return !!(R && R.cur && (R.cur.by == S.id || !R.M.has(R.cur.by) && isAdm()));
+  }
+  function quiet() {
+    return Date.now() < (R.quiet || 0);
+  }
+  function sysMsg(p, text) {
+    if (!R) return;
+    const e = addMsg(p.name || "کاربر", text, p.identity, rid(), null);
+    if (e) e.sys = 1;
+  }
+  function sendHist(to) {
+    const n = Date.now(), l = R.msgs.filter((x) => !x.sys && (!x.exp || x.exp > n)).slice(-30);
+    for (let i = 0; i < l.length; i += 5) bc({ t: "hist", m: l.slice(i, i + 5).map((x) => ({ n: x.n, v: x.v, id: x.id, i: x.mid, r: x.rp, left: x.exp ? x.exp - n : 0 })) }, to);
+  }
+  function sendState(to, ps) {
     if (!R || !R.lk) return;
-    if (R.cur && R.yt) bc({ t: "media", id: R.cur.id, k: R.cur.k, u: R.cur.u || "", by: R.cur.by, t0: posNow(), pl: plNow() }, to);
+    if (R.cur && R.yt) bc({ t: "media", id: R.cur.id, k: R.cur.k, u: R.cur.u || "", by: R.cur.by, t0: posNow(), pl: plNow(), ps: ps ? 1 : 0 }, to);
     bc({ t: "pq", q: R.pq }, to);
     bc({ t: "life", v: R.life }, to);
     bc({ t: "mem", v: R.mem }, to);
@@ -2026,7 +2041,7 @@ async function findUser(id, sb) {
     if (R.q) bc({ t: "q", q: R.q }, to);
   }
   function needSched() {
-    [1200, 4500].forEach((ms) => setTimeout(() => {
+    [800, 2500, 6000].forEach((ms) => setTimeout(() => {
       if (R && R.lk && !(R.cur && R.yt)) bc({ t: "need" });
     }, ms));
   }
@@ -2089,15 +2104,15 @@ async function findUser(id, sb) {
       };
       room.on(L.RoomEvent.ParticipantConnected, (p) => {
         add(p);
+      sysMsg(p, "وارد اتاق شد");
+      sendHist(p.identity);
         bc({ t: "prof", p: R.thumb }, p.identity);
-        if (isAdm()) {
-          sendState(p.identity);
-          setTimeout(() => {
-            if (R && R.lk && R.M.has(p.identity)) sendState(p.identity);
-          }, 2500);
-        }
+        [0, 2500].forEach((ms) => setTimeout(() => {
+        if (R && R.lk && R.M.has(p.identity) && (isAdm() || leads() || R.cur && R.cur.by == p.identity)) sendState(p.identity, 1);
+      }, ms));
       });
       room.on(L.RoomEvent.ParticipantDisconnected, (p) => {
+      sysMsg(p, "از اتاق خارج شد");
         R.M.delete(p.identity);
         untile(p.identity);
         drawMem();
@@ -2191,7 +2206,15 @@ async function findUser(id, sb) {
         if (!p) return;
         if (!R.M.has(p.identity)) add(p);
         const from = R.M.get(p.identity), A = ["owner", "admin"], adm = A.includes(mdOf(p).role) || from && A.includes(from.role), ok = adm || R.mem;
-        if (d.t == "chat") {
+        if (d.t == "hist") {
+        (Array.isArray(d.m) ? d.m.slice(0, 5) : []).forEach((x) => {
+          if (R.msgs.some((y) => y.mid === String(x.i).slice(0, 24))) return;
+          const e = addMsg(x.n, x.v, String(x.id || ""), x.i, x.r);
+          e.exp = x.left > 0 ? Date.now() + x.left : 0;
+        });
+        return;
+      }
+      if (d.t == "chat") {
           if (typeof d.v == "string" && p.identity !== S.id) {
             const r = d.r && typeof d.r == "object" && typeof d.r.v == "string" ? { n: String(d.r.n || "").slice(0, 30), v: d.r.v.slice(0, 80) } : null;
             addMsg(String(d.n || p.name || "").slice(0, 30), d.v, p.identity, typeof d.i == "string" && /^[\w-]{1,24}$/.test(d.i) ? d.i : "", r);
@@ -2210,7 +2233,7 @@ async function findUser(id, sb) {
             if (same) {
               try {
                 const t0 = +d.t0 || 0;
-                if (R.yt.getCurrentTime && Math.abs(R.yt.getCurrentTime() - t0) > 3) {
+                if (R.yt.getCurrentTime && Math.abs(R.yt.getCurrentTime() - t0) > 2 && R.cur.by != S.id) {
                   rem();
                   R.yt.seekTo(t0, true);
                 }
@@ -2219,6 +2242,7 @@ async function findUser(id, sb) {
               if (!d.ps) RY2.snap(d);
             } else if (!d.ps || !R.cur) {
               rem();
+            R.quiet = Date.now() + 8e3;
               play(uu ? "" : yid, kk, +d.t0 || 0, uu, typeof d.by == "string" ? d.by.slice(0, 64) : p.identity);
               RY2.snap(d);
             }
@@ -2313,12 +2337,12 @@ async function findUser(id, sb) {
   function __init13() {
     setInterval(() => {
       if (!R || !R.lk || !R.cur || !R.yt) return;
-      if (Date.now() - (R.lastPs || 0) < 4500) return;
+      if (!leads() || quiet()) return;
       try {
         bc({ t: "media", id: R.cur.id, k: R.cur.k, u: R.cur.u || "", by: R.cur.by, t0: posNow(), pl: plNow(), ps: 1 });
       } catch (e) {
       }
-    }, 5e3 + Math.floor(Math.random() * 1e3));
+    }, 2e3);
     ;
     LKP = null;
     ;
@@ -2716,6 +2740,7 @@ async function findUser(id, sb) {
     if (R.chatOff && !isAdm()) return toast("چت غیرفعال است");
     ["bx", "bm", "bh", "bc", "bs", "bk", "bd"].forEach((i) => $("#" + i).classList.toggle("hide", !!open));
     if (!open) R.reply = null;
+    R.kbDown = 0;
     $("#room").classList.toggle("typing", !!open);
     $("#cb").hidden = !open;
     cbi();
@@ -2804,7 +2829,7 @@ async function findUser(id, sb) {
   function paintMsgs() {
     const m = $("#msgs");
     if (!m) return;
-    const h = !!(R.cur && R.cur.k == "f"), ty = !$("#cb").hidden, mode = h ? "h" : "v";
+    const ty = !$("#cb").hidden, h = !!(R.cur && R.cur.k == "f") && ty && !R.kbDown, mode = h ? "h" : "v";
     m.classList.toggle("h", h);
     m.classList.toggle("ty", ty);
     m.classList.toggle("rr", ty && !!R.reply);
@@ -3197,7 +3222,7 @@ async function findUser(id, sb) {
         R.ap = null;
       }
     }
-    if (s == 1 && canCtl() && !R.rem) bc({ t: "ctl", a: s == 1 ? "play" : "pause" });
+    if (s == 1 && canCtl() && !R.rem && !quiet()) bc({ t: "ctl", a: s == 1 ? "play" : "pause" });
     if (s == 0) onEnded();
   }
   function onEnded() {
@@ -3324,7 +3349,7 @@ async function findUser(id, sb) {
     RY2.syncTick(y);
     const s = $("#sk"), d = y.getDuration(), t = y.getCurrentTime();
     if (s && d && !R.drag) s.value = t / d * 100;
-    if (R.pl && canCtl() && !R.rem) {
+    if (R.pl && canCtl() && !R.rem && !quiet()) {
       if (R.lt != null && Math.abs(t - R.lt - 0.5) > 2) bc({ t: "ctl", a: "seek", v: t });
       R.lt = t;
     } else R.lt = null;
@@ -3830,7 +3855,7 @@ async function findUser(id, sb) {
       /* ---- همگام‌سازی رسانه ---- */
       syncTick(y) {
         this.syncN = (this.syncN + 1) % 8;
-        if (this.syncN == 0 && R.cur && R.cur.by == S.id && canCtl()) bc({ t: "msync", id: R.cur.id, u: R.cur.u || "", pos: posNow(), pl: plNow() });
+        if (this.syncN == 0 && R.cur && R.cur.by == S.id && canCtl() && !quiet()) bc({ t: "msync", id: R.cur.id, u: R.cur.u || "", pos: posNow(), pl: plNow() });
         if (this.syncN == 4) this.eqApply();
       },
       syncRecv(d) {
@@ -3844,7 +3869,7 @@ async function findUser(id, sb) {
         const cur = y.getCurrentTime ? y.getCurrentTime() : 0;
         if (d.pl && !R.pl) y.playVideo();
         else if (!d.pl && R.pl) y.pauseVideo();
-        if (Math.abs(cur - pos) > 1.5) y.seekTo(pos, true);
+        if (Math.abs(cur - pos) > 2) y.seekTo(pos, true);
       },
       snap(d) {
         if (d.pl == null) return;
@@ -5322,4 +5347,16 @@ async function findUser(id, sb) {
   __init7();
   __init17();
   __init10();
+})();
+
+// بسته شدن/باز شدن کیبورد
+(() => {
+  let last = window.innerHeight;
+  window.addEventListener("resize", () => {
+    const h = window.innerHeight, d = h - last;
+    last = h;
+    if (Math.abs(d) < 150 || !globalThis.R || !document.getElementById("cb")) return;
+    R.kbDown = d > 0 ? 1 : 0;
+    paintMsgs();
+  });
 })();

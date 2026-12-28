@@ -782,3 +782,12 @@ html .dlg.dlg:has(.tgx) .royal-avatar-option img{background:var(--dx-img)}
 html .dlg.dlg:has(.tgx) .royal-avatar-option:active{background:var(--dx-btn-press)}
 html .dlg.dlg:has(.tgx) .royal-avatar-option.selected{color:var(--dx-text);border-color:var(--dx-sel);background:color-mix(in srgb,var(--dx-sel) 15%,var(--dx-btn));box-shadow:0 0 0 1px var(--dx-sel),0 0 18px color-mix(in srgb,var(--dx-sel) 20%,transparent)}
 html .dlg.dlg:has(.tgx) .royal-avatar-option.selected::after{background:var(--dx-sel);color:var(--dx-on-sel)}
+
+/* پیام‌ها زیر دکمه‌ها نروند و زیر ویدئو/لبه‌ی پایین محو شوند */
+#msgs:not(.h){margin-bottom:130px;padding-bottom:14px!important;-webkit-mask-image:linear-gradient(transparent,#000 36px,#000 calc(100% - 18px),transparent);mask-image:linear-gradient(transparent,#000 36px,#000 calc(100% - 18px),transparent)}
+#msgs.ty:not(.h){margin-bottom:60px}
+#msgs.rr:not(.h){margin-bottom:104px}
+/* ردیف افقی هنگام تایپ: جای کافی و ویدئو کمی بالاتر */
+#msgs.h.ty{flex:0 0 auto;min-height:94px;padding-top:2px}
+#msgs.h.rr{min-height:142px}
+#room.typing #mx{margin-top:-8px}
