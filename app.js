@@ -1,3 +1,15 @@
+// آیدی کوتاه: فقط ۸ حرف اول آیدی بلند نمایش داده می‌شود
+function shortId(id) {
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-/i.test(id) ? id.slice(0, 8) : id;
+}
+async function findUser(id, sb) {
+  if (/^[0-9a-f]{8}$/i.test(id)) {
+    const p = id.toLowerCase();
+    const u = await sb(`vc_profiles?id=gte.${p}-0000-0000-0000-000000000000&id=lte.${p}-ffff-ffff-ffff-ffffffffffff&limit=2`);
+    if (u.length === 1) return u;
+  }
+  return sb(`vc_profiles?id=eq.${encodeURIComponent(id)}`);
+}
 (() => {
   // src/app/01-config.ts
   var CONFIG;
@@ -872,7 +884,7 @@
   function prvView() {
     const draw = () => {
       const list = S.sub == "in" ? S.inv : S.out;
-      $("#main").innerHTML = `<div class="sub" style="margin-bottom:8px">آیدی شما: <b style="color:var(--t)">${S.id}</b> <button class="btn g" style="padding:3px 10px;font-size:12px" onclick="navigator.clipboard&&navigator.clipboard.writeText('${S.id}');toast('کپی شد')">کپی</button></div>
+      $("#main").innerHTML = `<div class="sub" style="margin-bottom:8px">آیدی شما: <b style="color:var(--t)">${shortId(S.id)}</b> <button class="btn g" style="padding:3px 10px;font-size:12px" onclick="navigator.clipboard&&navigator.clipboard.writeText('${shortId(S.id)}');toast('کپی شد')">کپی</button></div>
   <div style="display:flex;gap:8px"><input id="tid" placeholder="آیدی کاربر"><button class="btn" onclick="sendReq()" style="flex:none">درخواست</button></div>
   <div class="seg"><button class="${S.sub == "in" ? "on" : ""}" onclick="S.sub='in';draw2()">درخواست‌های دریافتی</button><button class="${S.sub == "out" ? "on" : ""}" onclick="S.sub='out';draw2()">درخواست‌های داده‌شده</button></div>
   ${list.length ? list.map((r) => `<div class="card">${avh(r.name, r.photo)}<div class="grow"><b>${esc(r.name || r.id)}</b><div class="sub">${esc(r.id)}</div></div>${S.sub == "in" ? `<button class="btn" onclick="ansReq('${esc(r.id)}',1)">قبول</button><button class="btn g" onclick="ansReq('${esc(r.id)}',0)">رد</button>` : `<span class="sub">در انتظار</span>`}</div>`).join("") : `<div class="empty">${S.sub == "in" ? "درخواست دریافتی ندارید." : "درخواستی نفرستاده‌اید."}</div>`}
@@ -887,11 +899,11 @@
   async function sendReq() {
     const id = $("#tid").value.trim();
     if (!id) return toast("آیدی را وارد کنید");
-    if (id == S.id) return toast("این آیدی خودتان است");
+    if (id == S.id || id.toLowerCase() == shortId(S.id)) return toast("این آیدی خودتان است");
     try {
-      const u = await sb(`vc_profiles?id=eq.${encodeURIComponent(id)}`);
+      const u = await findUser(id, sb);
       if (!u.length) return toast("کاربری با این آیدی پیدا نشد");
-      await sb("vc_requests", jb({ from_id: S.id, to_id: id }));
+      await sb("vc_requests", jb({ from_id: S.id, to_id: u[0].id }));
       log("درخواست مخاطب برای " + id);
       toast("درخواست ارسال شد");
       $("#tid").value = "";
@@ -1443,9 +1455,9 @@
     const id = $("#iv").value.trim();
     if (!id) return;
     try {
-      const u = await sb(`vc_profiles?id=eq.${encodeURIComponent(id)}`);
+      const u = await findUser(id, sb);
       if (!u.length) return toast("کاربری با این آیدی پیدا نشد");
-      await sb("vc_invites", jb({ room: R.id, from_id: S.id, from_name: S.name, to_id: id }));
+      await sb("vc_invites", jb({ room: R.id, from_id: S.id, from_name: S.name, to_id: u[0].id }));
       toast("دعوت ارسال شد");
       $("#iv").value = "";
     } catch (e) {
@@ -2741,6 +2753,12 @@
     roomState.msgSending = true;
     const b = $("#cbtn");
     if (b) b.disabled = true;
+    // فوراً نوار را خالی کن؛ عوض کردن فیلد، متن نیمه‌کاره‌ی کیبورد اندروید را هم پاک می‌کند
+    const focused = document.activeElement === input, fresh = input.cloneNode(false);
+    fresh.value = "";
+    input.replaceWith(fresh);
+    if (focused) fresh.focus();
+    cbi();
     try {
       const payload = { t: "chat", n: S.name, v, i: mid, r: rp };
       await new Promise((ok, no) => {
@@ -2756,18 +2774,13 @@
       if (R !== roomState) return;
       roomState.retry = null;
       addMsg(S.name, v, S.id, mid, rp);
-      if (input && input.value.trim() === v) {
-        const focused = document.activeElement === input;
-        if (focused) input.blur();
-        input.value = "";
-        if (focused) input.focus();
-      }
       if (roomState.reply === replyAtSend) roomState.reply = null;
       cbi();
       paintRP();
-      if (input && input.value.trim()) input.focus();
     } catch (e) {
       roomState.retry = { v, mid };
+      const box = $("#ci");
+      if (R === roomState && box && !box.value) box.value = v;
       if (R === roomState) toast("ارسال پیام انجام نشد؛ متن باقی ماند تا دوباره تلاش کنید");
     } finally {
       if (R === roomState) {
@@ -3195,6 +3208,7 @@
     const fid = R.cur.id, emb = c == 101 || c == 150;
     toast(emb ? "صاحب این ویدیو اجازه‌ی پخش در اپ را نداده؛ نتیجه‌ی دیگری را انتخاب کنید" : "این رسانه قابل پخش نیست" + (c ? " (کد " + c + ")" : "") + " · v8");
     const mine = R.cur.by == S.id;
+    if (!mine) setTimeout(() => toast("یوتیوب این ویدیو را روی گوشی شما باز نکرد" + (c ? " (کد " + c + ")" : "") + "؛ VPN را خاموش یا کشورش را عوض کنید"), 50);
     stopMedia();
     if (mine) {
       if (R.pq.length) nextQ();
