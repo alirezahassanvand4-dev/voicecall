@@ -700,3 +700,19 @@ html[data-th=cosmos] body:has(#room:not([hidden])) #room{background:#04040fe0}
 .pfx{flex:none;width:30px;height:30px;border-radius:50%;background:#ffffff20;color:#fff;font-size:20px;line-height:1;padding:0}
 .toast.plain{background:transparent!important;color:#fff!important;box-shadow:none!important;border:0!important;pointer-events:none}
 html[data-th="white"] .toast.plain{color:#000!important}
+
+/* پنجره خروج به سبک منوی تلگرام */
+.mask:has(.tgx){align-items:flex-end!important}
+.dlg:has(.tgx){width:calc(100% - 16px)!important;max-width:420px!important;margin:0 auto 10px!important;padding:6px 0!important;border-radius:16px!important}
+.dlg:has(.tgx) p{margin:0!important;padding:12px 20px!important;font-size:13px!important;opacity:.6}
+.dlg:has(.tgx) .row{flex-direction:column!important;gap:0!important;margin:0!important}
+.dlg:has(.tgx) .btn{width:100%!important;flex:none!important;background:transparent!important;box-shadow:none!important;border:0!important;border-top:1px solid rgba(128,128,128,.18)!important;border-radius:0!important;text-align:start!important;padding:15px 20px!important;font-weight:500!important;color:inherit!important}
+.dlg:has(.tgx) .btn.r{color:#e5484d!important}
+/* پنل اتاق: فاصله‌ی ردیف‌ها و حذف کادر لمس */
+#sb .li{margin-bottom:8px!important}
+#sb .top,#sb .li{-webkit-tap-highlight-color:transparent;user-select:none;outline:none}
+
+/* دکمه‌های افقی */
+.dlg:has(.tgx) .row{flex-direction:row!important;flex-wrap:nowrap!important;border-top:1px solid rgba(128,128,128,.18)}
+.dlg:has(.tgx) .btn{flex:1 1 0!important;width:auto!important;min-width:0!important;border-top:0!important;text-align:center!important;padding:14px 4px!important;font-size:13px!important;white-space:nowrap}
+.dlg:has(.tgx) .btn+.btn{border-inline-start:1px solid rgba(128,128,128,.18)!important}

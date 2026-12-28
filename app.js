@@ -59,32 +59,32 @@
   Object.defineProperty(globalThis, "I", { configurable: true, get: () => I });
 
   // src/app/02-storage.ts
-  var S2;
-  var save2;
+  var S;
+  var save;
   function __init2() {
     ;
-    S2 = { name: "", photo: "", id: "", legacyId: "", tab: "pub", sub: "in", act: [], cam: "", inv: [], out: [], rooms: { invited: [], history: [] }, contacts: [] };
+    S = { name: "", photo: "", id: "", legacyId: "", tab: "pub", sub: "in", act: [], cam: "", inv: [], out: [], rooms: { invited: [], history: [] }, contacts: [] };
     try {
-      Object.assign(S2, JSON.parse(localStorage.getItem("vc") || "{}"));
+      Object.assign(S, JSON.parse(localStorage.getItem("vc") || "{}"));
     } catch (e) {
     }
-    if (!S2.id) {
-      S2.id = "u" + Math.random().toString(36).slice(2, 8);
+    if (!S.id) {
+      S.id = "u" + Math.random().toString(36).slice(2, 8);
     }
-    if (!S2.name) S2.name = "کاربر " + S2.id.slice(1, 5);
+    if (!S.name) S.name = "کاربر " + S.id.slice(1, 5);
     ;
-    save2 = () => {
+    save = () => {
       try {
-        localStorage.setItem("vc", JSON.stringify(S2));
+        localStorage.setItem("vc", JSON.stringify(S));
       } catch (e) {
       }
     };
-    if (S2.app === "ویسکال") delete S2.app;
+    if (S.app === "ویسکال") delete S.app;
   }
-  Object.defineProperty(globalThis, "S", { configurable: true, get: () => S2, set: (v) => {
-    S2 = v;
+  Object.defineProperty(globalThis, "S", { configurable: true, get: () => S, set: (v) => {
+    S = v;
   } });
-  Object.defineProperty(globalThis, "save", { configurable: true, get: () => save2 });
+  Object.defineProperty(globalThis, "save", { configurable: true, get: () => save });
 
   // src/app/09-camera.ts
   function tile(id, name, track) {
@@ -133,17 +133,17 @@
     }]]);
   }
   async function camera(b) {
-    if (!R.lk) return toast2("اتصال LiveKit برقرار نیست");
-    if (!R.cam && R.cur && R.cur.k == "f") return toast2("ابتدا فیلم را ببندید");
+    if (!R.lk) return toast("اتصال LiveKit برقرار نیست");
+    if (!R.cam && R.cur && R.cur.k == "f") return toast("ابتدا فیلم را ببندید");
     try {
       await R.lk.localParticipant.setCameraEnabled(!R.cam);
       R.cam = !R.cam;
       if (b) b.textContent = R.cam ? "بستن" : "باز کردن";
       const pb = R.lk.localParticipant.getTrackPublication("camera");
-      if (R.cam && pb && pb.track) tile(S2.id, S2.name, pb.track);
-      else untile(S2.id);
+      if (R.cam && pb && pb.track) tile(S.id, S.name, pb.track);
+      else untile(S.id);
     } catch (e) {
-      toast2("دسترسی به دوربین ممکن نشد");
+      toast("دسترسی به دوربین ممکن نشد");
     }
   }
   function __init3() {
@@ -312,62 +312,6 @@
   Object.defineProperty(globalThis, "initTilt", { configurable: true, get: () => initTilt, set: (v) => {
     initTilt = v;
   } });
-
-  // src/app/24-avatars.ts
-  var AVATAR_COUNT = 16;
-  var avatarUrl = (n) => "av-" + String(n).padStart(2, "0") + ".webp";
-  function applyPhoto(photo) {
-    S.photo = photo;
-    S.photoTg = 0;
-    S.photoSet = 1;
-    save();
-    syncProfile();
-    setView();
-  }
-  function toData(url) {
-    return new Promise((ok, no) => {
-      const im = new Image();
-      im.onload = () => {
-        const c = document.createElement("canvas");
-        c.width = c.height = 256;
-        c.getContext("2d").drawImage(im, 0, 0, 256, 256);
-        ok(c.toDataURL("image/jpeg", 0.85));
-      };
-      im.onerror = no;
-      im.src = url;
-    });
-  }
-  function openAvatars() {
-    let chosen = 0;
-    const items = Array.from({ length: AVATAR_COUNT }, (_, i) => `<img data-av="${i + 1}" src="${avatarUrl(i + 1)}" loading="lazy" alt="آواتار ${i + 1}" style="width:100%;border-radius:50%;border:3px solid transparent">`).join("");
-    const btns = [["لغو", "g"], ["تأیید", "", async () => {
-      if (!chosen) return;
-      try {
-        const data = await toData(avatarUrl(chosen));
-        if (!String(S.photo).startsWith("data:") || !S.avatar) {
-          S.prevPhoto = S.photo || "";
-        }
-        S.avatar = chosen;
-        applyPhoto(data);
-      } catch (e) {
-        toast("آواتار بارگذاری نشد");
-      }
-    }]];
-    if (S.avatar) btns.push(["عکس قبلی", "g", () => {
-      S.avatar = 0;
-      applyPhoto(S.prevPhoto || "");
-    }]);
-    dlg(`<p>آواتارها</p><img id="avp" alt="" hidden style="width:96px;border-radius:50%;margin:0 auto 8px;display:block"><div id="avg" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-height:45vh;overflow:auto">${items}</div>`, btns);
-    document.querySelector("#avg").addEventListener("click", (ev) => {
-      const im = ev.target.closest("[data-av]");
-      if (!im) return;
-      chosen = Number(im.dataset.av);
-      document.querySelectorAll("#avg img").forEach((x) => x.style.borderColor = x === im ? "#a855f7" : "transparent");
-      const p = document.querySelector("#avp");
-      p.src = im.src;
-      p.hidden = false;
-    });
-  }
 
   // src/app/18-gamenet.ts
   var PK_FEED;
@@ -578,7 +522,7 @@
   function pkPlay(slug) {
     const g = PK.by.get(slug);
     if (!g) return;
-    if (g.device == "desktop" && pkTouch()) return toast2("این بازی فقط برای کامپیوتر است");
+    if (g.device == "desktop" && pkTouch()) return toast("این بازی فقط برای کامپیوتر است");
     pkClose();
     const d = document.createElement("div");
     d.id = "pkp";
@@ -809,7 +753,7 @@
     return `<div class="li"><span>وضعیت اینترنت ROYAL</span><span style="display:flex;align-items:center;gap:8px"><span class="sub" id="nett">در حال بررسی…</span><i class="nd n" id="netd" style="width:8px;height:8px"></i></span></div>`;
   }
   function netLine() {
-    const m = R && R.M.get(S2.id);
+    const m = R && R.M.get(S.id);
     return `<div class="li"><span>وضعیت اینترنت شما</span><span style="display:flex;align-items:center;gap:8px"><span class="sub">${{ g: "متصل", y: "ناپایدار", r: "قطع اتصال", n: "در حال بررسی…" }[m ? qc(m) : "n"]}</span><i class="nd ${m ? qc(m) : "n"}" style="width:8px;height:8px"></i></span></div>`;
   }
   async function netProbe() {
@@ -853,13 +797,13 @@
     if ($("#netd")) NETT = setTimeout(netProbe, 8e3);
   }
   function nav() {
-    $("#nav").innerHTML = [["pub", "اتاق عمومی"], ["prv", "اتاق خصوصی"], ["game", "گیم‌نت"], ["set", "تنظیمات"]].map(([k, l]) => `<button data-k="${k}" class="${S2.tab == k ? "on" : ""}${TAPK == k ? " tap" : ""}" style="--tc:${NC[k]}" onclick="go('${k}')"><span class="ni">${I4[k]}<i class="sw"></i></span><span class="nl">${l}</span></button>`).join("");
-    $("#fab").style.display = S2.tab == "pub" ? "flex" : "none";
+    $("#nav").innerHTML = [["pub", "اتاق عمومی"], ["prv", "اتاق خصوصی"], ["game", "گیم‌نت"], ["set", "تنظیمات"]].map(([k, l]) => `<button data-k="${k}" class="${S.tab == k ? "on" : ""}${TAPK == k ? " tap" : ""}" style="--tc:${NC[k]}" onclick="go('${k}')"><span class="ni">${I4[k]}<i class="sw"></i></span><span class="nl">${l}</span></button>`).join("");
+    $("#fab").style.display = S.tab == "pub" ? "flex" : "none";
   }
   function go(t) {
     TAPK = t;
-    S2.tab = t;
-    save2();
+    S.tab = t;
+    save();
     render();
     setTimeout(() => {
       TAPK = "";
@@ -868,19 +812,19 @@
   function render() {
     $("#hd").textContent = appName();
     nav();
-    ({ pub: pubView, prv: prvView, set: setView2, game: gameView })[S2.tab]();
+    ({ pub: pubView, prv: prvView, set: setView, game: gameView })[S.tab]();
   }
   function gameView() {
-    $("#main").innerHTML = `<h2 class="gw">خوش آمدی، ${esc(S2.name)}</h2><section class="gn-card"><div class="gn-copy"><h2>مافیا رویال</h2><p>بازی گروهی پر از نقش‌های مخفی، شب و روز، رأی‌گیری، صدا و چت.</p><div class="gn-tags"><span>۲۱ نقش</span><span>صدا و چت</span><span>بدون ثبت‌نام مجدد</span></div><button class="gn-start" onclick="launchMafia()">شروع بازی</button></div><div class="gn-cover" role="img" aria-label="تصویر مافیا رویال"></div></section>${pkSection()}`;
+    $("#main").innerHTML = `<h2 class="gw">خوش آمدی، ${esc(S.name)}</h2><section class="gn-card"><div class="gn-copy"><h2>مافیا رویال</h2><p>بازی گروهی پر از نقش‌های مخفی، شب و روز، رأی‌گیری، صدا و چت.</p><div class="gn-tags"><span>۲۱ نقش</span><span>صدا و چت</span><span>بدون ثبت‌نام مجدد</span></div><button class="gn-start" onclick="launchMafia()">شروع بازی</button></div><div class="gn-cover" role="img" aria-label="تصویر مافیا رویال"></div></section>${pkSection()}`;
     pkInit();
   }
   function launchMafia() {
     if (!sharedIdentityReady) {
-      toast2("ورود مشترک هنوز آماده نیست؛ تنظیمات احراز هویت سرور باید فعال شود.");
+      toast("ورود مشترک هنوز آماده نیست؛ تنظیمات احراز هویت سرور باید فعال شود.");
       return;
     }
     const frame = document.getElementById("gnFrame");
-    if (!frame) return toast2("بخش بازی آماده اتصال نهایی سرور است");
+    if (!frame) return toast("بخش بازی آماده اتصال نهایی سرور است");
     frame.classList.add("open");
     const f = document.getElementById("gnGameFrame");
     if (!f.dataset.loaded) {
@@ -896,77 +840,77 @@
     const draw = () => {
       const L = (a, e) => a.length ? a.map((r) => `<div class="card"><div class="grow"><b>${esc(r.name || r.id)}</b><div class="sub">${esc(r.date || "")}</div></div><button class="btn" onclick="enterRoom({id:'${esc(r.id)}',role:'member'})">ورود</button></div>`).join("") : `<div class="empty">${e}</div>`;
       prune();
-      $("#main").innerHTML = `<h2>اتاق‌هایی که دعوت شده‌اید</h2>${L(S2.rooms.invited, "دعوتی ندارید.")}<h2 style="margin-top:20px">تاریخچه اتاق‌ها</h2>${L(S2.rooms.history, "هنوز در اتاقی نبوده‌اید.")}`;
+      $("#main").innerHTML = `<h2>اتاق‌هایی که دعوت شده‌اید</h2>${L(S.rooms.invited, "دعوتی ندارید.")}<h2 style="margin-top:20px">تاریخچه اتاق‌ها</h2>${L(S.rooms.history, "هنوز در اتاقی نبوده‌اید.")}`;
     };
     draw();
     try {
-      const r = await sb(`vc_invites?to_id=eq.${S2.id}&created=gte.${encodeURIComponent(new Date(Date.now() - 6e5).toISOString())}&order=created.desc&limit=20`);
-      S2.rooms.invited = r.map((x) => ({ id: x.room, name: "دعوت از " + x.from_name, date: new Date(x.created).toLocaleString(LOC()), ts: Date.parse(x.created) })).filter((x, i, a) => a.findIndex((y) => y.id == x.id) == i);
-      save2();
-      if (S2.tab == "pub") draw();
+      const r = await sb(`vc_invites?to_id=eq.${S.id}&created=gte.${encodeURIComponent(new Date(Date.now() - 6e5).toISOString())}&order=created.desc&limit=20`);
+      S.rooms.invited = r.map((x) => ({ id: x.room, name: "دعوت از " + x.from_name, date: new Date(x.created).toLocaleString(LOC()), ts: Date.parse(x.created) })).filter((x, i, a) => a.findIndex((y) => y.id == x.id) == i);
+      save();
+      if (S.tab == "pub") draw();
     } catch (e) {
       if (!window.IE) {
         window.IE = 1;
-        toast2("دریافت دعوت‌ها ناموفق: " + e.message);
+        toast("دریافت دعوت‌ها ناموفق: " + e.message);
       }
     }
   }
   async function loadPrv() {
     try {
-      const r = await sb(`vc_requests?or=(from_id.eq.${S2.id},to_id.eq.${S2.id})&status=neq.rejected&order=created.desc`);
-      const ids = [...new Set(r.flatMap((x) => [x.from_id, x.to_id]).filter((i) => i != S2.id))];
+      const r = await sb(`vc_requests?or=(from_id.eq.${S.id},to_id.eq.${S.id})&status=neq.rejected&order=created.desc`);
+      const ids = [...new Set(r.flatMap((x) => [x.from_id, x.to_id]).filter((i) => i != S.id))];
       const pf = ids.length ? await sb(`vc_profiles?id=in.(${ids.join(",")})`) : [];
       const nm = Object.fromEntries(pf.map((p) => [p.id, p]));
       const w = (id) => ({ id, name: (nm[id] || {}).name || id, photo: (nm[id] || {}).photo || "" });
-      S2.inv = r.filter((x) => x.to_id == S2.id && x.status == "pending").map((x) => w(x.from_id));
-      S2.out = r.filter((x) => x.from_id == S2.id && x.status == "pending").map((x) => w(x.to_id));
-      S2.contacts = r.filter((x) => x.status == "accepted").map((x) => w(x.from_id == S2.id ? x.to_id : x.from_id));
+      S.inv = r.filter((x) => x.to_id == S.id && x.status == "pending").map((x) => w(x.from_id));
+      S.out = r.filter((x) => x.from_id == S.id && x.status == "pending").map((x) => w(x.to_id));
+      S.contacts = r.filter((x) => x.status == "accepted").map((x) => w(x.from_id == S.id ? x.to_id : x.from_id));
     } catch (e) {
-      toast2(e.message);
+      toast(e.message);
     }
   }
   function prvView() {
     const draw = () => {
-      const list = S2.sub == "in" ? S2.inv : S2.out;
-      $("#main").innerHTML = `<div class="sub" style="margin-bottom:8px">آیدی شما: <b style="color:var(--t)">${S2.id}</b> <button class="btn g" style="padding:3px 10px;font-size:12px" onclick="navigator.clipboard&&navigator.clipboard.writeText('${S2.id}');toast('کپی شد')">کپی</button></div>
+      const list = S.sub == "in" ? S.inv : S.out;
+      $("#main").innerHTML = `<div class="sub" style="margin-bottom:8px">آیدی شما: <b style="color:var(--t)">${S.id}</b> <button class="btn g" style="padding:3px 10px;font-size:12px" onclick="navigator.clipboard&&navigator.clipboard.writeText('${S.id}');toast('کپی شد')">کپی</button></div>
   <div style="display:flex;gap:8px"><input id="tid" placeholder="آیدی کاربر"><button class="btn" onclick="sendReq()" style="flex:none">درخواست</button></div>
-  <div class="seg"><button class="${S2.sub == "in" ? "on" : ""}" onclick="S.sub='in';draw2()">درخواست‌های دریافتی</button><button class="${S2.sub == "out" ? "on" : ""}" onclick="S.sub='out';draw2()">درخواست‌های داده‌شده</button></div>
-  ${list.length ? list.map((r) => `<div class="card">${avh(r.name, r.photo)}<div class="grow"><b>${esc(r.name || r.id)}</b><div class="sub">${esc(r.id)}</div></div>${S2.sub == "in" ? `<button class="btn" onclick="ansReq('${esc(r.id)}',1)">قبول</button><button class="btn g" onclick="ansReq('${esc(r.id)}',0)">رد</button>` : `<span class="sub">در انتظار</span>`}</div>`).join("") : `<div class="empty">${S2.sub == "in" ? "درخواست دریافتی ندارید." : "درخواستی نفرستاده‌اید."}</div>`}
-  <h2 style="margin-top:18px">مخاطبین</h2>${S2.contacts.length ? S2.contacts.map((c) => `<div class="card"><span class="${ONL.has(c.id) ? "onl" : ""}">${avh(c.name, c.photo)}</span><div class="grow"><b>${esc(c.name)}</b></div><button class="btn" onclick="callContact('${esc(c.id)}')">تماس</button></div>`).join("") : `<div class="empty">هنوز مخاطبی ندارید.</div>`}`;
+  <div class="seg"><button class="${S.sub == "in" ? "on" : ""}" onclick="S.sub='in';draw2()">درخواست‌های دریافتی</button><button class="${S.sub == "out" ? "on" : ""}" onclick="S.sub='out';draw2()">درخواست‌های داده‌شده</button></div>
+  ${list.length ? list.map((r) => `<div class="card">${avh(r.name, r.photo)}<div class="grow"><b>${esc(r.name || r.id)}</b><div class="sub">${esc(r.id)}</div></div>${S.sub == "in" ? `<button class="btn" onclick="ansReq('${esc(r.id)}',1)">قبول</button><button class="btn g" onclick="ansReq('${esc(r.id)}',0)">رد</button>` : `<span class="sub">در انتظار</span>`}</div>`).join("") : `<div class="empty">${S.sub == "in" ? "درخواست دریافتی ندارید." : "درخواستی نفرستاده‌اید."}</div>`}
+  <h2 style="margin-top:18px">مخاطبین</h2>${S.contacts.length ? S.contacts.map((c) => `<div class="card"><span class="${ONL.has(c.id) ? "onl" : ""}">${avh(c.name, c.photo)}</span><div class="grow"><b>${esc(c.name)}</b></div><button class="btn" onclick="callContact('${esc(c.id)}')">تماس</button></div>`).join("") : `<div class="empty">هنوز مخاطبی ندارید.</div>`}`;
     };
     window.draw2 = draw;
     draw();
     loadPrv().then(() => {
-      if (S2.tab == "prv") draw();
+      if (S.tab == "prv") draw();
     });
   }
   async function sendReq() {
     const id = $("#tid").value.trim();
-    if (!id) return toast2("آیدی را وارد کنید");
-    if (id == S2.id) return toast2("این آیدی خودتان است");
+    if (!id) return toast("آیدی را وارد کنید");
+    if (id == S.id) return toast("این آیدی خودتان است");
     try {
       const u = await sb(`vc_profiles?id=eq.${encodeURIComponent(id)}`);
-      if (!u.length) return toast2("کاربری با این آیدی پیدا نشد");
-      await sb("vc_requests", jb({ from_id: S2.id, to_id: id }));
+      if (!u.length) return toast("کاربری با این آیدی پیدا نشد");
+      await sb("vc_requests", jb({ from_id: S.id, to_id: id }));
       log("درخواست مخاطب برای " + id);
-      toast2("درخواست ارسال شد");
+      toast("درخواست ارسال شد");
       $("#tid").value = "";
       prvView();
     } catch (e) {
-      toast2(e.code == 409 ? "قبلاً درخواست داده‌اید" : e.message);
+      toast(e.code == 409 ? "قبلاً درخواست داده‌اید" : e.message);
     }
   }
   async function ansReq(id, ok) {
     try {
-      await sb(`vc_requests?from_id=eq.${id}&to_id=eq.${S2.id}`, { method: "PATCH", body: JSON.stringify({ status: ok ? "accepted" : "rejected" }) });
+      await sb(`vc_requests?from_id=eq.${id}&to_id=eq.${S.id}`, { method: "PATCH", body: JSON.stringify({ status: ok ? "accepted" : "rejected" }) });
       log((ok ? "قبول" : "رد") + " درخواست " + id);
       prvView();
     } catch (e) {
-      toast2(e.message);
+      toast(e.message);
     }
   }
-  function setView2() {
-    $("#main").innerHTML = `<div class="rybrand">ROYAL</div><div class="pf"><div class="pw">${avh(S2.name, S2.photo)}<button class="pen" onclick="editMenu()">${I.pen}</button></div><b style="font-size:18px">${esc(S2.name)}</b></div>
+  function setView() {
+    $("#main").innerHTML = `<div class="rybrand">ROYAL</div><div class="pf"><div class="pw">${avh(S.name, S.photo)}<button class="pen" onclick="editMenu()">${I.pen}</button></div><b style="font-size:18px">${esc(S.name)}</b></div>
  <div class="list">${netRow()}${langRow()}<div class="li" onclick="supp()">ارتباط با پشتیبانی<span class="sub">›</span></div><div class="li" onclick="actv()">فعالیت<span class="sub">›</span></div></div><div id="thw">${thHtml()}</div><div id="ryBox"></div><div id="ownr"></div>
  <input type="file" id="pf" accept="image/*" hidden onchange="setPhoto(this.files[0])">`;
     loadThemes();
@@ -975,25 +919,23 @@
     RY2.drawSettings();
   }
   function editMenu() {
-    dlg("", [["تغییر عکس", "", () => {
+    dlg('<p class="tgx">ویرایش پروفایل</p>', [["تغییر عکس", "", () => {
       $("#pf").click();
-    }], ["آواتارها", "", () => {
-      setTimeout(openAvatars, 0);
     }], ["تغییر نام", "", () => {
       setTimeout(nameDlg, 0);
     }], ["بستن", "g"]]);
   }
   function nameDlg() {
-    dlg(`<p>نام جدید</p><input id="nn" value="${esc(S2.name)}" maxlength="30">`, [["تایید", "", () => {
+    dlg(`<p>نام جدید</p><input id="nn" value="${esc(S.name)}" maxlength="30">`, [["تایید", "", () => {
       const v = $("#nn").value.trim();
       if (!v) return false;
-      S2.name = v;
-      S2.nameTg = 0;
-      S2.nameSet = 1;
+      S.name = v;
+      S.nameTg = 0;
+      S.nameSet = 1;
       log("تغییر نام");
-      save2();
-      syncProfile2();
-      setView2();
+      save();
+      syncProfile();
+      setView();
     }], ["لغو", "g"]]);
   }
   function setPhoto(f) {
@@ -1004,23 +946,23 @@
       c.width = c.height = 256;
       const x = c.getContext("2d"), s = Math.min(im.width, im.height);
       x.drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, 0, 0, 256, 256);
-      S2.photo = c.toDataURL("image/jpeg", 0.8);
-      S2.photoTg = 0;
-      S2.photoSet = 1;
+      S.photo = c.toDataURL("image/jpeg", 0.8);
+      S.photoTg = 0;
+      S.photoSet = 1;
       log("تغییر عکس");
-      save2();
-      syncProfile2();
-      setView2();
+      save();
+      syncProfile();
+      setView();
     };
     im.src = URL.createObjectURL(f);
   }
   function supp() {
-    CONFIG.SUPPORT ? window.open(CONFIG.SUPPORT, "_blank") : toast2("لینک پشتیبانی هنوز تنظیم نشده");
+    CONFIG.SUPPORT ? window.open(CONFIG.SUPPORT, "_blank") : toast("لینک پشتیبانی هنوز تنظیم نشده");
   }
   function actv() {
     prune();
-    save2();
-    dlg(`<p><b>فعالیت</b></p>${S2.act.length ? S2.act.map((a) => `<div class="li"><span>${esc(a.t)}</span><span class="sub">${a.d}</span></div>`).join("") : '<div class="empty">فعالیتی ثبت نشده.</div>'}`, [["بستن", "g"]]);
+    save();
+    dlg(`<p><b>فعالیت</b></p>${S.act.length ? S.act.map((a) => `<div class="li"><span>${esc(a.t)}</span><span class="sub">${a.d}</span></div>`).join("") : '<div class="empty">فعالیتی ثبت نشده.</div>'}`, [["بستن", "g"]]);
   }
   function __init6() {
     ;
@@ -1122,8 +1064,8 @@
   Object.defineProperty(globalThis, "ansReq", { configurable: true, get: () => ansReq, set: (v) => {
     ansReq = v;
   } });
-  Object.defineProperty(globalThis, "setView", { configurable: true, get: () => setView2, set: (v) => {
-    setView2 = v;
+  Object.defineProperty(globalThis, "setView", { configurable: true, get: () => setView, set: (v) => {
+    setView = v;
   } });
   Object.defineProperty(globalThis, "editMenu", { configurable: true, get: () => editMenu, set: (v) => {
     editMenu = v;
@@ -1230,7 +1172,7 @@
   function ringMissed() {
     const c = RING;
     ringHide();
-    if (c) toast2("تماس بی‌پاسخ از " + (c.name || ""));
+    if (c) toast("تماس بی‌پاسخ از " + (c.name || ""));
   }
   function ringAccept() {
     const c = RING;
@@ -1258,32 +1200,32 @@
     });
   }
   async function callContact(id) {
-    const c = S2.contacts.find((x) => x.id == id);
+    const c = S.contacts.find((x) => x.id == id);
     if (!c) return;
-    const room = "dm-" + [S2.id, c.id].sort().join("-");
+    const room = "dm-" + [S.id, c.id].sort().join("-");
     if (!await RY2.gate()) return;
     if (ONL.has(c.id)) {
-      sendTo(c.id, "ring", { from: S2.id, name: S2.name, photo: S2.photo, room });
-      toast2("در حال زنگ زدن به " + c.name + "…");
-    } else toast2(c.name + " آنلاین نیست");
+      sendTo(c.id, "ring", { from: S.id, name: S.name, photo: S.photo, room });
+      toast("در حال زنگ زدن به " + c.name + "…");
+    } else toast(c.name + " آنلاین نیست");
     enterRoom({ id: room, role: "member", priv: 1, host: 1 });
   }
   function initRT() {
     try {
-      if (!window.supabase?.createClient || !S2.id) return;
+      if (!window.supabase?.createClient || !S.id) return;
       RT = window.supabase.createClient(CONFIG.SB_URL, CONFIG.SB_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
-      const mine = RT.channel("u-" + S2.id);
+      const mine = RT.channel("u-" + S.id);
       mine.on("broadcast", { event: "ring" }, ({ payload: p }) => {
-        if (!p || !p.from || p.from == S2.id || !/^dm-[\w-]+$/.test(p.room || "")) return;
+        if (!p || !p.from || p.from == S.id || !/^dm-[\w-]+$/.test(p.room || "")) return;
         if (RING) return;
         ringShow(p);
-      }).on("broadcast", { event: "decline" }, ({ payload: p }) => toast2(p && p.reason || "تماس را قطع کرد")).on("broadcast", { event: "answer" }, () => {
+      }).on("broadcast", { event: "decline" }, ({ payload: p }) => toast(p && p.reason || "تماس را قطع کرد")).on("broadcast", { event: "answer" }, () => {
       }).subscribe();
-      PRES = RT.channel("vc-online", { config: { presence: { key: S2.id } } });
+      PRES = RT.channel("vc-online", { config: { presence: { key: S.id } } });
       PRES.on("presence", { event: "sync" }, () => {
         const st = PRES.presenceState();
         ONL = new Map(Object.entries(st).map(([k, v]) => [k, (v[0] || {}).where || "vc"]));
-        if (S2.tab === "prv" && window.draw2) window.draw2();
+        if (S.tab === "prv" && window.draw2) window.draw2();
       }).subscribe((s) => {
         if (s == "SUBSCRIBED") {
           lastWhere = myWhere();
@@ -1408,7 +1350,7 @@
     const h = document.createElement("div");
     h.className = "sheet";
     if (R.sp == "q") h.innerHTML = qPanel();
-    else h.innerHTML = `${people()}<div class="li bar" onclick="chatSet()"><span>تنظیمات چت</span><span class="sub">›</span></div>${netLine()}${tg("حذف نویز", R.ns, "toggleNS()")}${tg("حالت هدفون (کیفیت بهتر صدا)", R.hp, "toggleHP()")}<div class="li"><span>حالت روز</span><span class="thr"><i class="th gold${S2.theme == "gold" ? " on" : ""}" onclick="setTh('gold')"></i><i class="th cosmos${S2.theme == "cosmos" ? " on" : ""}" onclick="setTh('cosmos')"></i><i class="th rainbow${S2.theme == "rainbow" ? " on" : ""}" onclick="setTh('rainbow')"></i><div class="tg ${$("#room").classList.contains("day") ? "on" : ""}" onclick="$('#room').classList.toggle('day');this.classList.toggle('on')"></div></span></div>
+    else h.innerHTML = `${people()}<div class="li bar" onclick="chatSet()"><span>تنظیمات چت</span><span class="sub">›</span></div>${netLine()}${tg("حذف نویز", R.ns, "toggleNS()")}${tg("حالت هدفون (کیفیت بهتر صدا)", R.hp, "toggleHP()")}<div class="li"><span>حالت روز</span><span class="thr"><i class="th gold${S.theme == "gold" ? " on" : ""}" onclick="setTh('gold')"></i><i class="th cosmos${S.theme == "cosmos" ? " on" : ""}" onclick="setTh('cosmos')"></i><i class="th rainbow${S.theme == "rainbow" ? " on" : ""}" onclick="setTh('rainbow')"></i><div class="tg ${$("#room").classList.contains("day") ? "on" : ""}" onclick="$('#room').classList.toggle('day');this.classList.toggle('on')"></div></span></div>
  
  <div class="li"><span>لینک اتاق</span><button onclick="copyLink()">کپی</button></div>
  ${adm ? `<h3>مدیریت</h3><div class="li"><span>صف (بازی دسته‌جمعی)</span><button onclick="qOpen()">صف</button></div><div class="li"><span>دعوت با آیدی</span></div><div style="display:flex;gap:6px"><input id="iv" placeholder="آیدی دوست"><button class="btn" onclick="invite()">دعوت</button></div>
@@ -1460,19 +1402,19 @@
   }
   function copyLink() {
     const l = roomLink();
-    (navigator.clipboard ? navigator.clipboard.writeText(l) : Promise.reject()).then(() => toast2("لینک کپی شد"), () => dlg(`<p>لینک اتاق</p><input value="${l}" onfocus="this.select()">`, [["بستن", "g"]]));
+    (navigator.clipboard ? navigator.clipboard.writeText(l) : Promise.reject()).then(() => toast("لینک کپی شد"), () => dlg(`<p>لینک اتاق</p><input value="${l}" onfocus="this.select()">`, [["بستن", "g"]]));
   }
   async function invite() {
     const id = $("#iv").value.trim();
     if (!id) return;
     try {
       const u = await sb(`vc_profiles?id=eq.${encodeURIComponent(id)}`);
-      if (!u.length) return toast2("کاربری با این آیدی پیدا نشد");
-      await sb("vc_invites", jb({ room: R.id, from_id: S2.id, from_name: S2.name, to_id: id }));
-      toast2("دعوت ارسال شد");
+      if (!u.length) return toast("کاربری با این آیدی پیدا نشد");
+      await sb("vc_invites", jb({ room: R.id, from_id: S.id, from_name: S.name, to_id: id }));
+      toast("دعوت ارسال شد");
       $("#iv").value = "";
     } catch (e) {
-      toast2(e.message);
+      toast(e.message);
     }
   }
   function setChat() {
@@ -1484,7 +1426,7 @@
     R.M.forEach((p) => {
       if (!p.me && !["owner", "admin"].includes(p.role)) p.blk = !!v;
     });
-    toast2(v ? "همه ساکت شدند" : "همه آزاد شدند");
+    toast(v ? "همه ساکت شدند" : "همه آزاد شدند");
     reSheet();
   }
   function muteOne(id) {
@@ -1586,14 +1528,14 @@
       await Promise.race([initSharedIdentity(), new Promise((r) => setTimeout(r, 8e3))]);
     } catch (e) {
     }
-    syncProfile2();
+    syncProfile();
     loadThemes();
     initRT();
     if (!sharedIdentityReady) console.warn("برای فعال‌شدن ورود مشترک، Anonymous Sign-ins را در Supabase پروژه مافیا فعال کنید.");
-    if (!R && S2.tab === "pub") pubView();
+    if (!R && S.tab === "pub") pubView();
     setInterval(() => {
       prune();
-      if (S2.tab === "pub" && !R) pubView();
+      if (S.tab === "pub" && !R) pubView();
     }, 3e4);
   }
   function __init9() {
@@ -1613,7 +1555,7 @@
     pfClose();
     const p = R.M.get(id);
     if (!p) return;
-    const self = id == S2.id;
+    const self = id == S.id;
     const o = document.createElement("div");
     o.id = "pfo";
     o.className = "pfo";
@@ -1647,15 +1589,15 @@
     VOLX = {
       m: /* @__PURE__ */ new Map(),
       get(id) {
-        const v = (S2.vols || {})[id];
+        const v = (S.vols || {})[id];
         return v >= 1 && v <= 200 ? v : 100;
       },
       set(id, v) {
         v = Math.max(1, Math.min(200, Math.round(+v) || 100));
-        if (!S2.vols) S2.vols = {};
-        if (v == 100) delete S2.vols[id];
-        else S2.vols[id] = v;
-        save2();
+        if (!S.vols) S.vols = {};
+        if (v == 100) delete S.vols[id];
+        else S.vols[id] = v;
+        save();
         this.apply(id);
         return v;
       },
@@ -1760,11 +1702,11 @@
   }
   function rollDice() {
     if (!R.q || R.q.mode != "dice") return;
-    if (!(qCtl() || R.q.allow == S2.id)) return toast2("نوبت تو نیست؛ منتظر تایید گرداننده");
+    if (!(qCtl() || R.q.allow == S.id)) return toast("نوبت تو نیست؛ منتظر تایید گرداننده");
     const v = 1 + crypto.getRandomValues(new Uint32Array(1))[0] % 6;
-    showDice(S2.name, v);
-    bc({ t: "dice", v, n: S2.name });
-    if (!qCtl() && R.q.allow == S2.id) {
+    showDice(S.name, v);
+    bc({ t: "dice", v, n: S.name });
+    if (!qCtl() && R.q.allow == S.id) {
       R.q.allow = null;
       bc({ t: "qa" });
       qRender();
@@ -1889,9 +1831,16 @@
   }
   async function mic(on) {
     on = on === void 0 ? !R.mic : on;
-    if (on && R.blocked) return toast2("مدیر شما را ساکت کرده است");
+    if (on && R.blocked) return toast("مدیر شما را ساکت کرده است");
     if (R.micBusy) return;
     R.micBusy = 1;
+    const watchdog = setTimeout(() => {
+      if (R) {
+        R.micBusy = 0;
+        R.lkMicPromise = null;
+        toast("میکروفون جواب نداد؛ دوباره بزنید");
+      }
+    }, 1e4);
     if (on && !R.lkMicEnabled) {
       $("#bm").classList.add("on");
       $("#bm").classList.remove("off");
@@ -1899,7 +1848,7 @@
     }
     try {
       if (on && !R.lkMicEnabled && await micState() == "denied") {
-        toast2(MIC_DENIED);
+        toast(MIC_DENIED);
         return;
       }
       if (!R) return;
@@ -1944,8 +1893,9 @@
       $("#bm").classList.toggle("off", !on);
       drawMem();
     } catch (e) {
-      toast2(micMsg(e));
+      toast(micMsg(e));
     } finally {
+      clearTimeout(watchdog);
       if (R) {
         R.micBusy = 0;
         const b = $("#bm");
@@ -1998,7 +1948,7 @@
   var mdOf;
   function thumb() {
     return new Promise((ok) => {
-      const p = S2.photo;
+      const p = S.photo;
       if (!p) return ok("");
       const fb = /^https:/.test(p) && p.length < 500 ? p : "";
       const i = new Image();
@@ -2061,7 +2011,7 @@
         R.lk = null;
       }
       R.lkMicEnabled = false;
-      const tP = RY2.api("token", { room: R.id, name: S2.name, identity: S2.id, host: !!R.host });
+      const tP = RY2.api("token", { room: R.id, name: S.name, identity: S.id, host: !!R.host });
       tP.catch(() => {
       });
       await loadLK();
@@ -2107,8 +2057,8 @@
       });
       room.on(L.RoomEvent.ActiveSpeakersChanged, (sp) => {
         const b = $("#bm");
-        if (b) b.classList.toggle("talk", sp.some((s) => s.identity == S2.id));
-        noteLoop(sp.some((s) => s.identity == S2.id));
+        if (b) b.classList.toggle("talk", sp.some((s) => s.identity == S.id));
+        noteLoop(sp.some((s) => s.identity == S.id));
         R.spk = new Set(sp.map((s) => s.identity));
         document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("sp", R.spk.has(c.dataset.id)));
       });
@@ -2134,10 +2084,10 @@
         if (tr.kind == "video") untile(p.identity);
       });
       room.on(L.RoomEvent.LocalTrackPublished, (pub) => {
-        if (pub.kind == "video" && pub.track) tile(S2.id, S2.name, pub.track);
+        if (pub.kind == "video" && pub.track) tile(S.id, S.name, pub.track);
       });
       room.on(L.RoomEvent.LocalTrackUnpublished, (pub) => {
-        if (pub.kind == "video") untile(S2.id);
+        if (pub.kind == "video") untile(S.id);
       });
       room.on(L.RoomEvent.TrackMuted, (pub, p) => {
         if (pub.kind == "video") untile(p.identity);
@@ -2195,7 +2145,7 @@
         if (!R.M.has(p.identity)) add(p);
         const from = R.M.get(p.identity), A = ["owner", "admin"], adm = A.includes(mdOf(p).role) || from && A.includes(from.role), ok = adm || R.mem;
         if (d.t == "chat") {
-          if (typeof d.v == "string" && p.identity !== S2.id) {
+          if (typeof d.v == "string" && p.identity !== S.id) {
             const r = d.r && typeof d.r == "object" && typeof d.r.v == "string" ? { n: String(d.r.n || "").slice(0, 30), v: d.r.v.slice(0, 80) } : null;
             addMsg(String(d.n || p.name || "").slice(0, 30), d.v, p.identity, typeof d.i == "string" && /^[\w-]{1,24}$/.test(d.i) ? d.i : "", r);
           }
@@ -2205,7 +2155,7 @@
         } else if (d.t == "prof" && from) {
           if (okPh(d.p)) from.photo = d.p;
           drawMem();
-        } else if (d.t == "need" && p.identity !== S2.id && (isAdm() || R.cur && R.cur.by == S2.id)) sendState(p.identity);
+        } else if (d.t == "need" && p.identity !== S.id && (isAdm() || R.cur && R.cur.by == S.id)) sendState(p.identity);
         else if ((ok || d.ps && !R.cur && Date.now() - (R.joinAt || 0) < 9e4) && d.t == "media") {
           const yid = typeof d.id == "string" && /^[\w-]{11}$/.test(d.id) ? d.id : "", uu = okUrl(d.u) ? d.u : "", kk = d.k == "f" ? "f" : "m";
           if ((yid || uu) && !(kk == "f" && R.cam)) {
@@ -2249,14 +2199,14 @@
         else if (adm && d.t == "mem") {
           R.mem = d.v;
           drawMem();
-        } else if (adm && (d.t == "muteall" && !isAdm() || d.t == "mute" && d.id == S2.id)) {
+        } else if (adm && (d.t == "muteall" && !isAdm() || d.t == "mute" && d.id == S.id)) {
           R.blocked = true;
           if (R.mic) mic(false);
-          toast2("مدیر شما را ساکت کرد");
-        } else if (adm && (d.t == "unmuteall" || d.t == "unmute" && d.id == S2.id)) {
+          toast("مدیر شما را ساکت کرد");
+        } else if (adm && (d.t == "unmuteall" || d.t == "unmute" && d.id == S.id)) {
           if (R.blocked) {
             R.blocked = false;
-            toast2("اجازه صحبت دارید");
+            toast("اجازه صحبت دارید");
           }
         } else if (mdOf(p).role == "owner" && d.t == "unadmin") {
           const m = R.M.get(d.id);
@@ -2299,7 +2249,7 @@
               b.classList.add("off");
             }
             drawMem();
-            toast2(micMsg(e));
+            toast(micMsg(e));
           }
         });
       }
@@ -2310,7 +2260,7 @@
         drawMem();
       }
     } catch (e) {
-      toast2("اتصال LiveKit برقرار نشد: " + (e.message || ""));
+      toast("اتصال LiveKit برقرار نشد: " + (e.message || ""));
     }
   }
   function __init13() {
@@ -2383,7 +2333,7 @@
     if (!R) return;
     const x = R.msgs.find((q) => q.mid == id);
     if (!x || !canRep(x)) return;
-    if (R.chatOff && !isAdm()) return toast2("چت غیرفعال است");
+    if (R.chatOff && !isAdm()) return toast("چت غیرفعال است");
     R.reply = { n: x.n, v: x.v.slice(0, 80) };
     if ($("#cb").hidden) chat(1);
     else {
@@ -2442,8 +2392,8 @@
     if (!n) return;
     bc({ t: "pq", q: R.pq });
     paintQ();
-    play(n.id, n.k, 0, n.u, S2.id);
-    bc({ t: "media", id: n.id, k: n.k, u: n.u, by: S2.id });
+    play(n.id, n.k, 0, n.u, S.id);
+    bc({ t: "media", id: n.id, k: n.k, u: n.u, by: S.id });
   }
   function closeMedia() {
     if (!R || !canCtl()) return;
@@ -2544,7 +2494,7 @@
   }
   function linkDlg() {
     if (!R) return;
-    if (!canCtl()) return toast2("افزودن لینک برای شما فعال نیست");
+    if (!canCtl()) return toast("افزودن لینک برای شما فعال نیست");
     if (document.getElementById("lkm")) return;
     const m = document.createElement("div");
     m.className = "mask";
@@ -2604,18 +2554,18 @@
       if (!R || !LKR) return closeLK();
       const it = { id: LKR.id || "", u: LKR.u || "", k: LKR.k, title: String(LKR.title || "").slice(0, 80) };
       if (R.cur) {
-        if (R.pq.length >= 3) return toast2("صف پر است؛ حداکثر ۳ مورد");
+        if (R.pq.length >= 3) return toast("صف پر است؛ حداکثر ۳ مورد");
         R.pq.push(it);
         bc({ t: "pq", q: R.pq });
         paintQ();
         closeLK();
-        toast2("به صف پخش اضافه شد");
+        toast("به صف پخش اضافه شد");
         return;
       }
-      if (it.k == "f" && R.cam) return toast2("ابتدا دوربین را ببندید");
+      if (it.k == "f" && R.cam) return toast("ابتدا دوربین را ببندید");
       closeLK();
-      play(it.id, it.k, 0, it.u, S2.id);
-      bc({ t: "media", id: it.id, k: it.k, u: it.u, by: S2.id });
+      play(it.id, it.k, 0, it.u, S.id);
+      bc({ t: "media", id: it.id, k: it.k, u: it.u, by: S.id });
     };
   }
   function __init14() {
@@ -2716,7 +2666,7 @@
 
   // src/app/07-chat.ts
   function chat(open) {
-    if (R.chatOff && !isAdm()) return toast2("چت غیرفعال است");
+    if (R.chatOff && !isAdm()) return toast("چت غیرفعال است");
     ["bx", "bm", "bh", "bc", "bs", "bk", "bd"].forEach((i) => $("#" + i).classList.toggle("hide", !!open));
     if (!open) R.reply = null;
     $("#room").classList.toggle("typing", !!open);
@@ -2750,14 +2700,14 @@
     const roomState = R, input = $("#ci"), v = input && input.value.trim();
     if (!v) return;
     if (roomState.msgSending) return;
-    if (roomState.chatOff && !isAdm()) return toast2("چت غیرفعال است");
-    if (!roomState.lk || !roomState.lk.localParticipant || typeof roomState.lk.localParticipant.publishData !== "function") return toast2("اتصال LiveKit هنوز آماده نیست؛ پیام را دوباره بفرستید");
+    if (roomState.chatOff && !isAdm()) return toast("چت غیرفعال است");
+    if (!roomState.lk || !roomState.lk.localParticipant || typeof roomState.lk.localParticipant.publishData !== "function") return toast("اتصال LiveKit هنوز آماده نیست؛ پیام را دوباره بفرستید");
     const replyAtSend = roomState.reply, rp = replyAtSend ? { n: replyAtSend.n, v: replyAtSend.v } : null, mid = roomState.retry && roomState.retry.v === v ? roomState.retry.mid : rid();
     roomState.msgSending = true;
     const b = $("#cbtn");
     if (b) b.disabled = true;
     try {
-      const payload = { t: "chat", n: S2.name, v, i: mid, r: rp };
+      const payload = { t: "chat", n: S.name, v, i: mid, r: rp };
       await new Promise((ok, no) => {
         const tm = setTimeout(() => no(new Error("timeout")), 8e3);
         roomState.lk.localParticipant.publishData(new TextEncoder().encode(JSON.stringify(payload)), { reliable: true }).then((x) => {
@@ -2770,7 +2720,7 @@
       });
       if (R !== roomState) return;
       roomState.retry = null;
-      addMsg(S2.name, v, S2.id, mid, rp);
+      addMsg(S.name, v, S.id, mid, rp);
       if (input && input.value.trim() === v) {
         const focused = document.activeElement === input;
         if (focused) input.blur();
@@ -2783,7 +2733,7 @@
       if (input && input.value.trim()) input.focus();
     } catch (e) {
       roomState.retry = { v, mid };
-      if (R === roomState) toast2("ارسال پیام انجام نشد؛ متن باقی ماند تا دوباره تلاش کنید");
+      if (R === roomState) toast("ارسال پیام انجام نشد؛ متن باقی ماند تا دوباره تلاش کنید");
     } finally {
       if (R === roomState) {
         roomState.msgSending = false;
@@ -2940,21 +2890,21 @@
     if (!R || R.searching) return;
     const q = $("#q").value.trim();
     if (!q) return;
-    if (!canCtl()) return toast2("جستجو برای شما فعال نیست");
+    if (!canCtl()) return toast("جستجو برای شما فعال نیست");
     if (!R.kind) {
       R.kind = "m";
       mk();
     }
-    if (R.kind == "f" && R.cam) return toast2("ابتدا دوربین را ببندید");
+    if (R.kind == "f" && R.cam) return toast("ابتدا دوربین را ببندید");
     let id = ytId(q), items = [];
     if (!id) {
       const ah = apId(q);
       if (ah) return playAparat(ah, R.kind);
     }
     if (!id && R.src == "ap") return apSearch(q);
-    if (!id && /^https?:\/\//i.test(q)) return toast2("لینک یوتیوب معتبر نیست یا شناسه ویدیو کامل نیست");
+    if (!id && /^https?:\/\//i.test(q)) return toast("لینک یوتیوب معتبر نیست یا شناسه ویدیو کامل نیست");
     if (!id) {
-      if (!CONFIG.YT_KEY && !CONFIG.YT_PROXY) return toast2("جستجوی نامی نیاز به کلید YouTube API دارد؛ فعلاً لینک را بچسبانید");
+      if (!CONFIG.YT_KEY && !CONFIG.YT_PROXY) return toast("جستجوی نامی نیاز به کلید YouTube API دارد؛ فعلاً لینک را بچسبانید");
       searchBusy(true);
       const enc = encodeURIComponent(q), tries = [];
       if (CONFIG.YT_PROXY) tries.push({ u: CONFIG.YT_PROXY + "?q=" + enc, h: { apikey: CONFIG.SB_KEY } });
@@ -2983,7 +2933,7 @@
       }
       if (!hit) {
         searchBusy(false);
-        return toast2(lastErr || "جستجوی یوتیوب ناموفق بود");
+        return toast(lastErr || "جستجوی یوتیوب ناموفق بود");
       }
       searchBusy(false);
       if (!R) return;
@@ -2992,7 +2942,7 @@
       const sn = x.snippet || {}, th = sn.thumbnails && (sn.thumbnails.medium || sn.thumbnails.default);
       return { src: "yt", id: x.id.videoId, title: sn.title || "", ch: sn.channelTitle || "", th: th && th.url || "" };
     }));
-    if (!id) return toast2("نتیجه‌ای پیدا نشد؛ لینک یوتیوب را امتحان کنید");
+    if (!id) return toast("نتیجه‌ای پیدا نشد؛ لینک یوتیوب را امتحان کنید");
     return playPick(id, R.kind);
   }
   function srcSet(v) {
@@ -3082,40 +3032,40 @@
     const d = await apJson("https://www.aparat.com/api/fa/v1/video/video/search/text/" + encodeURIComponent(q) + "?type_search=search", "op=search&q=" + encodeURIComponent(q));
     searchBusy(false);
     if (!R) return;
-    if (!d) return toast2("اتصال به آپارات برقرار نشد؛ اینترنت را بررسی کنید");
+    if (!d) return toast("اتصال به آپارات برقرار نشد؛ اینترنت را بررسی کنید");
     const it = apList(d);
-    if (!it.length) return toast2("نتیجه‌ای در آپارات پیدا نشد");
+    if (!it.length) return toast("نتیجه‌ای در آپارات پیدا نشد");
     resDlg(it);
   }
   async function playAparat(h, k) {
     if (!R || !canCtl()) return;
     k = k || R.kind || "m";
-    if (k == "f" && R.cam) return toast2("ابتدا دوربین را ببندید");
+    if (k == "f" && R.cam) return toast("ابتدا دوربین را ببندید");
     searchBusy(true);
     const d = await apJson("https://www.aparat.com/etc/api/video/videohash/" + h, "op=video&h=" + h);
     searchBusy(false);
     if (!R) return;
     const u = d ? apStream(d, k) : "";
-    if (!u) return toast2("پخش این ویدیوی آپارات ممکن نشد");
-    if (!okUrl(u)) return toast2("لینک پخش این ویدیو برای همگام‌سازی خیلی طولانی است");
+    if (!u) return toast("پخش این ویدیوی آپارات ممکن نشد");
+    if (!okUrl(u)) return toast("لینک پخش این ویدیو برای همگام‌سازی خیلی طولانی است");
     try {
-      await play("", k, 0, u, S2.id);
+      await play("", k, 0, u, S.id);
     } catch (e) {
-      return toast2("پخش ناموفق بود");
+      return toast("پخش ناموفق بود");
     }
-    if (R && R.cur && R.cur.u == u) bc({ t: "media", id: "", k, u, by: S2.id });
+    if (R && R.cur && R.cur.u == u) bc({ t: "media", id: "", k, u, by: S.id });
   }
   async function playPick(id, k) {
     if (!R || !canCtl()) return;
-    if (k == "f" && R.cam) return toast2("ابتدا دوربین را ببندید");
+    if (k == "f" && R.cam) return toast("ابتدا دوربین را ببندید");
     R.kind = k;
     mk();
     try {
-      await play(id, k, 0, "", S2.id);
+      await play(id, k, 0, "", S.id);
     } catch (e) {
-      return toast2("پخش‌کننده یوتیوب بارگذاری نشد؛ اینترنت را بررسی کنید");
+      return toast("پخش‌کننده یوتیوب بارگذاری نشد؛ اینترنت را بررسی کنید");
     }
-    if (R && R.cur && R.cur.id == id) bc({ t: "media", id, k, by: S2.id });
+    if (R && R.cur && R.cur.id == id) bc({ t: "media", id, k, by: S.id });
   }
   function resDlg(items) {
     LASTRES = items;
@@ -3203,13 +3153,13 @@
     if (s == 0) onEnded();
   }
   function onEnded() {
-    if (R && R.cur && R.cur.by == S2.id && R.pq.length) nextQ();
+    if (R && R.cur && R.cur.by == S.id && R.pq.length) nextQ();
   }
   function mediaErr(c) {
     if (!R || !R.cur) return;
     const fid = R.cur.id, emb = c == 101 || c == 150;
-    toast2(emb ? "صاحب این ویدیو اجازه‌ی پخش در اپ را نداده؛ نتیجه‌ی دیگری را انتخاب کنید" : "این رسانه قابل پخش نیست" + (c ? " (کد " + c + ")" : "") + " · v8");
-    const mine = R.cur.by == S2.id;
+    toast(emb ? "صاحب این ویدیو اجازه‌ی پخش در اپ را نداده؛ نتیجه‌ی دیگری را انتخاب کنید" : "این رسانه قابل پخش نیست" + (c ? " (کد " + c + ")" : "") + " · v8");
+    const mine = R.cur.by == S.id;
     stopMedia();
     if (mine) {
       if (R.pq.length) nextQ();
@@ -3585,17 +3535,17 @@
       },
       async gate() {
         if (!this.tgData()) {
-          toast2("میزبانی فقط داخل تلگرام ممکن است (کد " + (window.Telegram ? 1 : 0) + (location.hash.includes("tgWebApp") ? 1 : 0) + (window.TelegramWebviewProxy ? 1 : 0) + ")");
+          toast("میزبانی فقط داخل تلگرام ممکن است (کد " + (window.Telegram ? 1 : 0) + (location.hash.includes("tgWebApp") ? 1 : 0) + (window.TelegramWebviewProxy ? 1 : 0) + ")");
           return false;
         }
         const m = await this.status(1);
         if (!m) {
-          toast2("اتصال به سرور ROYAL برقرار نشد (" + (this.err || "?") + ")");
+          toast("اتصال به سرور ROYAL برقرار نشد (" + (this.err || "?") + ")");
           return false;
         }
         if (!m.tg) {
           const W = { bad_hash: "امضای تلگرام معتبر نیست", no_bot_token: "راه‌اندازی سرور کامل نیست", expired: "نشست تلگرام قدیمی شده؛ مینی‌اپ را ببندید و دوباره باز کنید" };
-          toast2("هویت تلگرام تأیید نشد: " + (W[m.reason] || m.reason || "?"));
+          toast("هویت تلگرام تأیید نشد: " + (W[m.reason] || m.reason || "?"));
           return false;
         }
         if (m.can_host) return true;
@@ -3618,7 +3568,7 @@
         const c = e.code;
         if (c == "trial_over") return this.expired(1);
         const M = { not_room_owner: "این اتاق متعلق به کاربر دیگری است؛ از لینک دعوت او وارد شوید", room_not_found: "اتاق پیدا نشد یا هنوز توسط میزبان ساخته نشده", tg_required: "میزبانی فقط داخل تلگرام ممکن است", identity_taken: "این شناسه در اتاق متعلق به کاربر دیگری است" };
-        toast2(M[c] || "اتصال برقرار نشد: " + (e.message || ""));
+        toast(M[c] || "اتصال برقرار نشد: " + (e.message || ""));
         if (R && M[c]) exit();
       },
       beatStart() {
@@ -3636,7 +3586,7 @@
           const e = j.ent;
           if (e && !e.sub_active && !e.owner && e.trial_left != null && e.trial_left <= 60 && !this.w60) {
             this.w60 = 1;
-            toast2("کمتر از ۱ دقیقه از فرصت رایگان باقی مانده");
+            toast("کمتر از ۱ دقیقه از فرصت رایگان باقی مانده");
           }
         } catch (e) {
         }
@@ -3651,7 +3601,7 @@
           await this.api("room_admin", { room: R.id, identity: id, op });
           return true;
         } catch (e) {
-          toast2(e.code == "target_not_verified" ? "این کاربر با تلگرام تأیید نشده است" : "تغییر مدیر انجام نشد");
+          toast(e.code == "target_not_verified" ? "این کاربر با تلگرام تأیید نشده است" : "تغییر مدیر انجام نشد");
           return false;
         }
       },
@@ -3677,7 +3627,7 @@
       async buy() {
         const username = (TGU || "").trim();
         const telegramId = (TGID || "").trim();
-        const displayName = (S2 && S2.name ? String(S2.name) : "").trim();
+        const displayName = (S && S.name ? String(S.name) : "").trim();
         const details = [
           "سلام، برای خرید یا تمدید اشتراک میزبانی ROYAL راهنمایی می‌خواهم.",
           displayName ? "نام نمایشی: " + displayName : "",
@@ -3714,7 +3664,7 @@
           $("#ryC").value = j.settings.currency;
           this.admLists(j);
         } catch (e) {
-          toast2("دسترسی مجاز نیست");
+          toast("دسترسی مجاز نیست");
         }
       },
       togLog() {
@@ -3734,7 +3684,7 @@
       },
       async admFind() {
         const tg = this.nd($("#ryT").value);
-        if (!tg) return toast2("شناسه عددی تلگرام را وارد کنید");
+        if (!tg) return toast("شناسه عددی تلگرام را وارد کنید");
         try {
           const j = await this.api("adm_user", { tg });
           const s = j.sub, d = s.left_sec ? Math.ceil(s.left_sec / 86400) : 0;
@@ -3742,26 +3692,26 @@
    <div style="display:flex;gap:6px;margin:8px 0"><input id="ryN" inputmode="numeric" placeholder="تعداد روز (از ۱ به بالا)"><button class="btn" style="flex:none" onclick="RY.admGrantDays(${+j.tg})">اعطا</button></div>
    <button onclick="RY.admGrant(${+j.tg},1)">۱ ماه</button> <button onclick="RY.admGrant(${+j.tg},2)">۲ ماه</button> <button onclick="RY.admGrant(${+j.tg},3)">۳ ماه</button> <button id="ryX" onclick="RY.admCancel(${+j.tg})">غیرفعال کردن اشتراک</button>`;
         } catch (e) {
-          toast2(e.status == 403 || e.code == "forbidden" ? "دسترسی ندارید" : "خطا: " + (e.code || e.message || "?"));
+          toast(e.status == 403 || e.code == "forbidden" ? "دسترسی ندارید" : "خطا: " + (e.code || e.message || "?"));
         }
       },
       async admGrant(tg, mo) {
         try {
           await this.api("adm_grant", { tg, months: mo });
-          toast2("انجام شد (در صورت فعال بودن، به پایان فعلی اضافه شد)");
+          toast("انجام شد (در صورت فعال بودن، به پایان فعلی اضافه شد)");
           $("#ryT").value = tg;
           this.admFind();
           this.admReload();
         } catch (e) {
-          toast2("انجام نشد: " + (e.code || e.message || "?"));
+          toast("انجام نشد: " + (e.code || e.message || "?"));
         }
       },
       async admGrantDays(tg) {
         const n = parseInt(this.nd(($("#ryN") || {}).value), 10);
-        if (!(n >= 1 && n <= 3650)) return toast2("تعداد روز باید بین ۱ و ۳۶۵۰ باشد");
+        if (!(n >= 1 && n <= 3650)) return toast("تعداد روز باید بین ۱ و ۳۶۵۰ باشد");
         try {
           await this.api("adm_grant", { tg, days: n });
-          toast2(n.toLocaleString(LOC()) + " روز اضافه شد");
+          toast(n.toLocaleString(LOC()) + " روز اضافه شد");
           $("#ryT").value = tg;
           this.admFind();
           this.admReload();
@@ -3769,7 +3719,7 @@
           if (n % 30 == 0 && n / 30 <= 3) {
             try {
               await this.api("adm_grant", { tg, months: n / 30 });
-              toast2("انجام شد");
+              toast("انجام شد");
               $("#ryT").value = tg;
               this.admFind();
               this.admReload();
@@ -3778,7 +3728,7 @@
               e = e2;
             }
           }
-          toast2("انجام نشد: " + (e.code || e.message || "?"));
+          toast("انجام نشد: " + (e.code || e.message || "?"));
         }
       },
       async admCancel(tg) {
@@ -3797,29 +3747,29 @@
         }
         try {
           await this.api("adm_cancel", { tg });
-          toast2("اشتراک غیرفعال شد");
+          toast("اشتراک غیرفعال شد");
           this.admFind();
           this.admReload();
         } catch (e) {
-          toast2("انجام نشد: " + (e.code || e.message || "?"));
+          toast("انجام نشد: " + (e.code || e.message || "?"));
         }
       },
       async admSave() {
         try {
           await this.api("adm_settings", { price: $("#ryP").value, duration_days: $("#ryD").value, currency: $("#ryC").value });
-          toast2("ذخیره شد");
+          toast("ذخیره شد");
           this.admReload();
         } catch (e) {
-          toast2("مقادیر نامعتبر است");
+          toast("مقادیر نامعتبر است");
         }
       },
       async admConfirm(id) {
         try {
           await this.api("adm_confirm", { order_id: id });
-          toast2("پرداخت تأیید و اشتراک فعال شد");
+          toast("پرداخت تأیید و اشتراک فعال شد");
           this.admReload();
         } catch (e) {
-          toast2("انجام نشد");
+          toast("انجام نشد");
         }
       },
       async admReload() {
@@ -3831,12 +3781,12 @@
       /* ---- همگام‌سازی رسانه ---- */
       syncTick(y) {
         this.syncN = (this.syncN + 1) % 8;
-        if (this.syncN == 0 && R.cur && R.cur.by == S2.id && canCtl()) bc({ t: "msync", id: R.cur.id, u: R.cur.u || "", pos: posNow(), pl: plNow() });
+        if (this.syncN == 0 && R.cur && R.cur.by == S.id && canCtl()) bc({ t: "msync", id: R.cur.id, u: R.cur.u || "", pos: posNow(), pl: plNow() });
         if (this.syncN == 4) this.eqApply();
       },
       syncRecv(d) {
         const y = R && R.yt;
-        if (!y || !R.cur || R.cur.by == S2.id) return;
+        if (!y || !R.cur || R.cur.by == S.id) return;
         if ((d.id || "") != (R.cur.id || "") || (d.u || "") != (R.cur.u || "")) return;
         const pos = +d.pos;
         if (!(pos >= 0)) return;
@@ -3867,8 +3817,8 @@
         return { b: 0, m: 0, t: 0, v: 100, x: [0, 0, 0, 0, 0], pre: "normal" };
       },
       mine() {
-        if (!S2.eqP) S2.eqP = this.def();
-        return S2.eqP;
+        if (!S.eqP) S.eqP = this.def();
+        return S.eqP;
       },
       eff() {
         return R && R.eqRoom && R.eqRoom.on ? R.eqRoom.p : this.mine();
@@ -3991,14 +3941,14 @@
         clearTimeout(this.sv);
         this.sv = setTimeout(() => {
           if (R && R.eqRoom && R.eqRoom.on && isAdm()) this.eqSend();
-          else save2();
+          else save();
         }, 200);
       },
       eqPre(n, rst) {
         const t = this.eqTarget();
         if (!t) return;
-        let s = n == "custom" ? S2.eqSaved : this.PRE[n];
-        if (!s) return toast2("هنوز تنظیم دلخواهی ذخیره نکرده‌اید");
+        let s = n == "custom" ? S.eqSaved : this.PRE[n];
+        if (!s) return toast("هنوز تنظیم دلخواهی ذخیره نکرده‌اید");
         const v = rst ? 100 : t.v;
         Object.assign(t, this.clampP({ ...s, v, pre: n }));
         this.eqApply();
@@ -4007,9 +3957,9 @@
       },
       eqSave() {
         const t = this.eqTarget() || this.eff();
-        S2.eqSaved = JSON.parse(JSON.stringify(this.clampP(t)));
-        save2();
-        toast2("تنظیم دلخواه ذخیره شد (گزینه Custom)");
+        S.eqSaved = JSON.parse(JSON.stringify(this.clampP(t)));
+        save();
+        toast("تنظیم دلخواه ذخیره شد (گزینه Custom)");
       },
       eqRoomToggle() {
         if (!isAdm()) return;
@@ -4099,18 +4049,18 @@
   }
   async function enterRoom(o) {
     if (TGID && !o.priv) {
-      if (!S2.firstTg) S2.firstTg = TGID;
-      const base = S2.id.split("_")[0];
-      S2.id = S2.firstTg === TGID ? base : base + "_" + TGID;
-      save2();
-      syncProfile2();
+      if (!S.firstTg) S.firstTg = TGID;
+      const base = S.id.split("_")[0];
+      S.id = S.firstTg === TGID ? base : base + "_" + TGID;
+      save();
+      syncProfile();
     }
     R = { ...o, M: /* @__PURE__ */ new Map(), mic: false, hand: false, chatOff: false, mem: false, ns: true, hp: false, cam: false, cur: null, yt: null, msgs: [], msgSending: false, kind: "", lk: null, tr: null, life: 7e3, pq: [], reply: null, mt: 0 };
-    R.M.set(S2.id, { id: S2.id, name: S2.name, photo: S2.photo, role: o.role, hand: false, muted: true, me: 1, q: "unknown" });
+    R.M.set(S.id, { id: S.id, name: S.name, photo: S.photo, role: o.role, hand: false, muted: true, me: 1, q: "unknown" });
     if (!o.priv) {
       log((o.role == "owner" ? "ایجاد" : "ورود به") + " اتاق " + o.id);
-      S2.rooms.history = [{ id: o.id, name: "اتاق " + o.id, date: (/* @__PURE__ */ new Date()).toLocaleString(LOC()), ts: Date.now() }, ...S2.rooms.history.filter((x) => x.id != o.id)].slice(0, 20);
-      save2();
+      S.rooms.history = [{ id: o.id, name: "اتاق " + o.id, date: (/* @__PURE__ */ new Date()).toLocaleString(LOC()), ts: Date.now() }, ...S.rooms.history.filter((x) => x.id != o.id)].slice(0, 20);
+      save();
     }
     drawRoom();
     keepAlive(1);
@@ -4137,7 +4087,7 @@
     paintQ();
   }
   function me() {
-    return R.M.get(S2.id);
+    return R.M.get(S.id);
   }
   function drawMem() {
     if (dq) return;
@@ -4150,7 +4100,7 @@
     $("#mem").innerHTML = [...R.M.values()].map((p) => `<div class="chip${R.spk && R.spk.has(p.id) ? " sp" : ""}" data-id="${p.id}">${p.hand ? '<span class="handmark" aria-label="دست بلند کرده">✋</span>' : ""}<div class="avw">${avh(p.name, p.photo)}${p.role == "owner" ? '<span class="bdg o sm">' + CK + "</span>" : p.role == "admin" ? '<span class="bdg sm">' + CK + "</span>" : ""}</div><div class="nm"><b>${esc(p.name)}</b><span class="nd xs ${qc(p)}"></span><span class="ic${p.muted ? "" : " h0"}">${SPK}</span></div></div>`).join("");
     const nq = $("#nq");
     if (nq) {
-      const mq = R.M.get(S2.id);
+      const mq = R.M.get(S.id);
       nq.className = "nd " + (mq ? qc(mq) : "n");
     }
     const c = isAdm() || R.mem;
@@ -4158,11 +4108,11 @@
     $("#sb").style.display = c || R.cur || R.q ? "flex" : "none";
   }
   function leave() {
-    if (isAdm()) dlg("<p>خروج از اتاق</p>", [["بستن برای همه", "r", () => {
+    if (isAdm()) dlg('<p class="tgx">خروج از اتاق</p>', [["بستن برای خودم", "g", () => exit()], ["بستن برای همه", "r", () => {
       bc({ t: "end" });
       exit();
-    }], ["بستن برای خودم", "g", () => exit()], ["لغو", "g"]]);
-    else dlg("<p>از اتاق خارج می‌شوید؟</p>", [["خروج", "r", () => exit()], ["لغو", "g"]]);
+    }], ["لغو", "g"]]);
+    else dlg('<p class="tgx">از اتاق خارج می‌شوید؟</p>', [["خروج", "r", () => exit()], ["لغو", "g"]]);
   }
   function exit() {
     RY2.stop();
@@ -4249,7 +4199,7 @@
     return q == "excellent" || q == "good" ? "g" : q == "poor" ? "y" : q == "lost" ? "r" : "n";
   }
   function wantProf(id) {
-    if (!R || !id || id == S2.id || FPD.has(id) || !/^[\w-]{1,64}$/.test(id)) return;
+    if (!R || !id || id == S.id || FPD.has(id) || !/^[\w-]{1,64}$/.test(id)) return;
     FPQ.add(id);
     clearTimeout(FPT);
     FPT = setTimeout(fetchProfs, 350);
@@ -4297,27 +4247,27 @@
   async function tgProfile(u) {
     let ch = 0;
     const full = [u.first_name, u.last_name].filter(Boolean).join(" ").trim().slice(0, 30);
-    if (full && S2.name !== full && !S2.nameSet) {
-      S2.name = full;
-      S2.nameTg = 1;
+    if (full && S.name !== full && !S.nameSet) {
+      S.name = full;
+      S.nameTg = 1;
       ch = 1;
     }
-    if (okPh(u.photo_url) && !S2.photoSet && S2.photoSrc !== u.photo_url) {
+    if (okPh(u.photo_url) && !S.photoSet && S.photoSrc !== u.photo_url) {
       let d;
       try {
         d = await imgThumb(u.photo_url);
       } catch (e) {
         d = u.photo_url;
       }
-      S2.photo = d;
-      S2.photoTg = 1;
-      S2.photoSrc = u.photo_url;
+      S.photo = d;
+      S.photoTg = 1;
+      S.photoSrc = u.photo_url;
       ch = 1;
     }
     if (ch) {
-      save2();
-      syncProfile2();
-      if (S2.tab == "set" && !R) setView2();
+      save();
+      syncProfile();
+      if (S.tab == "set" && !R) setView();
     }
   }
   function __init20() {
@@ -4399,8 +4349,8 @@
   function setTh(k) {
     const v = k == "dark" ? "" : k;
     if (v && !canTheme(v)) return askTheme(v);
-    S2.theme = v && curTh() == v && v != "white" ? "white" : v;
-    save2();
+    S.theme = v && curTh() == v && v != "white" ? "white" : v;
+    save();
     applyTh();
     const w = $("#thw");
     if (w) w.innerHTML = thHtml();
@@ -4411,10 +4361,10 @@
   }
   async function askTheme(k) {
     try {
-      await sb("vc_themes", jb({ uid: TGID ? "tg" + TGID : S2.id, name: S2.name, theme: k }));
-      toast2("درخواست بازگشایی تم برای مالک ارسال شد");
+      await sb("vc_themes", jb({ uid: TGID ? "tg" + TGID : S.id, name: S.name, theme: k }));
+      toast("درخواست بازگشایی تم برای مالک ارسال شد");
     } catch (e) {
-      toast2(e.code == 409 ? "قبلاً درخواست داده‌اید؛ منتظر تأیید مالک باشید" : e.message);
+      toast(e.code == 409 ? "قبلاً درخواست داده‌اید؛ منتظر تأیید مالک باشید" : e.message);
     }
   }
   async function loadThemes() {
@@ -4422,9 +4372,9 @@
     try {
       const ids = themeUids().filter((i) => /^[\w-]{1,64}$/.test(i));
       const g = await sb(`vc_themes?uid=in.(${ids.join(",")})&status=eq.approved`);
-      S2.grants = [...new Set(g.map((x) => x.theme))];
-      if (S2.theme && !canTheme(S2.theme)) S2.theme = "white";
-      save2();
+      S.grants = [...new Set(g.map((x) => x.theme))];
+      if (S.theme && !canTheme(S.theme)) S.theme = "white";
+      save();
       applyTh();
       const w = $("#thw");
       if (w) w.innerHTML = thHtml();
@@ -4446,15 +4396,15 @@
       await sb(`vc_themes?id=eq.${id}`, { method: "PATCH", body: JSON.stringify({ status: ok ? "approved" : "denied" }) });
       loadOwner();
     } catch (e) {
-      toast2(e.message);
+      toast(e.message);
     }
   }
   function renameApp() {
     dlg(`<p>نام برنامه</p><input id="an" value="${esc(appName())}" maxlength="24">`, [["تایید", "", () => {
       const v = $("#an").value.trim();
       if (!v) return false;
-      S2.app = v;
-      save2();
+      S.app = v;
+      save();
       document.title = v;
       render();
     }], ["لغو", "g"]]);
@@ -4470,7 +4420,7 @@
  <div class="row2"><button class="btn g" onclick="qCancel()">لغو</button><button class="btn" onclick="qStart()">شروع</button></div>`;
   }
   function qOpen() {
-    if (R.q && !qCtl()) return toast2("فقط سازنده بازی می‌تواند ویرایش کند");
+    if (R.q && !qCtl()) return toast("فقط سازنده بازی می‌تواند ویرایش کند");
     R.sp = "q";
     R.qpick = 0;
     R.qsel = R.q ? R.q.order.filter((id) => R.M.has(id)) : [];
@@ -4491,7 +4441,7 @@
     reSheet();
   }
   function qStart() {
-    if (!R.qsel.length) return toast2("حداقل یک نفر را اضافه کن");
+    if (!R.qsel.length) return toast("حداقل یک نفر را اضافه کن");
     if (R.q) return qGo(R.q.mode);
     R.qpick = 1;
     reSheet();
@@ -4502,7 +4452,7 @@
       const m = R.M.get(id);
       names[id] = m ? m.name : id;
     });
-    R.q = { order: R.qsel.slice(), cur: Math.max(0, R.qsel.indexOf(prev)), names, mode, by: R.q && R.q.by || S2.id, allow: null };
+    R.q = { order: R.qsel.slice(), cur: Math.max(0, R.qsel.indexOf(prev)), names, mode, by: R.q && R.q.by || S.id, allow: null };
     R.sp = "";
     R.qpick = 0;
     const o = $(".sheet");
@@ -4548,7 +4498,7 @@
     g.hidden = false;
     sb2.classList.add("game");
     g.innerHTML = `${c ? '<button onclick="qStep(-1)">قبلی</button><button onclick="qStep(1)">بعدی</button>' : ""}<div class="gn"><span class="gnt">${(R.q.cur + 1).toLocaleString(LOC())}. ${esc(m ? m.name : R.q.names[id] || "—")}</span>${bub}</div>${c ? '<button onclick="qOpen()">+</button><button onclick="qEnd()">پایان</button>' : ""}`;
-    bd.classList.toggle("act", on && (c || R.q.allow == S2.id));
+    bd.classList.toggle("act", on && (c || R.q.allow == S.id));
     drawMem();
   }
   function __init21() {
@@ -4567,7 +4517,7 @@
       }
     })();
     ;
-    isOwner = () => CONFIG.OWNER_ID && S2.id == CONFIG.OWNER_ID || !!TGU && TGU.toLowerCase() == CONFIG.OWNER_TG.toLowerCase();
+    isOwner = () => CONFIG.OWNER_ID && S.id == CONFIG.OWNER_ID || !!TGU && TGU.toLowerCase() == CONFIG.OWNER_TG.toLowerCase();
     (function() {
       const s = document.createElement("script");
       s.src = "https://telegram.org/js/telegram-web-app.js";
@@ -4588,7 +4538,7 @@
           }
           TGREADY = 1;
           loadThemes();
-          if (S2.tab == "set" && !R) setView2();
+          if (S.tab == "set" && !R) setView();
         } catch (e) {
           TGREADY = 1;
           loadThemes();
@@ -4603,13 +4553,13 @@
     ;
     THEME_LOCKED = ["cosmos"];
     ;
-    canTheme = (k) => !THEME_LOCKED.includes(k) || isOwner() || (S2.grants || []).includes(k);
+    canTheme = (k) => !THEME_LOCKED.includes(k) || isOwner() || (S.grants || []).includes(k);
     ;
-    curTh = () => S2.theme === void 0 || S2.theme === null || S2.theme == "pink" ? "white" : THEME_LOCKED.includes(S2.theme) && !isOwner() && !(S2.grants || []).includes(S2.theme) ? "white" : S2.theme;
+    curTh = () => S.theme === void 0 || S.theme === null || S.theme == "pink" ? "white" : THEME_LOCKED.includes(S.theme) && !isOwner() && !(S.grants || []).includes(S.theme) ? "white" : S.theme;
     ;
-    themeUids = () => [...new Set([TGID ? "tg" + TGID : "", S2.id, S2.legacyId].filter(Boolean))];
+    themeUids = () => [...new Set([TGID ? "tg" + TGID : "", S.id, S.legacyId].filter(Boolean))];
     ;
-    qCtl = () => !!R.q && (S2.id == R.q.by || me().role == "owner");
+    qCtl = () => !!R.q && (S.id == R.q.by || me().role == "owner");
     ;
     qOk = (p) => !R.q || p.identity == R.q.by || (R.M.get(p.identity) || {}).role == "owner" || mdOf(p).role == "owner";
     ;
@@ -4701,17 +4651,17 @@
   var SKIP;
   var I18O;
   function langRow() {
-    return `<div class="li"><span>زبان</span><select class="lgs" onchange="setLang(this.value)">${Object.entries(LANGS).map(([k, v]) => `<option value="${k}" ${(S2.lang || "fa") == k ? "selected" : ""}>${v[0]}</option>`).join("")}</select></div>`;
+    return `<div class="li"><span>زبان</span><select class="lgs" onchange="setLang(this.value)">${Object.entries(LANGS).map(([k, v]) => `<option value="${k}" ${(S.lang || "fa") == k ? "selected" : ""}>${v[0]}</option>`).join("")}</select></div>`;
   }
   function mafiaTheme() {
     try {
       const f = document.getElementById("gnGameFrame");
-      if (f && f.dataset.loaded && f.contentWindow) f.contentWindow.postMessage({ type: "vc-theme", theme: curTh() == "dark" ? "" : curTh(), dark: curTh() != "white", lang: S2.lang || "fa" }, MAFIA_ORIGIN);
+      if (f && f.dataset.loaded && f.contentWindow) f.contentWindow.postMessage({ type: "vc-theme", theme: curTh() == "dark" ? "" : curTh(), dark: curTh() != "white", lang: S.lang || "fa" }, MAFIA_ORIGIN);
     } catch (e) {
     }
   }
   function trStr(s) {
-    const L = LCI[S2.lang];
+    const L = LCI[S.lang];
     if (!L) return null;
     const n = NRM(s);
     if (!n) return null;
@@ -4739,18 +4689,18 @@
     const v = n.nodeValue, s = ST.get(n);
     let base = v;
     if (s && v === s.t) {
-      if (s.l === S2.lang) return;
+      if (s.l === S.lang) return;
       base = s.o;
     }
     let out = base;
-    if (S2.lang != "fa" && FAR.test(base)) {
+    if (S.lang != "fa" && FAR.test(base)) {
       const r = trStr(base);
       if (r !== null) {
         const m = base.match(/^(\s*)[\s\S]*?(\s*)$/);
         out = m[1] + r + m[2];
       }
     }
-    ST.set(n, { o: base, t: out, l: S2.lang });
+    ST.set(n, { o: base, t: out, l: S.lang });
     if (out !== v) n.nodeValue = out;
   }
   function trAttrs(el) {
@@ -4760,15 +4710,15 @@
       const v = el.getAttribute(a), k = "__o_" + a, o = el[k];
       let base = v;
       if (o && v === o.t) {
-        if (o.l === S2.lang) continue;
+        if (o.l === S.lang) continue;
         base = o.o;
       }
       let out = base;
-      if (S2.lang != "fa" && FAR.test(base)) {
+      if (S.lang != "fa" && FAR.test(base)) {
         const r = trStr(base);
         if (r !== null) out = r;
       }
-      el[k] = { o: base, t: out, l: S2.lang };
+      el[k] = { o: base, t: out, l: S.lang };
       if (out !== v) el.setAttribute(a, out);
     }
   }
@@ -4798,14 +4748,14 @@
     I18O.observe(document.body, { childList: true, subtree: true, characterData: true });
   }
   function applyLangAttrs() {
-    const c = LANGS[S2.lang] ? S2.lang : "fa";
+    const c = LANGS[S.lang] ? S.lang : "fa";
     document.documentElement.lang = c;
     document.documentElement.dir = LANGS[c][1];
   }
   function setLang(c) {
     if (!LANGS[c]) c = "fa";
-    S2.lang = c;
-    save2();
+    S.lang = c;
+    save();
     applyLangAttrs();
     if (c != "fa") i18nOn();
     if (!R) render();
@@ -4818,7 +4768,7 @@
   }
   function initI18n() {
     applyLangAttrs();
-    if (S2.lang && S2.lang != "fa" && LANGS[S2.lang]) {
+    if (S.lang && S.lang != "fa" && LANGS[S.lang]) {
       i18nOn();
       trTree(document.body);
     }
@@ -4829,7 +4779,7 @@
     ;
     LCI = { en: 1, de: 2, ar: 3, ja: 4 };
     ;
-    LOC = () => (LANGS[S2.lang] || LANGS.fa)[2];
+    LOC = () => (LANGS[S.lang] || LANGS.fa)[2];
     ;
     NRM = (s) => String(s).replace(/[\u200c\u200e\u200f]/g, "").replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\s+/g, " ").trim();
     ;
@@ -5139,7 +5089,7 @@
   var sharedIdentityReady;
   var sharedIdentityError;
   var log;
-  var toast2;
+  var toast;
   var appName;
   var esc;
   var AVP;
@@ -5155,15 +5105,15 @@
       if (error) throw error;
       let user = data.session?.user || null;
       if (!user) {
-        const result = await sharedAuthClient.auth.signInAnonymously({ options: { data: { display_name: S2.name || "بازیکن ویسکال", source: "voicecall" } } });
+        const result = await sharedAuthClient.auth.signInAnonymously({ options: { data: { display_name: S.name || "بازیکن ویسکال", source: "voicecall" } } });
         if (result.error) throw result.error;
         user = result.data.user;
       }
       if (!user?.id) throw new Error("شناسه کاربر از سرور دریافت نشد");
-      if (S2.id !== user.id) {
-        S2.legacyId = S2.legacyId || S2.id;
-        S2.id = user.id;
-        save2();
+      if (S.id !== user.id) {
+        S.legacyId = S.legacyId || S.id;
+        S.id = user.id;
+        save();
       }
       sharedIdentityReady = true;
       return user;
@@ -5175,9 +5125,9 @@
   }
   function prune() {
     const n = Date.now();
-    S2.act = S2.act.filter((a) => n - (a.ts || 0) < 864e5).slice(0, 50);
-    S2.rooms.history = S2.rooms.history.filter((r) => n - (r.ts || 0) < 3e5);
-    S2.rooms.invited = (S2.rooms.invited || []).filter((r) => n - (r.ts || n) < 6e5);
+    S.act = S.act.filter((a) => n - (a.ts || 0) < 864e5).slice(0, 50);
+    S.rooms.history = S.rooms.history.filter((r) => n - (r.ts || 0) < 3e5);
+    S.rooms.invited = (S.rooms.invited || []).filter((r) => n - (r.ts || n) < 6e5);
   }
   async function sb(path, opt) {
     if (CONFIG.SECURE_WRITES && opt && opt.method && /^vc_(profiles|requests|invites|themes)\b/.test(path)) return secureWrite(path, opt);
@@ -5205,8 +5155,8 @@
       throw e;
     }
   }
-  function syncProfile2() {
-    sb("vc_profiles?on_conflict=id", { ...jb({ id: S2.id, name: S2.name, photo: S2.photo }), headers: { Prefer: "resolution=merge-duplicates,return=minimal" } }).catch(() => {
+  function syncProfile() {
+    sb("vc_profiles?on_conflict=id", { ...jb({ id: S.id, name: S.name, photo: S.photo }), headers: { Prefer: "resolution=merge-duplicates,return=minimal" } }).catch(() => {
     });
   }
   function dlg(html, btns) {
@@ -5238,12 +5188,12 @@
     sharedIdentityError = "";
     ;
     log = (t) => {
-      S2.act.unshift({ t, d: (/* @__PURE__ */ new Date()).toLocaleString(LOC()), ts: Date.now() });
+      S.act.unshift({ t, d: (/* @__PURE__ */ new Date()).toLocaleString(LOC()), ts: Date.now() });
       prune();
-      save2();
+      save();
     };
     ;
-    toast2 = (m) => {
+    toast = (m) => {
       const e = document.createElement("div");
       e.className = "toast";
       e.textContent = m;
@@ -5251,7 +5201,7 @@
       setTimeout(() => e.remove(), 2800);
     };
     ;
-    appName = () => S2.app || CONFIG.APP_NAME;
+    appName = () => S.app || CONFIG.APP_NAME;
     ;
     esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
     ;
@@ -5282,7 +5232,7 @@
     prune = v;
   } });
   Object.defineProperty(globalThis, "log", { configurable: true, get: () => log });
-  Object.defineProperty(globalThis, "toast", { configurable: true, get: () => toast2 });
+  Object.defineProperty(globalThis, "toast", { configurable: true, get: () => toast });
   Object.defineProperty(globalThis, "appName", { configurable: true, get: () => appName });
   Object.defineProperty(globalThis, "esc", { configurable: true, get: () => esc });
   Object.defineProperty(globalThis, "AVP", { configurable: true, get: () => AVP });
@@ -5291,8 +5241,8 @@
     sb = v;
   } });
   Object.defineProperty(globalThis, "jb", { configurable: true, get: () => jb });
-  Object.defineProperty(globalThis, "syncProfile", { configurable: true, get: () => syncProfile2, set: (v) => {
-    syncProfile2 = v;
+  Object.defineProperty(globalThis, "syncProfile", { configurable: true, get: () => syncProfile, set: (v) => {
+    syncProfile = v;
   } });
   Object.defineProperty(globalThis, "dlg", { configurable: true, get: () => dlg, set: (v) => {
     dlg = v;
